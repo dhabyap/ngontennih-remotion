@@ -2,6 +2,15 @@ node_modules
 dist
 .DS_Store
 .env
+.npm-cache/
+*.log
+err*.txt
+full.log
+stdout.txt
+stderr.txt
+bash.exe.stackdump
+src_backup_*/
+videos/test_*.mp4
 
 # Ignore the output video from Git but not videos you import into src/.
 out
