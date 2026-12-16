@@ -16,7 +16,7 @@ import {
   useVideoConfig,
 } from 'remotion';
 
-// â”€â”€ types â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── types ─────────────────────────────────────────────────────────────────────
 export type BedahSource = {
   klaim: string;
   nama: string;
@@ -85,18 +85,18 @@ export type PilihanKita = {
   link_shopee: string;
 };
 
-// â”€â”€ design tokens â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── design tokens ─────────────────────────────────────────────────────────────
 // Dark, disciplined palette. One accent per scene, no rainbow scatter.
 const ACCENTS: Record<string, string> = {
   hook: '#33E7D4', // cyan
-  masalah: '#8A94A6', // muted grey â€” the "problem" is quiet
-  bagian_1: '#33E7D4', // cornea â€” cyan
-  bagian_2: '#FFB13C', // lens â€” amber
-  bagian_3: '#FF4D8D', // retina â€” magenta
-  bagian_4: '#43E08A', // glasses â€” green
+  masalah: '#8A94A6', // muted grey — the "problem" is quiet
+  bagian_1: '#33E7D4', // cornea — cyan
+  bagian_2: '#FFB13C', // lens — amber
+  bagian_3: '#FF4D8D', // retina — magenta
+  bagian_4: '#43E08A', // glasses — green
   bagian_5: '#43E08A',
-  kenapa_penting: '#F4F7FB', // white â€” the point is clean
-  pilihan_kita: '#FFB13C', // amber â€” product
+  kenapa_penting: '#F4F7FB', // white — the point is clean
+  pilihan_kita: '#FFB13C', // amber — product
   cta_disclaimer: '#8A94A6', // quiet
   // Pedas-specific accents
   pedas_hook: '#FF4D6A', // chili red
@@ -113,7 +113,7 @@ const FONT = 'Inter, system-ui, -apple-system, sans-serif';
 const GOOD = '#43E08A';
 const BAD = '#FF4D6A';
 
-// â”€â”€ timing helpers â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── timing helpers ────────────────────────────────────────────────────────────
 export const TRANSITION_FRAMES = 14;
 const HEAD = TRANSITION_FRAMES;
 // Ruang napas setelah VO selesai. Harus >= TRANSITION_FRAMES supaya transisi
@@ -178,7 +178,7 @@ function LightParticles({ progress, frame, rays, accent, count = 6 }: { progress
   );
 }
 
-// Cornea: a translucent water-lens dome with light bending through it â€” enhanced with particle flow
+// Cornea: a translucent water-lens dome with light bending through it — enhanced with particle flow
 function CorneaIllustration({ progress, accent }: { progress: number; accent: string }) {
   const frame = useCurrentFrame();
   const bendStart = interpolate(progress, [0.2, 0.6], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
@@ -214,7 +214,7 @@ function CorneaIllustration({ progress, accent }: { progress: number; accent: st
       </defs>
       {/* eye cross-section outline */}
       <ellipse cx="200" cy="200" rx="150" ry="100" fill="none" stroke="#2A3446" strokeWidth="3" opacity="0.6" />
-      {/* cornea dome (front) â€” with glow when active */}
+      {/* cornea dome (front) — with glow when active */}
       <path
         d="M 60 140 Q 20 200 60 260"
         fill="url(#corneaGlow)"
@@ -225,7 +225,7 @@ function CorneaIllustration({ progress, accent }: { progress: number; accent: st
         filter="url(#corneaBlur)"
       />
       <path d="M 60 140 Q 20 200 60 260" fill={accent} opacity={domeOpacity * 0.15} />
-      {/* incoming light rays â€” animated draw */}
+      {/* incoming light rays — animated draw */}
       <g opacity={bendStart}>
         {raysIn.map((r, i) => (
           <line
@@ -256,15 +256,15 @@ function CorneaIllustration({ progress, accent }: { progress: number; accent: st
       <LightParticles progress={bendStart} frame={frame} rays={raysConv} accent={accent} count={4} />
       {/* label tick */}
       <line x1="60" y1="260" x2="60" y2="320" stroke={accent} strokeWidth={2} opacity={domeOpacity * 0.6} />
-      <text x="66" y="340" fill={accent} fontSize="22" fontFamily={FONT} fontWeight="600">kornea â€” 2/3 daya fokus</text>
+      <text x="66" y="340" fill={accent} fontSize="22" fontFamily={FONT} fontWeight="600">kornea — 2/3 daya fokus</text>
     </svg>
   );
 }
 
-// Eye lens: an elastic biconvex that squishes between far/near focus â€” with breathing + particles
+// Eye lens: an elastic biconvex that squishes between far/near focus — with breathing + particles
 function LensIllustration({ progress, accent }: { progress: number; accent: string }) {
   const frame = useCurrentFrame();
-  // lens bulges back and forth to show accommodation â€” natural breathing
+  // lens bulges back and forth to show accommodation — natural breathing
   const breath = Math.sin(frame * 0.08);
   const bulge = Math.sin(progress * Math.PI * 2) * 18 + breath * 4;
   const lensW = 46 + bulge;
@@ -291,7 +291,7 @@ function LensIllustration({ progress, accent }: { progress: number; accent: stri
         </filter>
       </defs>
       <ellipse cx="200" cy="200" rx="150" ry="100" fill="none" stroke="#2A3446" strokeWidth="3" opacity="0.6" />
-      {/* the elastic lens â€” breathing + width changes with accommodation */}
+      {/* the elastic lens — breathing + width changes with accommodation */}
       <g filter="url(#lensBlur)">
         <ellipse
           cx="150"
@@ -304,7 +304,7 @@ function LensIllustration({ progress, accent }: { progress: number; accent: stri
         />
         <ellipse cx="150" cy="200" rx={lensW * 0.55} ry={lensH * 0.55} fill={accent} opacity="0.15" />
       </g>
-      {/* ciliary muscle hints â€” contract/relax with lens */}
+      {/* ciliary muscle hints — contract/relax with lens */}
       <g transform={`translate(150 200) rotate(${breath * 5}) translate(-150 -200)`}>
         <path d="M 110 150 Q 90 200 110 250" fill="none" stroke="#2A3446" strokeWidth="5" opacity="0.8" />
         <path d="M 190 150 Q 210 200 190 250" fill="none" stroke="#2A3446" strokeWidth="5" opacity="0.8" />
@@ -313,22 +313,22 @@ function LensIllustration({ progress, accent }: { progress: number; accent: stri
       <g opacity={rays}>
         <line x1="360" y1="200" x2="150" y2="200" stroke={INK} strokeWidth={3} opacity="0.6" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - rays} />
         <line x1="150" y1="200" x2="300" y2="200" stroke={accent} strokeWidth={4} filter="url(#lensBlur)" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - rays} />
-        {/* focus point â€” moves with focusShift */}
+        {/* focus point — moves with focusShift */}
         <circle cx={300 + focusShift} cy="200" r={10 + 4 * Math.sin(frame / 3)} fill={accent} filter="url(#lensBlur)" />
         <circle cx={300 + focusShift} cy="200" r={18 + 6 * Math.sin(frame / 4)} fill="none" stroke={accent} strokeWidth={2} opacity={0.5} />
       </g>
       {/* particle flow */}
       <LightParticles progress={rays} frame={frame} rays={lensRays} accent={accent} count={4} />
-      <text x="200" y="340" fill={accent} fontSize="22" fontFamily={FONT} fontWeight="600" textAnchor="middle">lensa elastis â€” auto-fokus</text>
+      <text x="200" y="340" fill={accent} fontSize="22" fontFamily={FONT} fontWeight="600" textAnchor="middle">lensa elastis — auto-fokus</text>
       {/* focus shift indicator */}
       <line x1="260" y1="230" x2={260 + focusShift} y2="230" stroke="#2A3446" strokeWidth="2" strokeDasharray="4 4" />
       {/* range label */}
-      <text x="200" y="292" fill={INK} fontSize="18" fontFamily={FONT} opacity="0.8" textAnchor="middle">range: 10â€“14 dioptri</text>
+      <text x="200" y="292" fill={INK} fontSize="18" fontFamily={FONT} opacity="0.8" textAnchor="middle">range: 10–14 dioptri</text>
     </svg>
   );
 }
 
-// Retina: a camera-film frame at the back of the eye â€” with sharp/blur transition drama
+// Retina: a camera-film frame at the back of the eye — with sharp/blur transition drama
 function RetinaIllustration({ progress, accent }: { progress: number; accent: string }) {
   const frame = useCurrentFrame();
   const imageOpacity = interpolate(progress, [0.2, 0.6], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
@@ -355,7 +355,7 @@ function RetinaIllustration({ progress, accent }: { progress: number; accent: st
         </radialGradient>
       </defs>
       <ellipse cx="200" cy="200" rx="150" ry="100" fill="none" stroke="#2A3446" strokeWidth="3" opacity="0.6" />
-      {/* retina as film frame at back â€” glows when sharp */}
+      {/* retina as film frame at back — glows when sharp */}
       <rect
         x="288" y="140" width="34" height="120" rx="4"
         fill={isSharp ? "url(#retinaGrad)" : `${accent}20`}
@@ -363,7 +363,7 @@ function RetinaIllustration({ progress, accent }: { progress: number; accent: st
         strokeWidth={isSharp ? 5 : 3}
         filter={isSharp ? "url(#retinaGlow)" : undefined}
       />
-      {/* film sprocket holes â€” animate when sharp */}
+      {/* film sprocket holes — animate when sharp */}
       {[0,1,2,3,4].map((i) => (
         <circle
           key={i}
@@ -377,7 +377,7 @@ function RetinaIllustration({ progress, accent }: { progress: number; accent: st
           {isSharp && <animate attributeName="r" values="4;6;4" dur="1.5s" repeatCount="indefinite" />}
         </circle>
       ))}
-      {/* light path â€” blurry to sharp transition */}
+      {/* light path — blurry to sharp transition */}
       <g opacity={imageOpacity}>
         <line x1="60" y1="200" x2="305" y2="200" stroke={INK} strokeWidth="3" opacity="0.5" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - imageOpacity} />
         <circle cx="305" cy="200" r={isSharp ? 8 : 12} fill={isSharp ? GOOD : BAD} filter={isSharp ? "url(#retinaGlow)" : "url(#retinaBlur)"} />
@@ -395,13 +395,13 @@ function RetinaIllustration({ progress, accent }: { progress: number; accent: st
       </g>
       <text x="305" y="310" fill={accent} fontSize="22" fontFamily={FONT} fontWeight="600" textAnchor="middle">retina = layar bayangan</text>
       <text x="305" y="335" fill={isSharp ? GOOD : BAD} fontSize="18" fontFamily={FONT} fontWeight={isSharp ? 700 : 500} textAnchor="middle">
-        {isSharp ? 'FOKUS PAS âœ“' : 'MENUNGGU FOKUS...'}
+        {isSharp ? 'FOKUS PAS ✓' : 'MENUNGGU FOKUS...'}
       </text>
     </svg>
   );
 }
 
-// Glasses: a frame with a concave lens that shifts the focal point to the retina â€” dramatic focus pull
+// Glasses: a frame with a concave lens that shifts the focal point to the retina — dramatic focus pull
 function GlassesIllustration({ progress, accent }: { progress: number; accent: string }) {
   const frame = useCurrentFrame();
   const shiftProgress = interpolate(progress, [0.15, 0.55], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
@@ -446,13 +446,13 @@ function GlassesIllustration({ progress, accent }: { progress: number; accent: s
       <ellipse cx="200" cy="200" rx="150" ry="100" fill="none" stroke="#2A3446" strokeWidth="3" opacity="0.6" />
       {/* retina target */}
       <rect x="288" y="140" width="34" height="120" rx="4" fill={isCorrected ? "url(#lensGrad)" : "none"} stroke={isCorrected ? GOOD : "#2A3446"} strokeWidth={isCorrected ? 4 : 2} />
-      {/* incoming rays â€” before lens */}
+      {/* incoming rays — before lens */}
       <g opacity={lensAppear}>
         {raysIn.map((r, i) => (
           <line key={i} x1={r[0]} y1={r[1]} x2={r[2]} y2={r[3]} stroke={INK} strokeWidth={3} opacity="0.7" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - lensAppear} />
         ))}
       </g>
-      {/* concave lens in front of eye â€” slides in */}
+      {/* concave lens in front of eye — slides in */}
       <g opacity={lensAppear} transform={`translate(${(1 - lensAppear) * -30} 0)`}>
         <path d="M 60 130 Q 90 200 60 270" fill="url(#lensGrad)" stroke={accent} strokeWidth="10" strokeLinecap="round" filter="url(#glassesGlow)" />
         <path d="M 60 130 Q 90 200 60 270" fill="none" stroke={INK} strokeWidth="2" opacity="0.3" />
@@ -460,7 +460,7 @@ function GlassesIllustration({ progress, accent }: { progress: number; accent: s
         <path d="M 65 160 Q 72 200 65 240" stroke={INK} strokeWidth={1.5} opacity="0.4" />
         <path d="M 83 160 Q 76 200 83 240" stroke={INK} strokeWidth={1.5} opacity="0.4" />
       </g>
-      {/* rays through lens â€” diverging then converging on retina */}
+      {/* rays through lens — diverging then converging on retina */}
       <g opacity={shiftProgress}>
         {raysThroughLens.map((r, i) => (
           <line
@@ -472,7 +472,7 @@ function GlassesIllustration({ progress, accent }: { progress: number; accent: s
             pathLength={1} strokeDasharray={1} strokeDashoffset={1 - shiftProgress}
           />
         ))}
-        {/* focus point â€” dramatic arrival on retina */}
+        {/* focus point — dramatic arrival on retina */}
         <g>
           <circle
             cx={focusX} cy="200"
@@ -495,19 +495,19 @@ function GlassesIllustration({ progress, accent }: { progress: number; accent: s
       {/* particle flow through glasses */}
       <LightParticles progress={lensAppear} frame={frame} rays={raysIn} accent={accent} count={4} />
       <LightParticles progress={shiftProgress} frame={frame} rays={raysThroughLens} accent={accent} count={4} />
-      {/* labels â€” dua baris terpisah supaya tidak saling menimpa */}
+      {/* labels — dua baris terpisah supaya tidak saling menimpa */}
       <text x="200" y="320" fill={accent} fontSize="20" fontFamily={FONT} fontWeight="600" textAnchor="middle">
-        lensa cekung â€” koreksi
+        lensa cekung — koreksi
       </text>
       <text x="200" y="358" fill={isCorrected ? GOOD : BAD} fontSize="18" fontFamily={FONT} fontWeight="700" textAnchor="middle">
-        {isCorrected ? 'FOKUS PAS DI RETINA âœ“' : 'KOREKSI BERLANGSUNG...'}
+        {isCorrected ? 'FOKUS PAS DI RETINA ✓' : 'KOREKSI BERLANGSUNG...'}
       </text>
     </svg>
   );
 }
 
-// Scene "masalah" sebelumnya return null â†’ 70% frame jadi hitam.
-// Motif blur â†’ fokus ini dipakai untuk semua topik.
+// Scene "masalah" sebelumnya return null → 70% frame jadi hitam.
+// Motif blur → fokus ini dipakai untuk semua topik.
 function BlurFocusIllustration({progress, accent}: {progress: number; accent: string}) {
   const frame = useCurrentFrame();
   const sharp = interpolate(progress, [0.12, 0.55], [0, 1], {
@@ -579,9 +579,9 @@ function BlurFocusIllustration({progress, accent}: {progress: number; accent: st
   );
 }
 
-// â”€â”€ Pedas-specific illustrations â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── Pedas-specific illustrations ──────────────────────────────────────────────
 
-// Hook: Chili pepper morphing into brain â€” the "pain = reward" concept
+// Hook: Chili pepper morphing into brain — the "pain = reward" concept
 function PedasHookIllustration({ progress, accent }: { progress: number; accent: string }) {
   const frame = useCurrentFrame();
   const pulse = 1 + 0.08 * Math.sin(frame / 4);
@@ -617,7 +617,7 @@ function PedasHookIllustration({ progress, accent }: { progress: number; accent:
           <stop offset="100%" stopColor="#6366F1" />
         </linearGradient>
       </defs>
-      {/* Chili pepper â€” morphing out */}
+      {/* Chili pepper — morphing out */}
       <g opacity={chiliOpacity} transform={`scale(${chiliScale}) translate(0, -20)`}>
         <path d={chiliPath} fill="url(#chiliGrad)" filter="url(#chiliGlow)" stroke={accent} strokeWidth="4" />
         {/* Stem */}
@@ -644,7 +644,7 @@ function PedasHookIllustration({ progress, accent }: { progress: number; accent:
           );
         })}
       </g>
-      {/* Brain â€” morphing in */}
+      {/* Brain — morphing in */}
       <g opacity={brainOpacity} transform={`scale(${brainScale}) translate(0, 10)`}>
         <path d={brainLeft} fill="url(#brainGrad)" stroke="#A78BFA" strokeWidth="3" opacity="0.8" filter="url(#chiliGlow)" />
         <path d={brainRight} fill="url(#brainGrad)" stroke="#A78BFA" strokeWidth="3" opacity="0.8" filter="url(#chiliGlow)" />
@@ -686,7 +686,7 @@ function PedasHookIllustration({ progress, accent }: { progress: number; accent:
         })}
       </g>
       {/* Label */}
-      <text x="200" y="350" fill={accent} fontSize="22" fontFamily={FONT} fontWeight="600" textAnchor="middle">cabai â†’ sinyal api â†’ otak reward</text>
+      <text x="200" y="350" fill={accent} fontSize="22" fontFamily={FONT} fontWeight="600" textAnchor="middle">cabai → sinyal api → otak reward</text>
     </svg>
   );
 }
@@ -740,7 +740,7 @@ function PedasBagian1Illustration({ progress, accent }: { progress: number; acce
           />
         ))}
       </g>
-      {/* TRPV1 Receptors â€” pulsing when activated */}
+      {/* TRPV1 Receptors — pulsing when activated */}
       <g>
         {receptors.map((r, i) => (
           <g key={`receptor-${i}`} transform={`translate(${r.x} ${r.y}) scale(${receptorPulse})`}>
@@ -758,7 +758,7 @@ function PedasBagian1Illustration({ progress, accent }: { progress: number; acce
           </text>
         </g>
       </g>
-      {/* Nerve fiber â€” animated signal traveling */}
+      {/* Nerve fiber — animated signal traveling */}
       <g opacity={signalProgress}>
         <path d={nervePath} fill="none" stroke="#64748B" strokeWidth="8" strokeLinecap="round" opacity="0.3" />
         {/* Myelin sheath segments */}
@@ -814,12 +814,12 @@ function PedasBagian1Illustration({ progress, accent }: { progress: number; acce
         </g>
       )}
       {/* Label */}
-      <text x="200" y="370" fill={accent} fontSize="22" fontFamily={FONT} fontWeight="600" textAnchor="middle">capsaicin â†’ TRPV1 â†’ sinyal "panas" ke otak</text>
+      <text x="200" y="370" fill={accent} fontSize="22" fontFamily={FONT} fontWeight="600" textAnchor="middle">capsaicin → TRPV1 → sinyal "panas" ke otak</text>
     </svg>
   );
 }
 
-// Bagian 2: Brain releasing endorphin + dopamine â€” "natural high"
+// Bagian 2: Brain releasing endorphin + dopamine — "natural high"
 function PedasBagian2Illustration({ progress, accent }: { progress: number; accent: string }) {
   const frame = useCurrentFrame();
   const releaseProgress = interpolate(progress, [0.15, 0.7], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
@@ -854,7 +854,7 @@ function PedasBagian2Illustration({ progress, accent }: { progress: number; acce
       {/* Corpus callosum */}
       <ellipse cx="200" cy="200" rx="12" ry="30" fill="#1E293B" stroke="#334155" strokeWidth="1" opacity="0.5" />
 
-      {/* Endorphin release â€” left side (pain relief) */}
+      {/* Endorphin release — left side (pain relief) */}
       <g opacity={releaseProgress}>
         {[0, 1, 2, 3, 4, 5].map((i) => {
           const angle = (i / 6) * Math.PI * 2 + frame * 0.01;
@@ -881,14 +881,14 @@ function PedasBagian2Illustration({ progress, accent }: { progress: number; acce
           );
         })}
         <text x="150" y="100" fill={endorphinColor} fontSize="20" fontFamily={FONT} fontWeight="800" textAnchor="middle" opacity={releaseProgress}>
-          ENDORPHIN ðŸ›¡ï¸
+          ENDORPHIN 🎁
         </text>
         <text x="150" y="125" fill="#94A3B8" fontSize="16" fontFamily={FONT} textAnchor="middle" opacity={releaseProgress * 0.8}>
           penghilang sakit alami
         </text>
       </g>
 
-      {/* Dopamine release â€” right side (pleasure/reward) */}
+      {/* Dopamine release — right side (pleasure/reward) */}
       <g opacity={releaseProgress}>
         {[0, 1, 2, 3, 4, 5].map((i) => {
           const angle = (i / 6) * Math.PI * 2 + frame * 0.015 + Math.PI / 6;
@@ -914,7 +914,7 @@ function PedasBagian2Illustration({ progress, accent }: { progress: number; acce
           );
         })}
         <text x="250" y="100" fill={dopamineColor} fontSize="20" fontFamily={FONT} fontWeight="800" textAnchor="middle" opacity={releaseProgress}>
-          DOPAMINE âš¡
+          DOPAMINE ⚡
         </text>
         <text x="250" y="125" fill="#94A3B8" fontSize="16" fontFamily={FONT} textAnchor="middle" opacity={releaseProgress * 0.8}>
           hormon kenikmatan
@@ -939,12 +939,12 @@ function PedasBagian2Illustration({ progress, accent }: { progress: number; acce
       </g>
 
       {/* Label */}
-      <text x="200" y="350" fill={accent} fontSize="22" fontFamily={FONT} fontWeight="600" textAnchor="middle">sakit â†’ endorphin + dopamine = "high" gratis</text>
+      <text x="200" y="350" fill={accent} fontSize="22" fontFamily={FONT} fontWeight="600" textAnchor="middle">sakit → endorphin + dopamine = "high" gratis</text>
     </svg>
   );
 }
 
-// Bagian 3: Tolerance graph â€” rising tolerance, need more spice for same hit
+// Bagian 3: Tolerance graph — rising tolerance, need more spice for same hit
 function PedasBagian3Illustration({ progress, accent }: { progress: number; accent: string }) {
   const frame = useCurrentFrame();
   const graphProgress = interpolate(progress, [0.1, 0.8], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
@@ -1010,7 +1010,7 @@ function PedasBagian3Illustration({ progress, accent }: { progress: number; acce
         {[2, 4, 6, 8, 10].map((i) => (
           <text key={`yl-${i}`} x={45} y={mapY(i) + 5} fill="#94A3B8" fontSize="14" fontFamily={FONT} textAnchor="end">{i}</text>
         ))}
-        {/* X axis labels â€” teks pendek, horizontal (vertical-rl bikin kepotong) */}
+        {/* X axis labels — teks pendek, horizontal (vertical-rl bikin kepotong) */}
         {basePoints.map((p, i) => (
           <text key={`xl-${i}`} x={mapX(p.x)} y={330} fill="#94A3B8" fontSize="13" fontFamily={FONT} textAnchor="middle">
             {['0', '1', '3', '6', '9', '12'][i]}
@@ -1018,7 +1018,7 @@ function PedasBagian3Illustration({ progress, accent }: { progress: number; acce
         ))}
         <text x={200} y={352} fill="#64748B" fontSize="12" fontFamily={FONT} textAnchor="middle">bulan</text>
       </g>
-      {/* Tolerance curve â€” rising */}
+      {/* Tolerance curve — rising */}
       <g opacity={graphProgress} filter="url(#graphGlow)">
         <path
           d={`M ${basePoints.map((p, i) => {
@@ -1050,7 +1050,7 @@ function PedasBagian3Illustration({ progress, accent }: { progress: number; acce
           );
         })}
       </g>
-      {/* Dopamine response curve â€” declining */}
+      {/* Dopamine response curve — declining */}
       <g opacity={graphProgress * 0.8} filter="url(#graphGlow)">
         <path
           d={`M ${dopaminePoints.map((p, i) => {
@@ -1073,11 +1073,11 @@ function PedasBagian3Illustration({ progress, accent }: { progress: number; acce
       <g opacity={graphProgress}>
         <g transform="translate(60, 40)">
           <line x1={0} y1={0} x2={30} y2={0} stroke="url(#toleranceGrad)" strokeWidth={4} />
-          <text x={40} y={5} fill="#E2E8F0" fontSize="16" fontFamily={FONT}>Toleransi Capsaicin â†—</text>
+          <text x={40} y={5} fill="#E2E8F0" fontSize="16" fontFamily={FONT}>Toleransi Capsaicin ↑</text>
         </g>
         <g transform="translate(60, 65)">
           <line x1={0} y1={0} x2={30} y2={0} stroke="url(#dopamineGrad)" strokeWidth={3} strokeDasharray="8 6" />
-          <text x={40} y={5} fill="#E2E8F0" fontSize="16" fontFamily={FONT}>Respons Dopamine â†˜</text>
+          <text x={40} y={5} fill="#E2E8F0" fontSize="16" fontFamily={FONT}>Respons Dopamine ↘</text>
         </g>
       </g>
       {/* Warning zone */}
@@ -1089,12 +1089,12 @@ function PedasBagian3Illustration({ progress, accent }: { progress: number; acce
         </g>
       )}
       {/* Label */}
-      <text x="200" y="378" fill={accent} fontSize="16" fontFamily={FONT} fontWeight="600" textAnchor="middle">makin sering â†’ toleransi naik</text>
+      <text x="200" y="378" fill={accent} fontSize="16" fontFamily={FONT} fontWeight="600" textAnchor="middle">makin sering → toleransi naik</text>
     </svg>
   );
 }
 
-// Bagian 4: Social/Psychological â€” benign masochism + social identity
+// Bagian 4: Social/Psychological — benign masochism + social identity
 function PedasBagian4Illustration({ progress, accent }: { progress: number; accent: string }) {
   const frame = useCurrentFrame();
   const socialProgress = interpolate(progress, [0.1, 0.7], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
@@ -1215,7 +1215,7 @@ function PedasBagian4Illustration({ progress, accent }: { progress: number; acce
   );
 }
 
-// CTA: Question mark with chili â€” "Level berapa kamu?"
+// CTA: Question mark with chili — "Level berapa kamu?"
 function PedasCtaIllustration({ progress, accent }: { progress: number; accent: string }) {
   const frame = useCurrentFrame();
   const popIn = interpolate(progress, [0, 0.2], [0, 1], { extrapolateLeft: 'clamp' });
@@ -1303,12 +1303,12 @@ function PedasCtaIllustration({ progress, accent }: { progress: number; accent: 
       })}
       {/* Label */}
       <text x="200" y="340" fill={accent} fontSize="24" fontFamily={FONT} fontWeight="700" textAnchor="middle" opacity={popIn}>LEVEL BERAPA KAMU?</text>
-      <text x="200" y="370" fill="#94A3B8" fontSize="18" fontFamily={FONT} textAnchor="middle" opacity={popIn * 0.8}>Comment di bawah! ðŸ‘‡</text>
+      <text x="200" y="370" fill="#94A3B8" fontSize="18" fontFamily={FONT} textAnchor="middle" opacity={popIn * 0.8}>Comment di bawah! 👇</text>
     </svg>
   );
 }
 
-// â”€â”€ generic visual components (kept, restyled) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── generic visual components (kept, restyled) ───────────────────────────────
 
 function BigNumber({
   value,
@@ -1322,7 +1322,7 @@ function BigNumber({
   unit: string;
   accent: string;
   progress: number;
-  /** Kalau diisi, angka menghitung naik dari 0 â†’ to (efek "data masuk"). */
+  /** Kalau diisi, angka menghitung naik dari 0 → to (efek "data masuk"). */
   to?: number;
   suffix?: string;
 }) {
@@ -1461,13 +1461,13 @@ function ProductCard({
         <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
           {kelebihan.map((k, i) => (
             <div key={`k-${i}`} style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-              <span style={{ color: '#43E08A', fontSize: 34, fontWeight: 900, fontFamily: FONT }}>âœ“</span>
+              <span style={{ color: '#43E08A', fontSize: 34, fontWeight: 900, fontFamily: FONT }}>✓</span>
               <span style={{ fontSize: 32, color: INK, fontWeight: 500, fontFamily: FONT }}>{k}</span>
             </div>
           ))}
           {kekurangan.map((k, i) => (
             <div key={`x-${i}`} style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-              <span style={{ color: '#FF4D6A', fontSize: 34, fontWeight: 900, fontFamily: FONT }}>âœ—</span>
+              <span style={{ color: '#FF4D6A', fontSize: 34, fontWeight: 900, fontFamily: FONT }}>✗</span>
               <span style={{ fontSize: 32, color: '#8A94A6', fontWeight: 500, fontFamily: FONT }}>{k}</span>
             </div>
           ))}
@@ -1497,11 +1497,11 @@ function Disclaimer({
   );
 }
 
-// â”€â”€ SVG illustrations: one distinct object per scene part â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── SVG illustrations: one distinct object per scene part ─────────────────────
 // Helper: animated light particles along a path
 type RayTuple = [number, number, number, number];
 
-// â”€â”€ enhanced scene components (kopi_bab specific) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── enhanced scene components (kopi_bab specific) ─────────────────────────────
 function SceneVisual({ beat, accent }: { beat: BedahBeat; accent: string }) {
   const { fps } = useVideoConfig();
   const frame = useCurrentFrame();
@@ -1545,7 +1545,7 @@ function SceneVisual({ beat, accent }: { beat: BedahBeat; accent: string }) {
               transform: `rotate(${Math.sin(frame * 0.06) * 6}deg)`,
             }}
           >
-            â˜•
+            ☕
           </div>
         </AbsoluteFill>
       );
@@ -1588,7 +1588,7 @@ function SceneVisual({ beat, accent }: { beat: BedahBeat; accent: string }) {
             opacity: appearA
           }}>
             <div style={{fontSize: 42, color: '#8A94A6', fontWeight: 700, textAlign: 'center'}}>TANPA KOPI</div>
-            <div style={{fontSize: 58, color: '#8A94A6', marginTop: 26}}>âœ“ Normal</div>
+            <div style={{fontSize: 58, color: '#8A94A6', marginTop: 26}}>✓ Normal</div>
           </div>
           <div style={{
             height: 600, borderRadius: 30,
@@ -1611,7 +1611,7 @@ function SceneVisual({ beat, accent }: { beat: BedahBeat; accent: string }) {
       return (
         <AbsoluteFill style={{display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', fontFamily: FONT}}>
           {particles}
-          {/* Simplified stomach â†’ colon diagram */}
+          {/* Simplified stomach → colon diagram */}
           <svg viewBox="0 0 620 400" width="620" height="400" style={{opacity: pathAppear, fontFamily: FONT}}>
             <path d="M 120 250 Q 120 140 220 150" fill="none" stroke={accent} strokeWidth="8"
               strokeDasharray="1000" strokeDashoffset={1000 * (1 - pathAppear)} />
@@ -1642,7 +1642,7 @@ function SceneVisual({ beat, accent }: { beat: BedahBeat; accent: string }) {
 
     case 's05': // Checklist with staggered animation
       const items = [
-        {text: 'Kafein: blok adenosine â†’ kontraksi â†‘', delay: 0},
+        {text: 'Kafein: blok adenosine → kontraksi â†‘', delay: 0},
         {text: 'Decaf: tetap 50% efek', delay: 15},
         {text: 'Kafein = pembantu, bukan utama', delay: 30}
       ];
@@ -1660,7 +1660,7 @@ function SceneVisual({ beat, accent }: { beat: BedahBeat; accent: string }) {
                 fontWeight: i === 2 ? 800 : 600,
                 marginBottom: 30, display: 'flex', alignItems: 'center', gap: 20
               }}>
-                <span style={{fontSize: 40, color: accent}}>âœ“</span>
+                <span style={{fontSize: 40, color: accent}}>✓</span>
                 {item.text}
               </div>
             );
@@ -1670,8 +1670,8 @@ function SceneVisual({ beat, accent }: { beat: BedahBeat; accent: string }) {
 
     case 's06': // Three types comparison
       const types = [
-        {label: 'NORMAL', time: '4 min â†’ toilet', color: '#60A5FA'},
-        {label: 'SENSITIF (IBS)', time: '1 min â†’ toilet', color: accent},
+        {label: 'NORMAL', time: '4 min → toilet', color: '#60A5FA'},
+        {label: 'SENSITIF (IBS)', time: '1 min → toilet', color: accent},
         {label: 'TOLERANSI TINGGI', time: 'nggak pengaruh', color: '#43E08A'}
       ];
       return (
@@ -1701,7 +1701,7 @@ function SceneVisual({ beat, accent }: { beat: BedahBeat; accent: string }) {
     case 's07': // Checklist with success marks
       const benefits = [
         'Trigger alami, bukan obat',
-        'Efek cepat (4â€“30 menit)',
+        'Efek cepat (4–30 menit)',
         'Bisa jadi rutinitas pagi'
       ];
       return (
@@ -1716,7 +1716,7 @@ function SceneVisual({ beat, accent }: { beat: BedahBeat; accent: string }) {
                 fontSize: 52, color: '#F4F7FB', fontWeight: 700,
                 marginBottom: 35, display: 'flex', alignItems: 'center', gap: 25
               }}>
-                <span style={{fontSize: 44, color: '#43E08A'}}>âœ“</span>
+                <span style={{fontSize: 44, color: '#43E08A'}}>✓</span>
                 {b}
               </div>
             );
@@ -1743,7 +1743,7 @@ function SceneVisual({ beat, accent }: { beat: BedahBeat; accent: string }) {
             <div style={{display: 'flex', flexDirection: 'column', gap: 16}}>
               {['Timing: 30 menit setelah makan', 'Dark roast = lebih aman', 'Makan dulu, minum baru'].map((k, i) => (
                 <div key={i} style={{fontSize: 38, color: '#F4F7FB', display: 'flex', alignItems: 'center', gap: 15}}>
-                  <span style={{color: '#43E08A', fontSize: 32}}>âœ“</span> {k}
+                  <span style={{color: '#43E08A', fontSize: 32}}>✓</span> {k}
                 </div>
               ))}
             </div>
@@ -1759,7 +1759,7 @@ function SceneVisual({ beat, accent }: { beat: BedahBeat; accent: string }) {
   }
 };
 
-// â”€â”€ layout / motion helpers â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── layout / motion helpers ──────────────────────────────────────────────────
 
 type Topic = 'kacamata' | 'pedas' | 'kopi';
 
@@ -1770,7 +1770,7 @@ const topicOf = (meta: BedahMeta): Topic => {
   return 'kacamata';
 };
 
-// Output LLM sering membawa sisa markdown "**" â€” jangan pernah tampil di layar.
+// Output LLM sering membawa sisa markdown "**" — jangan pernah tampil di layar.
 const cleanText = (s?: string) => (s ?? '').replace(/\*{1,3}/g, '').replace(/\s+/g, ' ').trim();
 
 const headlineSize = (t: string) =>
@@ -1780,7 +1780,7 @@ const clampSentence = (s: string, max = 140) => {
   if (s.length <= max) return s;
   const cut = s.slice(0, max);
   const end = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('? '), cut.lastIndexOf('! '));
-  return end > 40 ? cut.slice(0, end + 1) : cut.replace(/\s+\S*$/, '') + 'â€¦';
+  return end > 40 ? cut.slice(0, end + 1) : cut.replace(/\s+\S*$/, '') + '…';
 };
 
 function WordsIn({text, delay = 0, style}: {text: string; delay?: number; style?: React.CSSProperties}) {
@@ -1859,7 +1859,7 @@ function SceneBackdrop({accent, frame, variant}: {accent: string; frame: number;
   );
 }
 
-// â”€â”€ main Bedah component â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── main Bedah component ──────────────────────────────────────────────────────
 
 export type BedahProps = {
   meta: BedahMeta;
