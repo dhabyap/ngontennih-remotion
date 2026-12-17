@@ -44,7 +44,14 @@ export type BedahBeat = {
     | 'bagian_5'
     | 'kenapa_penting'
     | 'pilihan_kita'
-    | 'cta_disclaimer';
+    | 'cta_disclaimer'
+    | 'cegukan_hook'
+    | 'cegukan_bagian_1'
+    | 'cegukan_bagian_2'
+    | 'cegukan_bagian_3'
+    | 'cegukan_bagian_4'
+    | 'cegukan_bagian_5'
+    | 'cegukan_cta';
   text: string;
   subtext: string;
   voiceover: string;
@@ -57,7 +64,7 @@ export type BedahBeat = {
   audio_duration_frames?: number;
 };
 
-export type Topic = 'kacamata' | 'pedas' | 'kopi' | 'crypto' | 'sunscreen';
+export type Topic = 'kacamata' | 'pedas' | 'kopi' | 'crypto' | 'sunscreen' | 'cegukan';
 
 export type BedahMeta = {
   judul: string;

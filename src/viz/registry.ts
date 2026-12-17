@@ -7,6 +7,7 @@ import {LensIllustration} from './eye/Lens';
 import {RetinaIllustration} from './eye/Retina';
 import {GlassesIllustration} from './eye/Glasses';
 import {BlurFocusIllustration} from './eye/BlurFocus';
+import {DiaphragmIllustration} from './cegukan/Diaphragm';
 
 export type IllustrationProps = {progress: number; accent: string};
 
@@ -20,6 +21,7 @@ const eyeMap: Record<string, React.FC<IllustrationProps> | null> = {
 };
 
 export const getIllustration = (topic: Topic, sceneType: string): React.FC<IllustrationProps> | null => {
+  if (topic === 'cegukan') return sceneType.startsWith('cegukan_bagian_') ? DiaphragmIllustration : null;
   if (topic !== 'kacamata') return null;
   return eyeMap[sceneType] ?? null;
 };

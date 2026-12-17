@@ -6,6 +6,7 @@ import {Shorts, Beat} from './Shorts';
 type ShortsProps = {beats?: Beat[]; loop?: boolean};
 import {Bedah, BedahProps, audioSrcOf, totalFrames} from './compositions/Bedah';
 import {KACAMATA_BEATS, KACAMATA_META, KACAMATA_PILIHAN} from './kacamata';
+import {CEGUKAN_BEATS, CEGUKAN_META} from './cegukan';
 
 export const DEFAULT_BEATS: Beat[] = [
   {text: 'PRODUK', subtext: 'Yang kamu pakai setiap hari', duration_frames: 90},
@@ -59,6 +60,16 @@ export const RemotionRoot: React.FC = () => {
         width={1080}
         height={1920}
         defaultProps={{meta: KACAMATA_META, beats: KACAMATA_BEATS, pilihan_kita: KACAMATA_PILIHAN}}
+        calculateMetadata={calcBedah}
+      />
+      <Composition
+        id="Cegukan"
+        component={Bedah}
+        durationInFrames={totalFrames(CEGUKAN_BEATS, CEGUKAN_META.fps)}
+        fps={CEGUKAN_META.fps}
+        width={1080}
+        height={1920}
+        defaultProps={{meta: CEGUKAN_META, beats: CEGUKAN_BEATS}}
         calculateMetadata={calcBedah}
       />
     </>
