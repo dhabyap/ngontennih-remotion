@@ -149,7 +149,7 @@ export const SceneContent: React.FC<{
   });
 
   const vProps = (beat.visual?.props ?? {}) as Record<string, unknown>;
-  const showIllustration = ['masalah', 'bagian_1', 'bagian_2', 'bagian_3', 'bagian_4', 'bagian_5'].includes(beat.scene_type);
+  const showIllustration = ['masalah', 'bagian_1', 'bagian_2', 'bagian_3', 'bagian_4', 'bagian_5'].includes(beat.scene_type) || beat.scene_type.startsWith('cegukan_bagian_');
   const generic = !showIllustration ? beat.visual?.component : undefined;
 
   // Kamera: 4 gerakan bergantian

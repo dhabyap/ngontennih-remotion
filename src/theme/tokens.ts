@@ -8,6 +8,9 @@ export const colors = {
   bad: '#FF4D6A',
   caption: '#C7D0DE',
   progressTrack: '#0F1622',
+  diaphragm: '#FF7A59',
+  hiccupGold: '#FFC857',
+  breathBlue: '#54C6EB',
 } as const;
 
 export const FONT = 'Inter, system-ui, -apple-system, sans-serif';
@@ -21,6 +24,13 @@ export const alpha = (hex: string, amount: number): string => {
 // ── Accents per scene_type ─────────────────────────────────────────────────
 export const ACCENTS: Record<string, string> = {
   hook: '#33E7D4',
+  cegukan_hook: colors.hiccupGold,
+  cegukan_bagian_1: colors.breathBlue,
+  cegukan_bagian_2: colors.diaphragm,
+  cegukan_bagian_3: colors.hiccupGold,
+  cegukan_bagian_4: colors.breathBlue,
+  cegukan_bagian_5: colors.diaphragm,
+  cegukan_cta: colors.breathBlue,
   masalah: '#8A94A6',
   bagian_1: '#33E7D4',
   bagian_2: '#FFB13C',
