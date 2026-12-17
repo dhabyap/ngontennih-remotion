@@ -21,11 +21,8 @@ type ShortsProps = {
   loop?: boolean;
 };
 
-const DEFAULT_BEATS: Beat[] = [
-  {text: 'PRODUK', subtext: 'Yang kamu pakai setiap hari', duration_frames: 90},
-  {text: 'FISIKA', subtext: 'Dibalik yang terlihat sederhana', duration_frames: 90},
-  {text: 'DESAIN', subtext: 'Bukan sulap, tapi logika', duration_frames: 90},
-];
+// DEFAULT_BEATS now defined in Root.tsx (single source of truth, F11)
+import {DEFAULT_BEATS} from './Root';
 
 const THEMES = [
   {bg1:'#0d1117', bg2:'#0d1a2e', accent:'#f59e0b', glow:'#f59e0b50', icon:'🏦'},

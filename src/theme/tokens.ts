@@ -15,3 +15,23 @@ export const alpha = (hex: string, amount: number): string => {
   const a = Math.round(amount * 255).toString(16).padStart(2, '0');
   return `${hex}${a}`;
 };
+
+// ── Accents per scene_type ─────────────────────────────────────────────────
+export const ACCENTS: Record<string, string> = {
+  hook: '#33E7D4',
+  masalah: '#8A94A6',
+  bagian_1: '#33E7D4',
+  bagian_2: '#FFB13C',
+  bagian_3: '#FF4D8D',
+  bagian_4: '#43E08A',
+  bagian_5: '#43E08A',
+  kenapa_penting: '#F4F7FB',
+  pilihan_kita: '#FFB13C',
+  cta_disclaimer: '#8A94A6',
+  pedas_hook: '#FF4D6A',
+  pedas_bagian_1: '#FF6B35',
+  pedas_bagian_2: '#A78BFA',
+  pedas_bagian_3: '#FBBF24',
+  pedas_bagian_4: '#33E7D4',
+  pedas_cta: '#FF4D6A',
+};
