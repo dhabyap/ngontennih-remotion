@@ -83,6 +83,7 @@ Jangan instal `node_modules` dari OS lain. Instal ulang dependensi pada setiap k
 ```bash
 npm start       # Jalankan Remotion Studio
 npm run build   # Render Shorts ke out/video.mp4
+npm run typecheck  # Cek tipe TypeScript tanpa render
 ```
 
 Contoh render komposisi lain:
@@ -106,6 +107,9 @@ Nama komposisi terdaftar di `src/Root.tsx`. File audio yang diperlukan harus ter
 ## Struktur penting
 
 - `src/` — komposisi dan logika video.
+- `src/compositions/` — orchestrator `Bedah` dan shell scene (`Bedah.tsx`, `SceneContent.tsx`).
+- `src/viz/` — ilustrasi per topik (`eye/`, `pedas/`, `coffee/`) plus registry.
+- `src/content/types.ts` — kontrak data, termasuk `coffee_scene` eksplisit untuk kopi.
 - `public/audio/` — aset audio tiap topik.
 - `gen-pedas-audio.py` — skrip bantu audio; perlu Python dan dependensi sendiri bila digunakan.
 - `out/` — hasil render lokal, diabaikan Git.

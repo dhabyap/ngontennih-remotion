@@ -3,7 +3,8 @@
   "private": true,
   "scripts": {
     "start": "npx remotion studio",
-    "build": "npx remotion render src/index.ts Shorts out/video.mp4"
+    "build": "npx remotion render src/index.ts Shorts out/video.mp4",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@react-three/drei": "^9.122.0",
