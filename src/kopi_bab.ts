@@ -21,7 +21,7 @@ export const KOPI_BAB_BEATS: BedahBeat[] = [
     "voiceover": "Gue mau nanya. Kenapa tiap kali lo minum kopi, kaki lo rasanya pengen jalan ke toilet? Riset bilang, tiga puluh persen orang ngalamin ini. Kok bisa ya?",
     "icon": "☕",
     "sfx": "none",
-    "scene_visual": "kopi",
+    "coffee_scene": "s01",
     "audio_file": "audio/s01.mp3",
     "visual": {
       "component": "BigNumber",
@@ -36,7 +36,7 @@ export const KOPI_BAB_BEATS: BedahBeat[] = [
     "voiceover": "Jadi gini. Bukan cuma kafein. Ada tiga mekanisme yang jalan bareng: asam klorogenik, hormon gastrin, dan refleks gastrokolik. Kafein cuma pemain cadangan, bukan yang utama.",
     "icon": "😢",
     "sfx": "none",
-    "scene_visual": "kopi",
+    "coffee_scene": "s02",
     "audio_file": "audio/s02.mp3",
     "visual": {
       "component": "PartLabel",
@@ -51,7 +51,7 @@ export const KOPI_BAB_BEATS: BedahBeat[] = [
     "voiceover": "Pertama, asam klorogenik. Ini komponen utama di kopi. Dia bikin lambung produksi asam lebih banyak, sekaligus ngaduk-usik usus. Satu cangkir aja isinya 70 sampai 350 miligram.",
     "icon": "🧪",
     "sfx": "none",
-    "scene_visual": "kopi",
+    "coffee_scene": "s03",
     "audio_file": "audio/s03.mp3",
   },
   {
@@ -62,7 +62,7 @@ export const KOPI_BAB_BEATS: BedahBeat[] = [
     "voiceover": "Kedua, refleks gastrokolik. Kopi bikin lambung rilis hormon gastrin. Hormon ini ngasih sinyal ke usus besar: Siapin tempat, ada makanan masuk. Prosesnya cepet, cuma empat menit.",
     "icon": "💡",
     "sfx": "none",
-    "scene_visual": "kopi",
+    "coffee_scene": "s04",
     "audio_file": "audio/s04.mp3",
     "visual": {
       "component": "PartLabel",
@@ -77,7 +77,7 @@ export const KOPI_BAB_BEATS: BedahBeat[] = [
     "voiceover": "Ketiga, kafein. Dia ngeblokir reseptor adenosin di usus. Efeknya, kontraksi usus jadi lebih kuat. Tapi percayaa, kopi decaf tetep bikin efek yang sama. Berarti kafein bukan biang kerusaknya.",
     "icon": "⚡",
     "sfx": "none",
-    "scene_visual": "kopi",
+    "coffee_scene": "s05",
     "audio_file": "audio/s05.mp3",
     "visual": {
       "component": "Checklist",
@@ -92,7 +92,7 @@ export const KOPI_BAB_BEATS: BedahBeat[] = [
     "voiceover": "Tapi kenapa ada yang nggak ngalamin? Genetika, toleransi, sama kondisi lambung. Kalau punya IBS atau GERD, tubuhnya 3x lebih sensitif. Jadi wajar efeknya beda tiap orang.",
     "icon": "👥",
     "sfx": "none",
-    "scene_visual": "kopi",
+    "coffee_scene": "s06",
     "audio_file": "audio/s06.mp3",
   },
   {
@@ -103,7 +103,7 @@ export const KOPI_BAB_BEATS: BedahBeat[] = [
     "voiceover": "Intinya, kopi itu trigger alami. Bukan obat, tapi efeknya nyata. Kalau lo mau bikin rutinitas BAB pagi, kopi bisa jadi penopang. Kalau nggak, ya anggap aja minuman biasa.",
     "icon": "💡",
     "sfx": "none",
-    "scene_visual": "kopi",
+    "coffee_scene": "s07",
     "audio_file": "audio/s07.mp3",
     "visual": {
       "component": "Checklist",
@@ -118,7 +118,7 @@ export const KOPI_BAB_BEATS: BedahBeat[] = [
     "voiceover": "Mau aman? Minum setelah 30 menit makan biar lambung nggak kaget. Pilih dark roast, soalnya asam klorogeniknya lebih rendah. Jangan minum kopi kosong kalau punya GERD. Kalau sembelit parah, jangan andal kopi, cek dokter.",
     "icon": "🛺",
     "sfx": "none",
-    "scene_visual": "kopi",
+    "coffee_scene": "s08",
     "audio_file": "audio/s08.mp3",
     "visual": {
       "component": "ProductCard",

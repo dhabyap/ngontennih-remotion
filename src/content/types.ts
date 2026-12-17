@@ -32,6 +32,8 @@ export type VisualSpec =
     }
   | {component: 'Disclaimer'; props: {text?: string}};
 
+export type CoffeeSceneId = 's01' | 's02' | 's03' | 's04' | 's05' | 's06' | 's07' | 's08' | 's09';
+
 export type BedahBeat = {
   id: string;
   scene_type:
@@ -53,9 +55,8 @@ export type BedahBeat = {
   visual?: VisualSpec;
   sfx?: 'whoosh' | 'pop' | 'tick' | 'none';
   icon: string;
-  /** Explicit topic-specific visual set. Only set when the beat has a
-   *  hand-built illustration of its own (e.g. kopi sequence). */
-  scene_visual?: string;
+  /** Eksplisit untuk visual kopi (T7): dipilih dari data, bukan dari beat.id. */
+  coffee_scene?: CoffeeSceneId;
   audio_file?: string;
   audio_duration_frames?: number;
 };

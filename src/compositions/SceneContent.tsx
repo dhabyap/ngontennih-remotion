@@ -15,7 +15,7 @@ import {
   ProductCard,
   Disclaimer,
 } from '../components/hud';
-import {SceneVisualKopi} from './SceneVisualKopi';
+import {SceneCoffee} from '../viz/coffee/SceneCoffee';
 
 // ── motion helpers ─────────────────────────────────────────────────────────
 
@@ -150,11 +150,10 @@ export const SceneContent: React.FC<{
   });
 
   const vProps = (beat.visual?.props ?? {}) as Record<string, unknown>;
-  const hasOwnVisual = Boolean(beat.scene_visual);
+  const coffeeScene = beat.coffee_scene;
   const showIllustration =
-    !hasOwnVisual &&
-    ['masalah', 'bagian_1', 'bagian_2', 'bagian_3', 'bagian_4', 'bagian_5'].includes(beat.scene_type);
-  const generic = !hasOwnVisual && !showIllustration ? beat.visual?.component : undefined;
+    !coffeeScene && ['masalah', 'bagian_1', 'bagian_2', 'bagian_3', 'bagian_4', 'bagian_5'].includes(beat.scene_type);
+  const generic = !coffeeScene && !showIllustration ? beat.visual?.component : undefined;
 
   // Kamera: 4 gerakan bergantian
   const t = Math.min(1, frame / Math.max(1, sceneDur));
@@ -172,7 +171,7 @@ export const SceneContent: React.FC<{
   const caption = cleanText(beat.caption) || clampSentence(cleanText(beat.voiceover), 135);
 
   const duplicateTitle =
-    beat.visual?.component === 'BigNumber' || (hasOwnVisual && beat.scene_type === 'hook');
+    beat.visual?.component === 'BigNumber' || (coffeeScene && beat.scene_type === 'hook');
 
   return (
     <AbsoluteFill style={{backgroundColor: theme.bg, overflow: 'hidden'}}>
@@ -193,7 +192,7 @@ export const SceneContent: React.FC<{
           overflow: 'hidden',
         }}
       >
-        {hasOwnVisual && (
+        {coffeeScene && (
           <div
             style={{
               position: 'absolute',
@@ -202,7 +201,7 @@ export const SceneContent: React.FC<{
               transformOrigin: '50% 45%',
             }}
           >
-            <SceneVisualKopi beat={beat} accent={accent} />
+            <SceneCoffee scene={coffeeScene} accent={accent} />
           </div>
         )}
         {showIllustration && (

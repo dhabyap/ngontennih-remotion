@@ -1,18 +1,16 @@
 import React from 'react';
 import {spring} from 'remotion';
 import {AbsoluteFill, useCurrentFrame, useVideoConfig} from 'remotion';
-import type {BedahBeat} from '../content/types';
-import {FONT} from '../theme/tokens';
+import type {CoffeeSceneId} from '../../content/types';
+import {FONT} from '../../theme/tokens';
 
 /**
- * SceneVisual kopi_bab: switch berdasarkan beat.id (s01-s09).
- * F08 diissue #1: id bukan kontrak visual — T7 akan ganti jadi VisualSpec eksplisit.
- * Pindahkan apa adanya dari bedah.tsx lama, jangan ubah perilaku.
+ * Visual kopi dipilih dari data (`beat.coffee_scene`), bukan dari beat.id (T7).
+ * Path particle memakai ukuran komposisi dari useVideoConfig, bukan 1080/1920.
  */
-export const SceneVisualKopi: React.FC<{beat: BedahBeat; accent: string}> = ({beat, accent}) => {
-  const {fps} = useVideoConfig();
+export const SceneCoffee: React.FC<{scene: CoffeeSceneId; accent: string}> = ({scene, accent}) => {
+  const {fps, width, height} = useVideoConfig();
   const frame = useCurrentFrame();
-  const beatId = beat.id;
 
   // Particle background selalu aktif
   const particles = Array.from({length: 15}).map((_, i) => {
@@ -21,12 +19,12 @@ export const SceneVisualKopi: React.FC<{beat: BedahBeat; accent: string}> = ({be
     const y = (Math.sin(frame * 0.01 + i * 2.1) + 1) / 2 * 1.2;
     const size = 2 + Math.sin(frame * 0.05 + i) * 1.5;
     return (
-      <circle key={`bg-${i}`} cx={x * 1080} cy={y * 1920} r={size}
+      <circle key={`bg-${i}`} cx={x * width} cy={y * height} r={size}
         fill={accent} opacity={0.15 + 0.1 * Math.sin(frame/3 + i)} />
     );
   });
 
-  switch (beatId) {
+  switch (scene) {
     case 's01': // cup + angka besar, tanpa teks ganda
       return <CoffeeS01 frame={frame} fps={fps} accent={accent} particles={particles} />;
 
