@@ -44,3 +44,15 @@ export const getIllustration = (topic: Topic, sceneType: string): React.FC<Illus
   const c = eyeMap[sceneType];
   return c ?? null;
 };
+
+
+/** Deteksi topik dari judul. T6 akan ganti: topic explicit di META, string-detect dihapus. */
+import type {BedahMeta} from '../content/types';
+export const topicOf = (meta: BedahMeta): Topic => {
+  const j = (meta.judul || '').toLowerCase();
+  if (j.includes('kopi')) return 'kopi';
+  if (j.includes('pedas')) return 'pedas';
+  if (j.includes('crypto') || j.includes('kripto') || j.includes('bitcoin')) return 'crypto';
+  if (j.includes('sunscreen') || j.includes('tabir')) return 'sunscreen';
+  return 'kacamata';
+};

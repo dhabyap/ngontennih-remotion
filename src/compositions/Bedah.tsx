@@ -1,0 +1,138 @@
+import React from 'react';
+import {TransitionSeries, springTiming} from '@remotion/transitions';
+import {slide} from '@remotion/transitions/slide';
+import {fade} from '@remotion/transitions/fade';
+import {wipe} from '@remotion/transitions/wipe';
+import {flip} from '@remotion/transitions/flip';
+import {clockWipe} from '@remotion/transitions/clock-wipe';
+import {Audio, Sequence, staticFile, useVideoConfig} from 'remotion';
+import type {BedahBeat, BedahMeta, PilihanKita} from '../content/types';
+import {
+  TRANSITION_FRAMES,
+  AUDIO_LEAD,
+  estimateVoiceFrames,
+  voiceFrames,
+  sceneFrames,
+  totalFrames,
+} from '../lib/timing';
+import {audioSrcOf, audioVolumeEnvelope} from '../lib/audio';
+import {SceneContent} from './SceneContent';
+
+export type BedahProps = {
+  meta: BedahMeta;
+  beats: BedahBeat[];
+  pilihan_kita?: PilihanKita[];
+};
+
+// ── transitions ──────────────────────────────────────────────────────────────
+// Map tertipedasi (from>to) → {presentation, timing}.
+// Default jelas: wipe from-bottom-right. Tidak pakai array `any`.
+
+type TransitionSpec = {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  presentation: any;
+  timing: ReturnType<typeof springTiming>;
+};
+
+const makeTiming = (damping: number) =>
+  springTiming({config: {damping}, durationInFrames: TRANSITION_FRAMES});
+
+const TRANSITIONS: Record<string, TransitionSpec> = {
+  // Kacamata
+  'hook>masalah': {
+    presentation: wipe({direction: 'from-left'}),
+    timing: makeTiming(200),
+  },
+  'masalah>bagian_1': {
+    presentation: fade({}),
+    timing: makeTiming(200),
+  },
+  'bagian_1>bagian_2': {
+    presentation: slide({direction: 'from-right'}),
+    timing: makeTiming(180),
+  },
+  'bagian_2>bagian_3': {
+    presentation: flip({direction: 'from-right'}),
+    timing: makeTiming(200),
+  },
+  'bagian_3>bagian_4': {
+    presentation: wipe({direction: 'from-top'}),
+    timing: makeTiming(190),
+  },
+  'bagian_4>kenapa_penting': {
+    presentation: fade({}),
+    timing: makeTiming(200),
+  },
+  'kenapa_penting>pilihan_kita': {
+    presentation: slide({direction: 'from-bottom'}),
+    timing: makeTiming(200),
+  },
+  'pilihan_kita>cta_disclaimer': {
+    presentation: clockWipe({width: 1080, height: 1920}),
+    timing: makeTiming(220),
+  },
+  // Pedas
+  'hook>bagian_1': {
+    presentation: wipe({direction: 'from-left'}),
+    timing: makeTiming(200),
+  },
+  'bagian_4>cta_disclaimer': {
+    presentation: fade({}),
+    timing: makeTiming(220),
+  },
+};
+
+const DEFAULT_TRANSITION: TransitionSpec = {
+  presentation: wipe({direction: 'from-bottom-right'}),
+  timing: makeTiming(200),
+};
+
+const getTransition = (fromType: string, toType: string): TransitionSpec =>
+  TRANSITIONS[`${fromType}>${toType}`] ?? DEFAULT_TRANSITION;
+
+// ── Bedah orchestrator ───────────────────────────────────────────────────────
+export const Bedah: React.FC<BedahProps> = ({meta, beats, pilihan_kita}) => {
+  const {fps} = useVideoConfig();
+  // Durasi WAJIB memakai sceneFrames (VO + head + tail). Versi lama memakai
+  // audio_duration_frames saja, sehingga total komposisi lebih panjang dari
+  // isinya: muncul ekor hitam 7-8 detik dan VO antar scene saling menimpa.
+  const durations: number[] = beats.map((b) => sceneFrames(b, fps));
+
+  return (
+    <TransitionSeries>
+      {beats.map((beat, i) => {
+        const audioSrc = audioSrcOf(beat, meta);
+        const audioLen = voiceFrames(beat, fps);
+        return (
+          <React.Fragment key={beat.id}>
+            <TransitionSeries.Sequence durationInFrames={durations[i]}>
+              <SceneContent beat={beat} meta={meta} index={i} total={beats.length} />
+              {audioSrc && (
+                <Sequence from={AUDIO_LEAD} durationInFrames={audioLen}>
+                  <Audio
+                    src={staticFile(audioSrc)}
+                    volume={audioVolumeEnvelope(audioLen)}
+                  />
+                </Sequence>
+              )}
+            </TransitionSeries.Sequence>
+            {i < beats.length - 1 && (() => {
+              const nextBeat = beats[i + 1];
+              const trans = getTransition(beat.scene_type, nextBeat.scene_type);
+              return (
+                <TransitionSeries.Transition
+                  presentation={trans.presentation}
+                  timing={trans.timing}
+                />
+              );
+            })()}
+          </React.Fragment>
+        );
+      })}
+    </TransitionSeries>
+  );
+};
+
+// Re-export untuk Root.tsx
+export {totalFrames, audioSrcOf, estimateVoiceFrames, voiceFrames, sceneFrames, TRANSITION_FRAMES, AUDIO_LEAD};
+export type {BedahBeat, BedahMeta, PilihanKita};

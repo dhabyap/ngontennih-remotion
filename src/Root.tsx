@@ -4,7 +4,7 @@ import {getAudioDurationInSeconds} from '@remotion/media-utils';
 import {Shorts, Beat} from './Shorts';
 
 type ShortsProps = {beats?: Beat[]; loop?: boolean};
-import {Bedah, BedahProps, audioSrcOf, totalFrames} from './bedah';
+import {Bedah, BedahProps, audioSrcOf, totalFrames} from './compositions/Bedah';
 import {KOPI_BAB_META, KOPI_BAB_BEATS, KOPI_BAB_PILIHAN} from './kopi_bab';
 import {MAKANAN_PEDAS_META, MAKANAN_PEDAS_BEATS, MAKANAN_PEDAS_PILIHAN} from './makanan_pedas';
 import {KACAMATA_BEATS, KACAMATA_META, KACAMATA_PILIHAN} from './kacamata';
@@ -12,7 +12,7 @@ import {PEDAS_BEATS, PEDAS_META, PEDAS_PILIHAN} from './pedas';
 import {CRYPTO_META, CRYPTO_BEATS, CRYPTO_PILIHAN} from './crypto';
 import {SUNSCREEN_META, SUNSCREEN_BEATS, SUNSCREEN_PILIHAN} from './sunscreen';
 
-const DEFAULT_BEATS: Beat[] = [
+export const DEFAULT_BEATS: Beat[] = [
   {text: 'PRODUK', subtext: 'Yang kamu pakai setiap hari', duration_frames: 90},
   {text: 'FISIKA', subtext: 'Di balik yang kelihatan sederhana', duration_frames: 90},
   {text: 'DESAIN', subtext: 'Bukan sulap, tapi logika', duration_frames: 90},
