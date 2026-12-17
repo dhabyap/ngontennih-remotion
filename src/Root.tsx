@@ -5,13 +5,7 @@ import {Shorts, Beat} from './Shorts';
 
 type ShortsProps = {beats?: Beat[]; loop?: boolean};
 import {Bedah, BedahProps, audioSrcOf, totalFrames} from './compositions/Bedah';
-import {themeForTopic} from './theme/themes';
-import {KOPI_BAB_META, KOPI_BAB_BEATS, KOPI_BAB_PILIHAN} from './kopi_bab';
-import {MAKANAN_PEDAS_META, MAKANAN_PEDAS_BEATS, MAKANAN_PEDAS_PILIHAN} from './makanan_pedas';
 import {KACAMATA_BEATS, KACAMATA_META, KACAMATA_PILIHAN} from './kacamata';
-import {PEDAS_BEATS, PEDAS_META, PEDAS_PILIHAN} from './pedas';
-import {CRYPTO_META, CRYPTO_BEATS, CRYPTO_PILIHAN} from './crypto';
-import {SUNSCREEN_META, SUNSCREEN_BEATS, SUNSCREEN_PILIHAN} from './sunscreen';
 
 export const DEFAULT_BEATS: Beat[] = [
   {text: 'PRODUK', subtext: 'Yang kamu pakai setiap hari', duration_frames: 90},
@@ -67,18 +61,6 @@ export const RemotionRoot: React.FC = () => {
         defaultProps={{meta: KACAMATA_META, beats: KACAMATA_BEATS, pilihan_kita: KACAMATA_PILIHAN}}
         calculateMetadata={calcBedah}
       />
-      <Composition
-        id="Pedas"
-        component={Bedah}
-        durationInFrames={totalFrames(PEDAS_BEATS, PEDAS_META.fps)}
-        fps={PEDAS_META.fps}
-        width={1080}
-        height={1920}
-        defaultProps={{meta: PEDAS_META, beats: PEDAS_BEATS, pilihan_kita: PEDAS_PILIHAN}}
-        calculateMetadata={calcBedah}
-      />
-
-
     </>
   );
 };

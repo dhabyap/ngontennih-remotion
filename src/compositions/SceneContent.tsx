@@ -15,7 +15,6 @@ import {
   ProductCard,
   Disclaimer,
 } from '../components/hud';
-import {SceneCoffee} from '../viz/coffee/SceneCoffee';
 
 // ── motion helpers ─────────────────────────────────────────────────────────
 
@@ -150,10 +149,8 @@ export const SceneContent: React.FC<{
   });
 
   const vProps = (beat.visual?.props ?? {}) as Record<string, unknown>;
-  const coffeeScene = beat.coffee_scene;
-  const showIllustration =
-    !coffeeScene && ['masalah', 'bagian_1', 'bagian_2', 'bagian_3', 'bagian_4', 'bagian_5'].includes(beat.scene_type);
-  const generic = !coffeeScene && !showIllustration ? beat.visual?.component : undefined;
+  const showIllustration = ['masalah', 'bagian_1', 'bagian_2', 'bagian_3', 'bagian_4', 'bagian_5'].includes(beat.scene_type);
+  const generic = !showIllustration ? beat.visual?.component : undefined;
 
   // Kamera: 4 gerakan bergantian
   const t = Math.min(1, frame / Math.max(1, sceneDur));
@@ -171,7 +168,7 @@ export const SceneContent: React.FC<{
   const caption = cleanText(beat.caption) || clampSentence(cleanText(beat.voiceover), 135);
 
   const duplicateTitle =
-    beat.visual?.component === 'BigNumber' || (coffeeScene && beat.scene_type === 'hook');
+    beat.visual?.component === 'BigNumber' || beat.scene_type === 'hook';
 
   return (
     <AbsoluteFill style={{backgroundColor: theme.bg, overflow: 'hidden'}}>
@@ -192,18 +189,6 @@ export const SceneContent: React.FC<{
           overflow: 'hidden',
         }}
       >
-        {coffeeScene && (
-          <div
-            style={{
-              position: 'absolute',
-              inset: 0,
-              transform: 'scale(0.9) translateY(-18px)',
-              transformOrigin: '50% 45%',
-            }}
-          >
-            <SceneCoffee scene={coffeeScene} accent={accent} />
-          </div>
-        )}
         {showIllustration && (
           <div style={{position: 'absolute', inset: 0}}>
             <SceneIllustration beat={beat} progress={progress} accent={accent} topic={topic} />

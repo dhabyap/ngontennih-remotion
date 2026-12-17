@@ -1,6 +1,6 @@
 # Ngontennih — Remotion Shorts
 
-Project video vertikal 9:16 untuk membuat Shorts/TikTok dengan Remotion. Source berisi beberapa komposisi/topik, termasuk Bedah, Kacamata, Pedas, Makanan Pedas, Crypto, dan Sunscreen.
+Project video vertikal 9:16 untuk membuat Shorts/TikTok dengan Remotion. Branch ini minimal: ada komposisi `Shorts` dan `Kacamata` (Bedah).
 
 Repo: https://github.com/dhabyap/ngontennih-remotion
 
@@ -108,10 +108,9 @@ Nama komposisi terdaftar di `src/Root.tsx`. File audio yang diperlukan harus ter
 
 - `src/` — komposisi dan logika video.
 - `src/compositions/` — orchestrator `Bedah` dan shell scene (`Bedah.tsx`, `SceneContent.tsx`).
-- `src/viz/` — ilustrasi per topik (`eye/`, `pedas/`, `coffee/`) plus registry.
-- `src/content/types.ts` — kontrak data, termasuk `coffee_scene` eksplisit untuk kopi.
-- `public/audio/` — aset audio tiap topik.
-- `gen-pedas-audio.py` — skrip bantu audio; perlu Python dan dependensi sendiri bila digunakan.
+- `src/viz/` — ilustrasi topik (`eye/`) plus registry.
+- `src/content/types.ts` — kontrak data Bedah.
+- `public/audio/` — aset audio contoh (kacamata).
 - `out/` — hasil render lokal, diabaikan Git.
 
 ## Troubleshooting
