@@ -2,6 +2,7 @@ import type {BedahBeat, BedahMeta, PilihanKita} from './content/types';
 
 export const SUNSCREEN_META: BedahMeta = {
   judul: 'Sunscreen: Kenapa Wajib Dipakai Setiap Hari?',
+  topic: 'sunscreen',
   no_katalog: 10,
   kategori: 'Kesehatan',
   fps: 30,

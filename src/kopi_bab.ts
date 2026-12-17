@@ -2,6 +2,7 @@
 
 export const KOPI_BAB_META: BedahMeta = {
   judul: 'Kenapa Kopi Bikin Mau BAB?',
+  topic: 'kopi',
   no_katalog: 10,
   kategori: 'Kesehatan',
   fps: 30,

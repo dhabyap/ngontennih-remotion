@@ -2,6 +2,7 @@
 
 export const PEDAS_META: BedahMeta = {
   judul: 'Kenapa Makanan Pedas Bikin Ketagihan?',
+  topic: 'pedas',
   no_katalog: 9,
   kategori: 'Sains & Gaya Hidup',
   fps: 30,

@@ -17,11 +17,13 @@ import {
 } from '../lib/timing';
 import {audioSrcOf, audioVolumeEnvelope} from '../lib/audio';
 import {SceneContent} from './SceneContent';
+import {baseTheme, type Theme} from '../theme/themes';
 
 export type BedahProps = {
   meta: BedahMeta;
   beats: BedahBeat[];
   pilihan_kita?: PilihanKita[];
+  theme?: Theme;
 };
 
 // ── transitions ──────────────────────────────────────────────────────────────
@@ -91,7 +93,7 @@ const getTransition = (fromType: string, toType: string): TransitionSpec =>
   TRANSITIONS[`${fromType}>${toType}`] ?? DEFAULT_TRANSITION;
 
 // ── Bedah orchestrator ───────────────────────────────────────────────────────
-export const Bedah: React.FC<BedahProps> = ({meta, beats, pilihan_kita}) => {
+export const Bedah: React.FC<BedahProps> = ({meta, beats, pilihan_kita, theme = baseTheme}) => {
   const {fps} = useVideoConfig();
   // Durasi WAJIB memakai sceneFrames (VO + head + tail). Versi lama memakai
   // audio_duration_frames saja, sehingga total komposisi lebih panjang dari
@@ -106,7 +108,7 @@ export const Bedah: React.FC<BedahProps> = ({meta, beats, pilihan_kita}) => {
         return (
           <React.Fragment key={beat.id}>
             <TransitionSeries.Sequence durationInFrames={durations[i]}>
-              <SceneContent beat={beat} meta={meta} index={i} total={beats.length} />
+              <SceneContent beat={beat} meta={meta} index={i} total={beats.length} theme={theme} />
               {audioSrc && (
                 <Sequence from={AUDIO_LEAD} durationInFrames={audioLen}>
                   <Audio

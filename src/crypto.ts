@@ -2,6 +2,7 @@ import type {BedahBeat, BedahMeta, PilihanKita} from './content/types';
 
 export const CRYPTO_META: BedahMeta = {
   judul: 'Crypto: Apa Sih Itu Benernya?',
+  topic: 'crypto',
   no_katalog: 9,
   kategori: 'Lainnya',
   fps: 30,
