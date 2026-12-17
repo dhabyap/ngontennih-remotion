@@ -1,11 +1,12 @@
 import React from 'react';
 import {AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig} from 'remotion';
-import type {BedahBeat, BedahMeta} from '../content/types';
+import type {BedahBeat, BedahMeta, Topic} from '../content/types';
 import {voiceFrames, sceneFrames} from '../lib/timing';
 import {cleanText, headlineSize, clampSentence} from '../lib/text';
 import {ZONES, FONT_SCALE} from '../theme/layout';
-import {colors, FONT, ACCENTS} from '../theme/tokens';
-import {getIllustration, topicOf, Topic} from '../viz/registry';
+import {FONT} from '../theme/tokens';
+import {baseTheme, type Theme} from '../theme/themes';
+import {getIllustration} from '../viz/registry';
 import {
   BigNumber,
   PartLabel,
@@ -130,15 +131,16 @@ export const SceneContent: React.FC<{
   meta: BedahMeta;
   index: number;
   total: number;
-}> = ({beat, meta, index, total}) => {
+  theme?: Theme;
+}> = ({beat, meta, index, total, theme = baseTheme}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
-  const accent = ACCENTS[beat.scene_type] ?? ACCENTS.hook;
+  const accent = theme.accentByScene[beat.scene_type] ?? theme.accentByScene.hook;
 
   const audioDur = Math.max(1, voiceFrames(beat, fps));
   const sceneDur = sceneFrames(beat, fps);
   const progress = Math.min(frame / audioDur, 1);
-  const topic = topicOf(meta);
+  const topic = meta.topic;
 
   const inT = spring({frame, fps, config: {damping: 16, stiffness: 180}});
   const subSpring = spring({frame: Math.max(0, frame - 5), fps, config: {damping: 18, stiffness: 150}});
@@ -173,7 +175,7 @@ export const SceneContent: React.FC<{
     beat.visual?.component === 'BigNumber' || (hasOwnVisual && beat.scene_type === 'hook');
 
   return (
-    <AbsoluteFill style={{backgroundColor: colors.bg, overflow: 'hidden'}}>
+    <AbsoluteFill style={{backgroundColor: theme.bg, overflow: 'hidden'}}>
       <SceneBackdrop accent={accent} frame={frame} variant={index} />
 
       {/* Zona visual */}
@@ -259,7 +261,7 @@ export const SceneContent: React.FC<{
               opacity: inT,
               fontSize: headlineSize(title),
               fontWeight: 900,
-              color: colors.ink,
+              color: theme.ink,
               fontFamily: FONT,
               letterSpacing: -2.5,
               lineHeight: 1.03,

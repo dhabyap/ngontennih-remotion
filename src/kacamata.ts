@@ -8,6 +8,7 @@ import type {BedahBeat, BedahMeta, PilihanKita} from './content/types';
 
 export const KACAMATA_META: BedahMeta = {
   judul: 'Kenapa Kacamata Membuat Mata Lebih Jelas?',
+  topic: 'kacamata',
   no_katalog: 8,
   kategori: 'Kesehatan',
   fps: 30,

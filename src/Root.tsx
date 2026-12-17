@@ -5,6 +5,7 @@ import {Shorts, Beat} from './Shorts';
 
 type ShortsProps = {beats?: Beat[]; loop?: boolean};
 import {Bedah, BedahProps, audioSrcOf, totalFrames} from './compositions/Bedah';
+import {themeForTopic} from './theme/themes';
 import {KOPI_BAB_META, KOPI_BAB_BEATS, KOPI_BAB_PILIHAN} from './kopi_bab';
 import {MAKANAN_PEDAS_META, MAKANAN_PEDAS_BEATS, MAKANAN_PEDAS_PILIHAN} from './makanan_pedas';
 import {KACAMATA_BEATS, KACAMATA_META, KACAMATA_PILIHAN} from './kacamata';
@@ -95,7 +96,7 @@ export const RemotionRoot: React.FC = () => {
         fps={CRYPTO_META.fps}
         width={1080}
         height={1920}
-        defaultProps={{meta: CRYPTO_META, beats: CRYPTO_BEATS, pilihan_kita: CRYPTO_PILIHAN}}
+        defaultProps={{meta: CRYPTO_META, beats: CRYPTO_BEATS, pilihan_kita: CRYPTO_PILIHAN, theme: themeForTopic(CRYPTO_META.topic)}}
         calculateMetadata={calcBedah}
       />
       <Composition
@@ -105,7 +106,7 @@ export const RemotionRoot: React.FC = () => {
         fps={SUNSCREEN_META.fps}
         width={1080}
         height={1920}
-        defaultProps={{meta: SUNSCREEN_META, beats: SUNSCREEN_BEATS, pilihan_kita: SUNSCREEN_PILIHAN}}
+        defaultProps={{meta: SUNSCREEN_META, beats: SUNSCREEN_BEATS, pilihan_kita: SUNSCREEN_PILIHAN, theme: themeForTopic(SUNSCREEN_META.topic)}}
         calculateMetadata={calcBedah}
       />
       <Composition

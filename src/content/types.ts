@@ -60,8 +60,11 @@ export type BedahBeat = {
   audio_duration_frames?: number;
 };
 
+export type Topic = 'kacamata' | 'pedas' | 'kopi' | 'crypto' | 'sunscreen';
+
 export type BedahMeta = {
   judul: string;
+  topic: Topic;
   no_katalog: number;
   kategori: string;
   fps: number;
