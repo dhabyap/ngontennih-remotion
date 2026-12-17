@@ -6,6 +6,8 @@ export const colors = {
   muted: '#8A94A6',
   good: '#43E08A',
   bad: '#FF4D6A',
+  caption: '#C7D0DE',
+  progressTrack: '#0F1622',
 } as const;
 
 export const FONT = 'Inter, system-ui, -apple-system, sans-serif';
