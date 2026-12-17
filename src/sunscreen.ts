@@ -1,4 +1,4 @@
-import type {BedahBeat, BedahMeta, PilihanKita} from './bedah';
+import type {BedahBeat, BedahMeta, PilihanKita} from './content/types';
 
 export const SUNSCREEN_META: BedahMeta = {
   judul: 'Sunscreen: Kenapa Wajib Dipakai Setiap Hari?',
@@ -39,7 +39,7 @@ export const SUNSCREEN_BEATS: BedahBeat[] = [
     sfx: 'pop',
     visual: {
       component: 'PartLabel',
-      props: {label: 'Jendela', highlight: 'UV A', caption: 'UV A tembus kaca'},
+      props: {label: 'Jendela', caption: 'UV A tembus kaca'},
     },
   },
   {
@@ -84,7 +84,7 @@ export const SUNSCREEN_BEATS: BedahBeat[] = [
     sfx: 'pop',
     visual: {
       component: 'PartLabel',
-      props: {label: '2 jari sunscreen', highlight: '2 mg/cm²', caption: 'Dosis standar wajah'},
+      props: {label: '2 jari sunscreen', caption: '2 mg/cm² — Dosis standar wajah'},
     },
   },
   {

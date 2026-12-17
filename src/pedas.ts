@@ -1,4 +1,4 @@
-﻿import type {BedahBeat, BedahMeta, PilihanKita} from './bedah';
+﻿import type {BedahBeat, BedahMeta, PilihanKita} from './content/types';
 
 export const PEDAS_META: BedahMeta = {
   judul: 'Kenapa Makanan Pedas Bikin Ketagihan?',

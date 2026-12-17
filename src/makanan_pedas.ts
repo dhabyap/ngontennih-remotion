@@ -1,4 +1,4 @@
-﻿import type {BedahBeat, BedahMeta, PilihanKita} from './bedah';
+﻿import type {BedahBeat, BedahMeta, PilihanKita} from './content/types';
 
 export const MAKANAN_PEDAS_META: BedahMeta = {
   judul: 'Kenapa Makanan Pedas Bikin Ketagihan?',
@@ -23,7 +23,7 @@ export const MAKANAN_PEDAS_BEATS: BedahBeat[] = [
     "audio_file": "audio/s01.mp3",
     "visual": {
       "component": "BigNumber",
-      "props": {}
+      "props": {value: "2,5 MILIAR", unit: "orang makan pedas"}
     },
   },
   {
@@ -37,7 +37,7 @@ export const MAKANAN_PEDAS_BEATS: BedahBeat[] = [
     "audio_file": "audio/s02.mp3",
     "visual": {
       "component": "PartLabel",
-      "props": {}
+      "props": {label: "PEDAS = NYERI", caption: "bukan rasa lidah"}
     },
   },
   {
@@ -91,7 +91,7 @@ export const MAKANAN_PEDAS_BEATS: BedahBeat[] = [
     "audio_file": "audio/s07.mp3",
     "visual": {
       "component": "Checklist",
-      "props": {}
+      "props": {items: ["Toleransi naik", "Makin jarang terasa pedas"]}
     },
   },
   {
@@ -105,7 +105,7 @@ export const MAKANAN_PEDAS_BEATS: BedahBeat[] = [
     "audio_file": "audio/s08.mp3",
     "visual": {
       "component": "ProductCard",
-      "props": {}
+      "props": {nama: "Tips Aman Makan Pedas", harga_kisaran: "Gratis", kelebihan: ["Jangan kontes level", "Makan nasi/santan dulu"], kekurangan: ["GERD/IBS: batasi"]}
     },
   },
   {
@@ -119,7 +119,7 @@ export const MAKANAN_PEDAS_BEATS: BedahBeat[] = [
     "audio_file": "audio/s09.mp3",
     "visual": {
       "component": "Disclaimer",
-      "props": {}
+      "props": {text: "Ini edukasi. Bukan nasihat medis."}
     },
   }
 ];

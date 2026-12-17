@@ -1,4 +1,4 @@
-﻿import type {BedahBeat, BedahMeta, PilihanKita} from './bedah';
+﻿import type {BedahBeat, BedahMeta, PilihanKita} from './content/types';
 
 export const KOPI_BAB_META: BedahMeta = {
   judul: 'Kenapa Kopi Bikin Mau BAB?',
@@ -24,7 +24,7 @@ export const KOPI_BAB_BEATS: BedahBeat[] = [
     "audio_file": "audio/s01.mp3",
     "visual": {
       "component": "BigNumber",
-      "props": {}
+      "props": {value: "75%", unit: "minum kopi"}
     },
   },
   {
@@ -39,7 +39,7 @@ export const KOPI_BAB_BEATS: BedahBeat[] = [
     "audio_file": "audio/s02.mp3",
     "visual": {
       "component": "PartLabel",
-      "props": {}
+      "props": {label: "3 mekanisme", caption: "jalan bareng"}
     },
   },
   {
@@ -65,7 +65,7 @@ export const KOPI_BAB_BEATS: BedahBeat[] = [
     "audio_file": "audio/s04.mp3",
     "visual": {
       "component": "PartLabel",
-      "props": {}
+      "props": {label: "3 mekanisme", caption: "jalan bareng"}
     },
   },
   {
@@ -80,7 +80,7 @@ export const KOPI_BAB_BEATS: BedahBeat[] = [
     "audio_file": "audio/s05.mp3",
     "visual": {
       "component": "Checklist",
-      "props": {}
+      "props": {items: ["Kafein = pembantu, bukan utama"]}
     },
   },
   {
@@ -106,7 +106,7 @@ export const KOPI_BAB_BEATS: BedahBeat[] = [
     "audio_file": "audio/s07.mp3",
     "visual": {
       "component": "Checklist",
-      "props": {}
+      "props": {items: ["Kafein = pembantu, bukan utama"]}
     },
   },
   {
@@ -121,7 +121,7 @@ export const KOPI_BAB_BEATS: BedahBeat[] = [
     "audio_file": "audio/s08.mp3",
     "visual": {
       "component": "ProductCard",
-      "props": {}
+      "props": {nama: "Tips Aman Minum Kopi", harga_kisaran: "Gratis", kelebihan: ["Makan dulu, baru minum", "Dark roast lebih aman"], kekurangan: ["GERD: jangan kosong"]}
     },
   },
   {
@@ -135,7 +135,7 @@ export const KOPI_BAB_BEATS: BedahBeat[] = [
     "audio_file": "audio/s09.mp3",
     "visual": {
       "component": "Disclaimer",
-      "props": {}
+      "props": {text: "Ini edukasi, bukan nasihat medis. Konsultasi dokter dulu."}
     },
   }
 ];
