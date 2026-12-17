@@ -1,4 +1,4 @@
-import type {BedahBeat, BedahMeta, PilihanKita} from './bedah';
+import type {BedahBeat, BedahMeta, PilihanKita} from './content/types';
 
 // Naskah: "Kenapa Kacamata Membuat Mata Lebih Jelas?"
 // - voiceover = teks buat TTS (angka dieja biar kebaca natural)
@@ -130,7 +130,10 @@ export const KACAMATA_BEATS: BedahBeat[] = [
       'Wajib uji mata di optik dulu. Minus ringan-sedang: CR-39 indeks 1,5 (Rp75 rb–200 rb). Minus >6D: high-index.',
     icon: '🛒',
     sfx: 'pop',
-    visual: {component: 'ProductCard', props: {}},
+    visual: {
+      component: 'ProductCard',
+      props: {nama: 'Lensa CR-39 indeks 1,5', harga_kisaran: 'Rp75 rb – Rp200 rb', kelebihan: ['Ringan', 'Cukup untuk minus ringan–sedang', 'Bisa ditambah coating UV400'], kekurangan: ['Minus di atas 6D: pilih high-index']},
+    },
     audio_file: 'audio/s08.mp3',
   },
   {

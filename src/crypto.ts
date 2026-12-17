@@ -1,4 +1,4 @@
-import type {BedahBeat, BedahMeta, PilihanKita} from './bedah';
+import type {BedahBeat, BedahMeta, PilihanKita} from './content/types';
 
 export const CRYPTO_META: BedahMeta = {
   judul: 'Crypto: Apa Sih Itu Benernya?',
@@ -80,7 +80,7 @@ export const CRYPTO_BEATS: BedahBeat[] = [
     sfx: 'pop',
     visual: {
       component: 'PartLabel',
-      props: {label: 'Kunci privat', highlight: '🔑', caption: '100% milikmu'},
+      props: {label: 'Kunci privat', caption: '100% milikmu'},
     },
   },
   {
