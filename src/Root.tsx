@@ -78,47 +78,7 @@ export const RemotionRoot: React.FC = () => {
         calculateMetadata={calcBedah}
       />
 
-      <Composition
-        id="makanan-pedas"
-        component={Bedah}
-        durationInFrames={totalFrames(MAKANAN_PEDAS_BEATS, MAKANAN_PEDAS_META.fps)}
-        fps={MAKANAN_PEDAS_META.fps}
-        width={1080}
-        height={1920}
-        defaultProps={{meta: MAKANAN_PEDAS_META, beats: MAKANAN_PEDAS_BEATS, pilihan_kita: MAKANAN_PEDAS_PILIHAN}}
-        calculateMetadata={calcBedah}
-      />
 
-      <Composition
-        id="Crypto"
-        component={Bedah}
-        durationInFrames={totalFrames(CRYPTO_BEATS, CRYPTO_META.fps)}
-        fps={CRYPTO_META.fps}
-        width={1080}
-        height={1920}
-        defaultProps={{meta: CRYPTO_META, beats: CRYPTO_BEATS, pilihan_kita: CRYPTO_PILIHAN, theme: themeForTopic(CRYPTO_META.topic)}}
-        calculateMetadata={calcBedah}
-      />
-      <Composition
-        id="Sunscreen"
-        component={Bedah}
-        durationInFrames={totalFrames(SUNSCREEN_BEATS, SUNSCREEN_META.fps)}
-        fps={SUNSCREEN_META.fps}
-        width={1080}
-        height={1920}
-        defaultProps={{meta: SUNSCREEN_META, beats: SUNSCREEN_BEATS, pilihan_kita: SUNSCREEN_PILIHAN, theme: themeForTopic(SUNSCREEN_META.topic)}}
-        calculateMetadata={calcBedah}
-      />
-      <Composition
-        id="kopi-bab"
-        component={Bedah}
-        durationInFrames={totalFrames(KOPI_BAB_BEATS, KOPI_BAB_META.fps)}
-        fps={KOPI_BAB_META.fps}
-        width={1080}
-        height={1920}
-        defaultProps={{meta: KOPI_BAB_META, beats: KOPI_BAB_BEATS, pilihan_kita: KOPI_BAB_PILIHAN}}
-        calculateMetadata={calcBedah}
-      />
     </>
   );
 };
