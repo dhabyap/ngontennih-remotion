@@ -18,14 +18,14 @@ export const PEDAS_BEATS: BedahBeat[] = [
     text: 'PEDAS SAMPE AIR MATA',
     subtext: 'Tetep nambah nasi... Kenapa?',
     voiceover:
-      'Pedes sampai air mata tetep nambah nasi... Kenapa sih otak kita mau "disiksa" berkali-kali? Ternyata, pedas itu bukan rasa â€” tapi sinyal bahaya yang dibalas otak dengan hadiah kimia gratis.',
+      'Pedes sampai air mata tetep nambah nasi... Kenapa sih otak kita mau "disiksa" berkali-kali? Ternyata, pedas itu bukan rasa — tapi sinyal bahaya yang dibalas otak dengan hadiah kimia gratis.',
     caption:
       'Pedas sampai air mata, tetep nambah. Kenapa otak kita suka "disiksa"?',
-    icon: 'ðŸŒ¶ï¸ðŸ§ ',
+    icon: '🌶️🧠',
     sfx: 'whoosh',
     visual: {
       component: 'PartLabel',
-      props: {label: 'PEDAS â‰  RASA', caption: 'Ini sinyal bahaya, bukan rasa lidah'},
+      props: {label: 'PEDAS ≠ RASA', caption: 'Ini sinyal bahaya, bukan rasa lidah'},
     },
     audio_file: 'audio/pedas/s01.mp3',
   },
@@ -35,10 +35,10 @@ export const PEDAS_BEATS: BedahBeat[] = [
     text: 'BUKAN RASA, TAPI SAKIT',
     subtext: 'Capsaicin tipu saraf panas',
     voiceover:
-      'Plot twist: Pedas itu BUKAN rasa. Rasa cuma lima: manis, asin, asam, pahit, umami. Pedas? Itu capsaicin nyamperin reseptor TRPV1 di lidah â€” yang tugasnya deteksi panas di atas 43 derajat. Otak terima sinyal: "Ei, ini kebakaran! Bahaya!" Padahal cuma cabai.',
+      'Plot twist: Pedas itu BUKAN rasa. Rasa cuma lima: manis, asin, asam, pahit, umami. Pedas? Itu capsaicin nyamperin reseptor TRPV1 di lidah — yang tugasnya deteksi panas di atas 43 derajat. Otak terima sinyal: "Ei, ini kebakaran! Bahaya!" Padahal cuma cabai.',
     caption:
       'Pedas = bukan rasa. Capsaicin nyamperin reseptor panas TRPV1. Otak kira kebakaran.',
-    icon: 'ðŸ‘…ðŸ”¥',
+    icon: '👓💥',
     sfx: 'pop',
     visual: {
       component: 'Compare',
@@ -55,10 +55,10 @@ export const PEDAS_BEATS: BedahBeat[] = [
     text: 'ENDORPHIN + DOPAMINE',
     subtext: 'Narkoba alami gratis dari otak',
     voiceover:
-      'Otak terima sinyal "api" â†’ mode panik ON â†’ keluarin ENDORPHIN (penghilang sakit alami) + DOPAMINE (hormon kenikmatan). Kombinasi ini bikin lo merasa "high" ringan, happy, stress ilang. Efeknya mirip runner\'s high tapi versi makan. Gratis, legal, nggak perlu olahraga.',
+      'Otak terima sinyal "api" → mode panik ON → keluarin ENDORPHIN (penghilang sakit alami) + DOPAMINE (hormon kenikmatan). Kombinasi ini bikin lo merasa "high" ringan, happy, stress ilang. Efeknya mirip runner\'s high tapi versi makan. Gratis, legal, nggak perlu olahraga.',
     caption:
-      'Sinyal panas â†’ otak panik â†’ release endorphin + dopamine â†’ happy gratis. Mirip runner\'s high.',
-    icon: 'ðŸ§ âš¡',
+      'Sinyal panas → otak panik → release endorphin + dopamine → happy gratis. Mirip runner\'s high.',
+    icon: '🧠⚡',
     sfx: 'tick',
     visual: {
       component: 'Checklist',
@@ -79,10 +79,10 @@ export const PEDAS_BEATS: BedahBeat[] = [
     text: 'TOLERANSI NAIK',
     subtext: 'Butuh level lebih tinggi buat "high" yang sama',
     voiceover:
-      'Tapi otak pintar. Semakin sering makan pedas, semakin TOLERAN saraf lo. Level 1 dulu udah nangis, sekarang level 10 baru "sedikit pedes". Otak butuh stimulasi LEBIH BESAR buat dapet dopamine yang sama. Itulah kenapa lo kepengen makin pedes â€” bukan ngegosipin, tapi biologi.',
+      'Tapi otak pintar. Semakin sering makan pedas, semakin TOLERAN saraf lo. Level 1 dulu udah nangis, sekarang level 10 baru "sedikit pedes". Otak butuh stimulasi LEBIH BESAR buat dapet dopamine yang sama. Itulah kenapa lo kepengen makin pedes — bukan ngegosipin, tapi biologi.',
     caption:
-      'Saraf jadi toleran â†’ butuh stimulasi lebih besar â†’ level pedas naik terus. Biologi, bukan gosip.',
-    icon: 'ðŸ“ˆðŸŒ¶ï¸',
+      'Saraf jadi toleran → butuh stimulasi lebih besar → level pedas naik terus. Biologi, bukan gosip.',
+    icon: '📈🌶️',
     sfx: 'pop',
     visual: {
       component: 'BigNumber',
@@ -96,10 +96,10 @@ export const PEDAS_BEATS: BedahBeat[] = [
     text: 'FAKTOR SOSIAL & PSIKOLOGIS',
     subtext: 'Benign masochism + identity "kuat pedas"',
     voiceover:
-      'Bukan cuma kimia. Ada "benign masochism" â€” nikmatin rasa sakit yang aman, kaya nonton film horror tapi versi makan. Plus FOMO sosial: "Temenku level 15, aku kalah kalau level 5". Jadi identity: "Aku orangnya kuat pedas". Gabungin kimia otak + ego + sosial = ketagihan total.',
+      'Bukan cuma kimia. Ada "benign masochism" — nikmatin rasa sakit yang aman, kaya nonton film horror tapi versi makan. Plus FOMO sosial: "Temenku level 15, aku kalah kalau level 5". Jadi identity: "Aku orangnya kuat pedas". Gabungin kimia otak + ego + sosial = ketagihan total.',
     caption:
       'Benign masochism (nikmatin sakit aman) + FOMO sosial + identity "kuat pedas" = ketagihan total.',
-    icon: 'ðŸ¤ðŸŽ­',
+    icon: '😀🎭',
     sfx: 'whoosh',
     visual: {
       component: 'Compare',
@@ -114,12 +114,12 @@ export const PEDAS_BEATS: BedahBeat[] = [
     id: 's06',
     scene_type: 'cta_disclaimer',
     text: 'LEVEL BERAPA KAMU?',
-    subtext: 'Comment di bawah! ðŸ‘‡',
+    subtext: 'Comment di bawah! 👇',
     voiceover:
       'Jadi ketagihan pedas = otak lo main-main kimia + ego. Aman kok selama tak terlalu berlebihan. Tapi kalau sampai gastritis... itu bukan ketagihan, itu udah problem. Level berapa lo? Comment di bawah!',
     caption:
       'Aman kalau nggak berlebihan. Gastritis = udah problem, bukan ketagihan. Level berapa kamu?',
-    icon: 'ðŸŒ¶ï¸ðŸ’¬',
+    icon: '🌶️💬',
     sfx: 'none',
     visual: {
       component: 'Disclaimer',
