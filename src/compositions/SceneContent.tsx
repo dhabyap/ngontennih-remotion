@@ -42,8 +42,9 @@ export function WordsIn({text, delay = 0, style}: {text: string; delay?: number;
   );
 }
 
-export function SceneBackdrop({accent, frame, variant, width, height}: {accent: string; frame: number; variant: number; width: number; height: number}) {
+export function SceneBackdrop({accent, frame, variant, width, height, topic}: {accent: string; frame: number; variant: number; width: number; height: number; topic?: Topic}) {
   const p = frame * 0.008 + variant;
+  const quiet = topic === 'cegukan';
   return (
     <>
       <div
@@ -52,8 +53,8 @@ export function SceneBackdrop({accent, frame, variant, width, height}: {accent: 
           width: 700,
           height: 700,
           borderRadius: '50%',
-          filter: 'blur(120px)',
-          opacity: 0.35,
+          filter: quiet ? 'blur(140px)' : 'blur(120px)',
+          opacity: quiet ? 0.16 : 0.35,
           background: `radial-gradient(circle at 30% 30%, ${accent}33 0%, transparent 60%)`,
           left: variant % 2 === 0 ? '-120px' : '500px',
           top: 80 + 20 * Math.sin(p),
@@ -66,15 +67,15 @@ export function SceneBackdrop({accent, frame, variant, width, height}: {accent: 
           width: 500,
           height: 500,
           borderRadius: '50%',
-          filter: 'blur(100px)',
-          opacity: 0.25,
+          filter: quiet ? 'blur(130px)' : 'blur(100px)',
+          opacity: quiet ? 0.1 : 0.25,
           background: `radial-gradient(circle at 70% 70%, ${accent}26 0%, transparent 60%)`,
           right: '-80px',
           bottom: 200,
           transform: `translateX(${Math.cos(p) * 30}px)`,
         }}
       />
-      {Array.from({length: 4}).map((_, i) => {
+      {Array.from({length: quiet ? 0 : 4}).map((_, i) => {
         const x = (variant * 137 + i * 211) % width;
         const y = (variant * 89 + i * 151) % height;
         return (
@@ -149,7 +150,10 @@ export const SceneContent: React.FC<{
   });
 
   const vProps = (beat.visual?.props ?? {}) as Record<string, unknown>;
-  const showIllustration = ['masalah', 'bagian_1', 'bagian_2', 'bagian_3', 'bagian_4', 'bagian_5'].includes(beat.scene_type) || beat.scene_type.startsWith('cegukan_bagian_');
+  const isCegukan = meta.topic === 'cegukan';
+  const showIllustration = isCegukan
+    ? beat.scene_type.startsWith('cegukan_bagian_')
+    : ['masalah', 'bagian_1', 'bagian_2', 'bagian_3', 'bagian_4', 'bagian_5'].includes(beat.scene_type);
   const generic = !showIllustration ? beat.visual?.component : undefined;
 
   // Kamera: 4 gerakan bergantian
@@ -161,18 +165,28 @@ export const SceneContent: React.FC<{
     `scale(${1.04 + 0.02 * ease}) translateX(${38 * ease}px)`,
     `scale(1.055) translateY(${16 * ease}px) rotate(${0.7 * ease}deg)`,
   ];
-  const camera = cameras[index % cameras.length];
+  const cegukanCameras = [
+    `scale(${1.02 + 0.035 * ease}) translateY(${-8 * ease}px)`,
+    `scale(${1.04 + 0.02 * ease}) translateX(${-18 * ease}px)`,
+    `scale(${1.04 + 0.02 * ease}) translateX(${18 * ease}px)`,
+    `scale(${1.02 + 0.025 * ease}) translateY(${8 * ease}px)`,
+  ];
+  const camera = (isCegukan ? cegukanCameras : cameras)[index % 4];
 
   const title = cleanText(beat.text);
   const sub = cleanText(beat.subtext);
   const caption = cleanText(beat.caption) || clampSentence(cleanText(beat.voiceover), 135);
+  const cegukanHighlight = isCegukan && (beat.scene_type === 'cegukan_bagian_2' || beat.scene_type === 'cegukan_bagian_3');
+  const mechanismPulse = cegukanHighlight
+    ? 1 + 0.025 * Math.sin((frame / Math.max(1, fps * 0.8)) * Math.PI * 2)
+    : 1;
 
   const duplicateTitle =
     beat.visual?.component === 'BigNumber' || beat.scene_type === 'hook';
 
   return (
     <AbsoluteFill style={{backgroundColor: theme.bg, overflow: 'hidden'}}>
-      <SceneBackdrop accent={accent} frame={frame} variant={index} width={width} height={height} />
+      <SceneBackdrop accent={accent} frame={frame} variant={index} width={width} height={height} topic={meta.topic} />
 
       {/* Zona visual */}
       <div
@@ -190,7 +204,7 @@ export const SceneContent: React.FC<{
         }}
       >
         {showIllustration && (
-          <div style={{position: 'absolute', inset: 0}}>
+          <div style={{position: 'absolute', inset: 0, transform: `scale(${mechanismPulse})`, transformOrigin: '50% 65%'}}>
             <SceneIllustration beat={beat} progress={progress} accent={accent} topic={topic} />
           </div>
         )}

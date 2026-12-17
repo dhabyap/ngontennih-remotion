@@ -12,16 +12,16 @@ export const CEGUKAN_META: BedahMeta = {
   slug: 'cegukan',
 };
 
-// Naskah baru tanpa audio: voiceover siap direkam/TTS; durasi mengikuti estimasi teks.
+// Naskah voiceover dan audio TTS per scene; durasi membaca panjang audio aktual.
 export const CEGUKAN_BEATS: BedahBeat[] = [
   {
-    id: 's01', audio_file: 'audio/cegukan/s01.mp3', scene_type: 'cegukan_hook', text: 'TUBUHMU LUPA CARA NAPAS?', subtext: 'Cegukan itu refleks yang nyeleneh',
+    id: 's01', audio_file: 'audio/cegukan/s01.mp3', scene_type: 'cegukan_hook', text: 'KENAPA TUBUH BILANG “HIK”?', subtext: 'Cegukan itu refleks yang nyeleneh',
     voiceover: 'Pernah cegukan pas lagi serius? Bunyi hik itu bukan tenggorokanmu yang iseng. Ada otot pernapasan yang tiba-tiba kejang, lalu tubuh menutup pita suara. Ini yang sebenarnya terjadi.',
     caption: 'Bunyi “hik” muncul saat diafragma kejang lalu pita suara menutup.', icon: '😮', sfx: 'pop',
     visual: {component: 'BigNumber', props: {value: 'HIK!', unit: 'refleks diafragma'}},
   },
   {
-    id: 's02', audio_file: 'audio/cegukan/s02.mp3', scene_type: 'cegukan_bagian_1', text: 'BUKAN ADA YANG KAGET', subtext: 'Ini refleks otomatis tubuh',
+    id: 's02', audio_file: 'audio/cegukan/s02.mp3', scene_type: 'cegukan_bagian_1', text: 'BUKAN MITOS', subtext: 'Ini refleks otomatis tubuh',
     voiceover: 'Cegukan bukan karena ada yang mengingatmu. Ini refleks otomatis: diafragma, otot besar di bawah paru-paru, mendadak berkontraksi tanpa kamu rencanakan.',
     caption: 'Cegukan = kontraksi mendadak diafragma, otot utama untuk bernapas.', icon: '🫁', sfx: 'tick',
   },

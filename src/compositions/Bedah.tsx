@@ -73,6 +73,13 @@ const TRANSITIONS: Record<string, TransitionSpec> = {
     presentation: clockWipe({width: 1080, height: 1920}),
     timing: makeTiming(220),
   },
+  // Cegukan: mechanism-first cuts use consistent directional cues, not random transitions.
+  'cegukan_hook>cegukan_bagian_1': {presentation: wipe({direction: 'from-left'}), timing: makeTiming(220)},
+  'cegukan_bagian_1>cegukan_bagian_2': {presentation: slide({direction: 'from-bottom'}), timing: makeTiming(220)},
+  'cegukan_bagian_2>cegukan_bagian_3': {presentation: wipe({direction: 'from-left'}), timing: makeTiming(220)},
+  'cegukan_bagian_3>cegukan_bagian_4': {presentation: slide({direction: 'from-right'}), timing: makeTiming(220)},
+  'cegukan_bagian_4>kenapa_penting': {presentation: fade({}), timing: makeTiming(220)},
+  'pilihan_kita>cegukan_cta': {presentation: slide({direction: 'from-bottom'}), timing: makeTiming(220)},
   // Pedas
   'hook>bagian_1': {
     presentation: wipe({direction: 'from-left'}),
