@@ -3,8 +3,8 @@ import {AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig} from
 import type {BedahBeat, BedahMeta, Topic} from '../content/types';
 import {voiceFrames, sceneFrames} from '../lib/timing';
 import {cleanText, headlineSize, clampSentence} from '../lib/text';
-import {ZONES, FONT_SCALE} from '../theme/layout';
-import {FONT} from '../theme/tokens';
+import {ZONES, FONT_SCALE, CAPTION_MAX_HEIGHT} from '../theme/layout';
+import {colors, FONT} from '../theme/tokens';
 import {baseTheme, type Theme} from '../theme/themes';
 import {getIllustration} from '../viz/registry';
 import {
@@ -43,7 +43,7 @@ export function WordsIn({text, delay = 0, style}: {text: string; delay?: number;
   );
 }
 
-export function SceneBackdrop({accent, frame, variant}: {accent: string; frame: number; variant: number}) {
+export function SceneBackdrop({accent, frame, variant, width, height}: {accent: string; frame: number; variant: number; width: number; height: number}) {
   const p = frame * 0.008 + variant;
   return (
     <>
@@ -76,8 +76,8 @@ export function SceneBackdrop({accent, frame, variant}: {accent: string; frame: 
         }}
       />
       {Array.from({length: 4}).map((_, i) => {
-        const x = (variant * 137 + i * 211) % 1080;
-        const y = (variant * 89 + i * 151) % 1920;
+        const x = (variant * 137 + i * 211) % width;
+        const y = (variant * 89 + i * 151) % height;
         return (
           <div
             key={i}
@@ -134,7 +134,7 @@ export const SceneContent: React.FC<{
   theme?: Theme;
 }> = ({beat, meta, index, total, theme = baseTheme}) => {
   const frame = useCurrentFrame();
-  const {fps} = useVideoConfig();
+  const {fps, width, height} = useVideoConfig();
   const accent = theme.accentByScene[beat.scene_type] ?? theme.accentByScene.hook;
 
   const audioDur = Math.max(1, voiceFrames(beat, fps));
@@ -175,7 +175,7 @@ export const SceneContent: React.FC<{
 
   return (
     <AbsoluteFill style={{backgroundColor: theme.bg, overflow: 'hidden'}}>
-      <SceneBackdrop accent={accent} frame={frame} variant={index} />
+      <SceneBackdrop accent={accent} frame={frame} variant={index} width={width} height={height} />
 
       {/* Zona visual */}
       <div
@@ -304,10 +304,10 @@ export const SceneContent: React.FC<{
           style={{
             fontSize: FONT_SCALE.caption,
             lineHeight: 1.5,
-            color: '#C7D0DE',
+            color: colors.caption,
             fontFamily: FONT,
             textAlign: 'center',
-            maxHeight: 300,
+            maxHeight: CAPTION_MAX_HEIGHT,
             overflow: 'hidden',
             opacity:
               interpolate(frame, [8, 18], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}) * exit,
@@ -322,7 +322,7 @@ export const SceneContent: React.FC<{
       </div>
 
       {/* Progress bar */}
-      <div style={{position: 'absolute', top: ZONES.progress.top, left: 0, right: 0, height: ZONES.progress.height, background: '#0F1622'}}>
+      <div style={{position: 'absolute', top: ZONES.progress.top, left: 0, right: 0, height: ZONES.progress.height, background: colors.progressTrack}}>
         <div
           style={{
             height: '100%',

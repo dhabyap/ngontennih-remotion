@@ -12,6 +12,8 @@ export const ZONES = {
   progress: { top: 0, height: 5 },
 } as const;
 
+export const CAPTION_MAX_HEIGHT = 300;
+
 export const FONT_SCALE = {
   headlineMax: 92,
   headlineMid: 82,
