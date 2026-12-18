@@ -8,20 +8,25 @@ export const DiaphragmIllustration: React.FC<Props> = ({progress, accent}) => {
   const frame = useCurrentFrame();
   const reveal = interpolate(progress, [0.02, 0.2], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   const settle = interpolate(progress, [0.65, 0.9], [1, 0.7], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
-  // A readable 4-beat cycle: inhale -> spasm -> glottis closes -> settle.
+  const easeCycle = (value: number) => value * value * (3 - 2 * value);
   const cycleFrames = 96;
   const cycle = frame % cycleFrames;
-  const inhale = interpolate(cycle, [0, 28, 48, 96], [0, 1, 0.4, 0], {extrapolateRight: 'clamp'});
-  const spasm = interpolate(cycle, [34, 40, 46, 53], [0, 1, 0.35, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
-  const closure = interpolate(cycle, [42, 47, 54, 59], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
-  const y = 226 + inhale * 15 + spasm * 21;
-  const lungScale = 1 + inhale * 0.07 - spasm * 0.025;
-  const pulse = spasm * 0.06;
+  const inhaleRaw = interpolate(cycle, [0, 28, 48, 96], [0, 1, 0.4, 0], {extrapolateRight: 'clamp'});
+  const inhale = easeCycle(inhaleRaw);
+  const spasmRaw = interpolate(cycle, [34, 40, 46, 53], [0, 1, 0.35, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const spasm = easeCycle(spasmRaw);
+  const closureRaw = interpolate(cycle, [42, 47, 54, 59], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const closure = easeCycle(closureRaw);
+  const y = 226 + inhale * 14 + spasm * 18 + settle * 4;
+  const lungScale = 1 + inhale * 0.065 - spasm * 0.022;
+  const pulse = spasm * 0.045;
   const lineReveal = interpolate(progress, [0.03, 0.18], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   const revealMask = `inset(0 ${Math.round((1 - lineReveal) * 100)}% 0 0)`;
-  const airIn = interpolate(cycle, [3, 28, 38], [0, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const airInRaw = interpolate(cycle, [3, 28, 38], [0, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const airIn = easeCycle(airInRaw);
   const hicLabel = cycle >= 43 && cycle <= 62;
   const breathCaption = cycle < 34 ? 'NAPAS MASUK' : cycle < 43 ? 'DIAFRAGMA KEJANG' : 'PITA SUARA MENUTUP';
+  const spasmRing = Math.max(0, spasm - 0.45) / 0.55;
   return (
     <svg viewBox="0 0 400 400" width="100%" height="100%" style={{display: 'block'}}>
       <defs>
@@ -29,11 +34,22 @@ export const DiaphragmIllustration: React.FC<Props> = ({progress, accent}) => {
         <filter id="diaphragmGlow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
         <marker id="airArrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill={accent}/></marker>
       </defs>
-      <circle cx="200" cy="190" r="150" fill="url(#lungGlow)" opacity={reveal}/>
+      <circle cx="200" cy="190" r="150" fill="url(#lungGlow)" opacity={reveal * (0.85 + 0.15 * settle)}/>
+      {spasmRing > 0 && (
+        <circle
+          cx="200"
+          cy="210"
+          r={92 + spasmRing * 42}
+          fill="none"
+          stroke={accent}
+          strokeWidth={2 + spasmRing * 2}
+          opacity={spasmRing * 0.42}
+        />
+      )}
       <g transform={`translate(200 160) scale(${lungScale + pulse}) translate(-200 -160)`}>
         <path d="M193 82 C166 85 148 110 143 145 L131 211 Q128 238 157 246 Q185 251 194 221Z" fill={`${accent}16`} stroke={accent} strokeWidth="3" opacity={0.8} />
         <path d="M207 82 C234 85 252 110 257 145 L269 211 Q272 238 243 246 Q215 251 206 221Z" fill={`${accent}16`} stroke={accent} strokeWidth="3" opacity={0.8} />
-        <path d={`M130 ${y} Q200 ${y - 27 - spasm * 8} 270 ${y}`} fill="none" stroke={accent} strokeWidth={9 + spasm * 7} strokeLinecap="round" filter="url(#diaphragmGlow)" />
+        <path d={`M130 ${y} Q200 ${y - 27 - spasm * 8} 270 ${y}`} fill="none" stroke={accent} strokeWidth={9 + spasm * 6} strokeLinecap="round" filter="url(#diaphragmGlow)" />
         <path d="M143 260 Q200 245 257 260" fill="none" stroke="#718096" strokeWidth="2" strokeDasharray="5 7" opacity="0.7"/>
       </g>
       <path d="M200 30 L200 81" stroke={accent} strokeWidth="4" strokeDasharray="8 7" markerEnd="url(#airArrow)" opacity={airIn * lineReveal}/>
