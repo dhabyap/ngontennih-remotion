@@ -9,7 +9,7 @@ import type {
 // "menyambung" kembali — bukan sekadar wipe.
 // gap = sin(pi * p): 0 di awal/akhir transisi, maksimal di tengah.
 
-type FieldBreakProps = {accent?: string};
+type FieldBreakProps = {accent?: string; subtle?: boolean};
 
 const LINES = [-2, -1, 0, 1, 2];
 
@@ -23,6 +23,7 @@ const FieldBreakPresentation: React.FC<TransitionPresentationComponentProps<Fiel
   const p = presentationProgress;
   const accent = passedProps.accent ?? '#8FE9FF';
   const gap = Math.sin(Math.PI * p);
+  const lineOpacity = (passedProps.subtle ? 0.22 : 0.55) * gap;
 
   const childStyle: React.CSSProperties = isEntering
     ? {opacity: Math.min(1, p * 1.35), transform: `scale(${0.97 + 0.03 * p})`}
@@ -31,7 +32,7 @@ const FieldBreakPresentation: React.FC<TransitionPresentationComponentProps<Fiel
   return (
     <AbsoluteFill style={{overflow: 'hidden'}}>
       <AbsoluteFill style={childStyle}>{children}</AbsoluteFill>
-      {isEntering && (
+      {isEntering && lineOpacity > 0.02 && (
         <AbsoluteFill style={{pointerEvents: 'none'}}>
           <svg viewBox="0 0 1080 1920" width="100%" height="100%">
             <defs>
@@ -51,7 +52,7 @@ const FieldBreakPresentation: React.FC<TransitionPresentationComponentProps<Fiel
                 const leftEnd = 540 - halfGap;
                 const rightStart = 540 + halfGap;
                 return (
-                  <g key={k} opacity={0.55}>
+                  <g key={k} opacity={lineOpacity}>
                     <path
                       d={`M 8 ${y + bend} C 240 ${y + bend - 26}, 400 ${y - 14}, ${leftEnd} ${y}`}
                       fill="none"
@@ -80,7 +81,7 @@ const FieldBreakPresentation: React.FC<TransitionPresentationComponentProps<Fiel
               height={3}
               rx={2}
               fill={accent}
-              opacity={0.28}
+              opacity={0.28 * gap}
             />
           </svg>
         </AbsoluteFill>

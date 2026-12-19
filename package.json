@@ -5,7 +5,9 @@
     "start": "npx remotion studio",
     "build": "npx remotion render src/index.ts Shorts out/video.mp4",
     "typecheck": "tsc --noEmit",
-    "check:assets": "node scripts/check-assets.mjs"
+    "check:assets": "node scripts/check-assets.mjs",
+    "judge": "node scripts/judge.mjs",
+    "new:topic": "node scripts/new-topic.mjs"
   },
   "dependencies": {
     "@react-three/drei": "^9.122.0",

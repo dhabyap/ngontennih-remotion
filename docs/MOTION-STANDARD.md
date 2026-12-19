@@ -16,10 +16,13 @@ Standar dasar untuk motion edukasi vertikal 9:16. Target 30 fps; seluruh animasi
 
 | Primitif | Fungsi | Gunakan untuk |
 |---|---|---|
-| `Enter` | Masuk rise/scale/fade dengan easing bersama | Subjudul, label, kartu pendukung |
-| `Slam` | Masuk berarah dengan squash/settle | Hook atau satu payoff utama |
-| `Camera` | Keyframe kamera ternormalisasi 0–1; zoom diinterpolasi logaritmik | Ilustrasi yang memiliki bagian spesifik untuk diikuti |
+| `Enter` | Masuk rise/scale/fade dengan easing bersama (`immediate` untuk cover frame 0) | Subjudul, label, kartu pendukung |
+| `Exit` | Keluar cepat (`EASE.exit`, `DUR.exit`) sebelum cut | Penutup scene tanpa linear fade |
+| `Slam` | Masuk berarah dengan squash/settle (`immediate` untuk cover frame 0) | Hook atau satu payoff utama |
+| `Camera` | Keyframe kamera ternormalisasi 0–1; zoom logaritmik + fallback otomatis | Ilustrasi & scene mekanisme |
 | `WordPop` | Reveal kata dengan stagger rapat | Headline pendek |
+| `Counter` | Count-up `tabular-nums` (`id-ID`) yang selesai sebelum VO habis | Angka kunci / statistik |
+| `LineDraw` | Reveal garis SVG (`pathLength=1`) | Label penunjuk & konektor |
 | `EASE` / `DUR` | Token easing dan timing | Semua primitif motion |
 
 Semua primitif menerima waktu dalam frame. Tidak menggunakan `Math.random()`.
@@ -51,10 +54,20 @@ motion: {
 
 ## Status implementasi
 
-- Motion kit v1 sudah diintegrasikan secara opt-in di komposisi Magnet saja.
-- Kacamata dan Cegukan tidak mengaktifkan `meta.fx.motion`, sehingga tetap di jalur visual sebelumnya.
-- Timing karaoke masih menggunakan estimasi panjang kata. Sinkronisasi `WordBoundary` asli dari TTS belum termasuk di versi ini; jangan mengklaim presisi per frame.
-- Diverifikasi 19 Des 2026: `npm run typecheck` dan `npm run check:assets` lolos; still `Kacamata` dan `Cegukan` identik byte-per-byte dengan sebelum integrasi (jalur lama tidak berubah); `Magnet` dirender ulang penuh dengan kamera semantik. Label overlay magnet digeser ke 76 px dari tepi dan 130 px dari atas, dan zoom kamera dibatasi 1.10, karena zoom 1.12 + translasi memotong label.
+- **Base v2 (`CARITAU_BASE`)**: sudah siap di `src/engage/presets.ts`, `src/compositions/Bedah.tsx`, `src/compositions/SceneContent.tsx`, `src/compositions/EditorialTransition.tsx`, `src/lib/timing.ts`, `src/theme/layout.ts` (`ZONES_TIKTOK_ID`), `scripts/tts.py` (`WordBoundary` `.words.json` + `-14 LUFS`), `scripts/judge.mjs`, dan `scripts/new-topic.mjs`.
+- **Primitif `src/motion/`**: lengkap (`Enter`, `Exit`, `Slam`, `Camera`, `WordPop`, `Counter`, `LineDraw`, `Stagger`, `ChapterCounter`, `glitchCut`, `EASE`, `DUR`).
+- **Rhythm kit (pelajaran referensi Claude Shorts)**: aktif opt-in lewat `fx.motion.glitch` (hard cut + glitch di batas babak: akhir hook, masuk `kenapa_penting`/`pilihan_kita`, masuk `cta`/`disclaimer`) dan `fx.motion.chapters` (counter `01 / 09` di kanan atas; otomatis geser kiri 216 px jika `brandHandle` ada). Keduanya aktif di `Magnet` dan `CARITAU_BASE`. Balapan `ChapterCounter` dan `@caritau.ai` sudah dicek tidak bertabrakan di frame Kopi.
+- **Kompatibilitas topik lama**: `Kacamata` (tanpa `fx`) dan `Cegukan` (`ENGAGE_ON`) terverifikasi identik byte-per-byte (`sha256sum`) dengan sebelum update. `Magnet` mendapat perbaikan overlap pada `FieldBreakTransition` & `MagnetBackdrop`.
+
+## Rhythm kit — kapan pakai
+
+| Primitif | Flag | Kapan | Catatan |
+|---|---|---|---|
+| `glitchCut` | `fx.motion.glitch` | Hanya di **batas babak** (bukan tiap cut) | Durasi tetap mengikuti `transFrames`; hard cut terjadi di ±45% transisi, band glitch memudar ≤5 frame. Jangan pakai di dalam satu rangkaian mekanisme. |
+| `ChapterCounter` | `fx.motion.chapters` | Video dengan >5 scene / seri bernomor | Posisi kanan atas, satu baris dengan `SeriesBadge`; sembunyi jika tidak ada tempat. |
+| `Stagger` | — | Daftar pill/kartu/label | `delay = delay + index * step` (default step 3 frame). Jangan stagger lebih dari 6 item. |
+
+Aturan dari referensi: **cut keras di batas babak, gerak halus di dalam babak** — kontras ini yang membuat ritme terasa "meledak lalu tenang".
 
 ## Pemeriksaan visual
 

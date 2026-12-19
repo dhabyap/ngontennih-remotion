@@ -11,6 +11,7 @@ import {BodyCutaway} from './cegukan/BodyCutaway';
 import {HikHook} from './cegukan/HikHook';
 import {CtaCard} from './cegukan/CtaCard';
 import {MagnetIllustration} from './magnet/MagnetIllustration';
+import {KopiIllustration} from './kopi/KopiIllustration';
 
 export type IllustrationProps = {progress: number; accent: string; beatId?: string};
 
@@ -21,6 +22,13 @@ const magnetMap: Record<string, React.FC<IllustrationProps> | null> = {
   magnet_bagian_2: MagnetIllustration,
   magnet_bagian_3: MagnetIllustration,
   magnet_bagian_4: MagnetIllustration,
+};
+
+const kopiMap: Record<string, React.FC<IllustrationProps> | null> = {
+  hook: KopiIllustration,
+  masalah: KopiIllustration,
+  bagian_1: KopiIllustration,
+  bagian_2: KopiIllustration,
 };
 
 const eyeMap: Record<string, React.FC<IllustrationProps> | null> = {
@@ -40,6 +48,7 @@ export const getIllustration = (topic: Topic, sceneType: string): React.FC<Illus
     return null;
   }
   if (topic === 'magnet') return magnetMap[sceneType] ?? null;
+  if (topic === 'kopi') return kopiMap[sceneType] ?? null;
   if (topic !== 'kacamata') return null;
   return eyeMap[sceneType] ?? null;
 };

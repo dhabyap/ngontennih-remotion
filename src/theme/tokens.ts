@@ -40,6 +40,7 @@ export const ACCENTS: Record<string, string> = {
   bagian_5: '#43E08A',
   kenapa_penting: '#F4F7FB',
   pilihan_kita: '#FFB13C',
+  cta: '#54C6EB',
   cta_disclaimer: '#8A94A6',
   pedas_hook: '#FF4D6A',
   pedas_bagian_1: '#FF6B35',

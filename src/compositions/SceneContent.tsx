@@ -1,9 +1,9 @@
 import React from 'react';
 import {AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig} from 'remotion';
 import type {BedahBeat, BedahMeta, Topic} from '../content/types';
-import {voiceFrames, sceneFrames, AUDIO_LEAD} from '../lib/timing';
+import {voiceFrames, sceneFramesFor, audioLeadFor} from '../lib/timing';
 import {cleanText, headlineSize, clampSentence} from '../lib/text';
-import {ZONES, FONT_SCALE, CAPTION_MAX_HEIGHT} from '../theme/layout';
+import {ZONES, ZONES_TIKTOK_ID, FONT_SCALE, CAPTION_MAX_HEIGHT} from '../theme/layout';
 import {colors, FONT} from '../theme/tokens';
 import {baseTheme, type Theme} from '../theme/themes';
 import {getIllustration} from '../viz/registry';
@@ -11,7 +11,7 @@ import {MagnetBackdrop} from '../viz/magnet/MagnetBackdrop';
 import {Karaoke, StickerPop, SeriesBadge, SfxLayer, ImpactLayer, type Hit, type SfxCue} from '../engage';
 import {hikFrames} from '../viz/cegukan/timing';
 import {HIK_HOOK_HITS} from '../viz/cegukan/HikHook';
-import {Camera, Enter, Slam, WordPop} from '../motion';
+import {Camera, ChapterCounter, Enter, Exit, Slam, WordPop, type CameraKeyframe} from '../motion';
 import {
   BigNumber,
   PartLabel,
@@ -47,9 +47,27 @@ export function WordsIn({text, delay = 0, style}: {text: string; delay?: number;
   );
 }
 
-export function SceneBackdrop({accent, frame, variant, width, height, topic, lively}: {accent: string; frame: number; variant: number; width: number; height: number; topic?: Topic; lively?: boolean}) {
+export function SceneBackdrop({
+  accent,
+  frame,
+  variant,
+  width,
+  height,
+  topic,
+  lively,
+  quietBackdrop,
+}: {
+  accent: string;
+  frame: number;
+  variant: number;
+  width: number;
+  height: number;
+  topic?: Topic;
+  lively?: boolean;
+  quietBackdrop?: boolean;
+}) {
   if (topic === 'magnet') {
-    return <MagnetBackdrop accent={accent} frame={frame} variant={variant} width={width} height={height} />;
+    return <MagnetBackdrop accent={accent} frame={frame} variant={variant} width={width} height={height} quiet={quietBackdrop} />;
   }
   const p = frame * 0.008 + variant;
   const quiet = topic === 'cegukan' && !lively;
@@ -157,24 +175,63 @@ function SceneIllustration({
     <Component
       progress={progress}
       accent={accent}
-      {...(topic === 'cegukan' || topic === 'magnet' ? {beatId: beat.id} : {})}
+      {...(topic === 'cegukan' || topic === 'magnet' || topic === 'kopi' ? {beatId: beat.id} : {})}
     />
   );
 }
 
-// ── engagement helpers ─────────────────────────────────────────────────────
+// ── engagement & motion helpers ────────────────────────────────────────────
+
+const normTokens = (s: string) =>
+  s
+    .toLowerCase()
+    .replace(/[^a-z0-9\s]/g, ' ')
+    .split(/\s+/)
+    .filter((w) => w.length > 2);
+
+/** Deteksi apakah subtext hanya mengulang voiceover/karaoke agar layar tidak penuh teks kembar. */
+const isSubtextRedundant = (sub: string, voiceover: string): boolean => {
+  if (!sub) return false;
+  const subNorm = sub.toLowerCase().replace(/[^a-z0-9\s]/g, '').trim();
+  const voNorm = voiceover.toLowerCase().replace(/[^a-z0-9\s]/g, '').trim();
+  if (!subNorm) return false;
+  if (voNorm.includes(subNorm)) return true;
+  const subToks = normTokens(sub);
+  if (subToks.length === 0) return false;
+  const voSet = new Set(normTokens(voiceover));
+  const overlap = subToks.filter((t) => voSet.has(t)).length;
+  return overlap / subToks.length >= 0.55;
+};
+
+/** Fallback kamera naratif otomatis untuk topik baru yang tidak menulis keyframe manual. */
+const defaultCameraFor = (sceneType: string, index: number): CameraKeyframe[] => {
+  if (sceneType === 'hook' || sceneType.endsWith('_hook')) {
+    return [{at: 0, zoom: 1.0, x: 0, y: 0}, {at: 1, zoom: 1.07, x: 0, y: -6}];
+  }
+  if (sceneType === 'masalah' || sceneType.endsWith('_masalah')) {
+    return [{at: 0, zoom: 1.06, x: -8, y: 0}, {at: 1, zoom: 1.02, x: 6, y: 0}];
+  }
+  if (sceneType === 'cta' || sceneType.includes('cta') || sceneType.includes('pilihan')) {
+    return [{at: 0, zoom: 1.05, x: 0, y: -4}, {at: 1, zoom: 1.0, x: 0, y: 0}];
+  }
+  const dir = index % 2 === 0 ? -10 : 10;
+  return [{at: 0, zoom: 1.02, x: 0, y: 0}, {at: 1, zoom: 1.07, x: dir, y: -5}];
+};
 
 /** Momen hantaman (shake/flash/punch) per scene. */
-const fxHits = (beat: BedahBeat, sceneDur: number): Hit[] => {
+const fxHits = (beat: BedahBeat, sceneDur: number, fx?: BedahMeta['fx']): Hit[] => {
   if (beat.scene_type === 'cegukan_hook') return HIK_HOOK_HITS.map((f) => ({f, power: 1}));
   if (beat.scene_type.startsWith('cegukan_bagian_')) return hikFrames(sceneDur).map((f) => ({f, power: 0.45}));
   if (beat.visual?.component === 'BigNumber') return [{f: 6, power: 0.7}];
+  if ((fx?.coverFrame || fx?.transitions === 'editorial') && (beat.scene_type === 'hook' || beat.scene_type.endsWith('_hook'))) {
+    return [{f: 2, power: 0.55}];
+  }
   if (beat.sfx === 'pop') return [{f: 4, power: 0.4}];
   return [];
 };
 
 /** Cue SFX per scene, semua dalam frame lokal. */
-const fxCues = (beat: BedahBeat, sceneDur: number, audioDur: number): SfxCue[] => {
+const fxCues = (beat: BedahBeat, sceneDur: number, audioDur: number, fx?: BedahMeta['fx']): SfxCue[] => {
   const cues: SfxCue[] = [];
   const t = beat.scene_type;
   if (t === 'cegukan_hook') {
@@ -190,6 +247,9 @@ const fxCues = (beat: BedahBeat, sceneDur: number, audioDur: number): SfxCue[] =
     for (let i = 0; i < n; i++) cues.push({f: Math.round(audioDur * (0.1 + i * step)), name: 'tick', volume: 0.7});
   }
   if (t === 'cegukan_cta') cues.push({f: 8, name: 'ding', volume: 0.9});
+  else if (fx?.transitions === 'editorial' && (t === 'cta' || t.endsWith('_cta')) && !beat.sfx) {
+    cues.push({f: 6, name: 'ding', volume: 0.85});
+  }
   return cues;
 };
 
@@ -207,18 +267,26 @@ export const SceneContent: React.FC<{
   const accent = theme.accentByScene[beat.scene_type] ?? theme.accentByScene.hook;
 
   const audioDur = Math.max(1, voiceFrames(beat, fps));
-  const sceneDur = sceneFrames(beat, fps);
+  const sceneDur = sceneFramesFor(beat, fps, meta.fx);
   const progress = Math.min(frame / audioDur, 1);
   const topic = meta.topic;
   const fx = meta.fx;
   const motion = fx?.motion;
+  const zones = fx?.safeArea === 'tiktok_id' ? ZONES_TIKTOK_ID : ZONES;
+  const leadFrames = audioLeadFor(fx);
+  const isCover = !!(fx?.coverFrame && index === 0);
+  const useMotionExit = !!motion?.exit;
 
-  const inT = spring({frame, fps, config: {damping: 16, stiffness: 180}});
+  const inT = isCover
+    ? interpolate(frame, [0, 6], [0.88, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})
+    : spring({frame, fps, config: {damping: 16, stiffness: 180}});
   const subSpring = spring({frame: Math.max(0, frame - 5), fps, config: {damping: 18, stiffness: 150}});
-  const exit = interpolate(frame, [Math.max(0, sceneDur - 26), Math.max(1, sceneDur - 10)], [1, 0], {
-    extrapolateLeft: 'clamp',
-    extrapolateRight: 'clamp',
-  });
+  const exit = useMotionExit
+    ? 1
+    : interpolate(frame, [Math.max(0, sceneDur - 26), Math.max(1, sceneDur - 10)], [1, 0], {
+        extrapolateLeft: 'clamp',
+        extrapolateRight: 'clamp',
+      });
 
   const vProps = (beat.visual?.props ?? {}) as Record<string, unknown>;
   const isCegukan = meta.topic === 'cegukan';
@@ -250,13 +318,21 @@ export const SceneContent: React.FC<{
   const cameraScale = interpolate(cameraBlend, [0, 1], [1, 1.012], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
 
   const title = cleanText(beat.text);
-  const sub = cleanText(beat.subtext);
+  const rawSub = cleanText(beat.subtext);
+  const sub = fx?.dedupeSubtext && fx?.karaoke && isSubtextRedundant(rawSub, beat.voiceover) ? '' : rawSub;
   const caption = cleanText(beat.caption) || clampSentence(cleanText(beat.voiceover), 135);
   const cegukanHighlight = isCegukan && !meta.fx && (beat.scene_type === 'cegukan_bagian_2' || beat.scene_type === 'cegukan_bagian_3');
   const mechanismPulse = cegukanHighlight
     ? 1 + 0.025 * Math.sin((frame / Math.max(1, fps * 0.8)) * Math.PI * 2)
     : 1;
-  const hasSemanticCamera = !!(motion?.camera && beat.motion?.camera?.length);
+  const semanticCameraKeyframes = motion?.camera
+    ? beat.motion?.camera?.length
+      ? beat.motion.camera
+      : fx?.transitions === 'editorial'
+        ? defaultCameraFor(beat.scene_type, index)
+        : undefined
+    : undefined;
+  const hasSemanticCamera = !!(semanticCameraKeyframes && semanticCameraKeyframes.length);
   const visualTransform = hasSemanticCamera
     ? `scale(${cameraScale})`
     : isCegukan
@@ -264,12 +340,21 @@ export const SceneContent: React.FC<{
       : `scale(${cameraScale}) ${camera}`;
 
   const duplicateTitle =
-    (beat.visual?.component === 'BigNumber' || beat.scene_type === 'hook') && !showIllustration;
+    (beat.visual?.component === 'BigNumber' || (beat.scene_type === 'hook' && fx?.transitions !== 'editorial')) &&
+    !showIllustration;
 
   // ── Paket engagement (opt-in via meta.fx; tanpa fx semua blok di bawah tidak aktif) ──
-  const hits: Hit[] = fx?.shake ? fxHits(beat, sceneDur) : [];
-  const cues: SfxCue[] = fx?.sfx ? fxCues(beat, sceneDur, audioDur) : [];
-  const showSticker = !!(fx?.sticker && beat.icon && !/hook$|cta/.test(beat.scene_type));
+  const hits: Hit[] = fx?.shake ? fxHits(beat, sceneDur, fx) : [];
+  const cues: SfxCue[] = fx?.sfx ? fxCues(beat, sceneDur, audioDur, fx) : [];
+  const showSticker = !!(
+    fx?.sticker &&
+    beat.icon &&
+    !/hook$|cta/.test(beat.scene_type) &&
+    !generic &&
+    showIllustration &&
+    meta.topic !== 'kopi'
+  );
+  const hudProgress = isCover ? Math.max(0.55, progress) : progress;
 
   const visualContent = (
     <>
@@ -285,7 +370,7 @@ export const SceneContent: React.FC<{
               value={title}
               unit={(vProps.unit as string) ?? ''}
               accent={accent}
-              progress={progress}
+              progress={hudProgress}
               to={typeof vProps.to === 'number' ? (vProps.to as number) : undefined}
               suffix={(vProps.suffix as string) ?? ''}
             />
@@ -295,14 +380,14 @@ export const SceneContent: React.FC<{
               label={(vProps.label as string) ?? title}
               caption={vProps.caption as string | undefined}
               accent={accent}
-              progress={progress}
+              progress={hudProgress}
             />
           )}
           {generic === 'Compare' && (
-            <Compare a={(vProps.a as string) ?? ''} b={(vProps.b as string) ?? ''} accent={accent} progress={progress} />
+            <Compare a={(vProps.a as string) ?? ''} b={(vProps.b as string) ?? ''} accent={accent} progress={hudProgress} />
           )}
           {generic === 'Checklist' && (
-            <Checklist items={(vProps.items as string[]) ?? []} accent={accent} progress={progress} />
+            <Checklist items={(vProps.items as string[]) ?? []} accent={accent} progress={hudProgress} />
           )}
           {generic === 'ProductCard' && (
             <ProductCard
@@ -311,12 +396,41 @@ export const SceneContent: React.FC<{
               kelebihan={(vProps.kelebihan as string[]) ?? []}
               kekurangan={(vProps.kekurangan as string[]) ?? []}
               accent={accent}
-              progress={progress}
+              progress={hudProgress}
             />
           )}
           {generic === 'Disclaimer' && (
-            <Disclaimer text={(vProps.text as string) ?? sub} accent={accent} progress={progress} />
+            <Disclaimer text={(vProps.text as string) ?? sub} accent={accent} progress={hudProgress} />
           )}
+        </div>
+      )}
+      {!showIllustration && !generic && fx?.transitions === 'editorial' && (
+        <div
+          style={{
+            position: 'absolute',
+            inset: 0,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}
+        >
+          <div
+            style={{
+              width: 300,
+              height: 300,
+              borderRadius: '50%',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              fontSize: 148,
+              background: `radial-gradient(circle at 35% 30%, ${accent}33, ${accent}0D 70%)`,
+              border: `3px solid ${accent}66`,
+              boxShadow: `0 0 70px ${accent}2E`,
+              transform: `scale(${0.92 + 0.08 * Math.sin(progress * Math.PI)})`,
+            }}
+          >
+            {beat.icon}
+          </div>
         </div>
       )}
     </>
@@ -334,13 +448,17 @@ export const SceneContent: React.FC<{
         lineHeight: 1.03,
       }}
     >
-      {motion?.wordPop ? <WordPop text={title} /> : <WordsIn text={title} />}
+      {motion?.wordPop ? (
+        <WordPop text={title} stagger={fx?.pacing === 'tight' ? 2 : 3} immediate={isCover} />
+      ) : (
+        <WordsIn text={title} />
+      )}
     </div>
   );
   const animatedTitle = motion?.enter
-    ? beat.motion?.title === 'slam'
-      ? <Slam direction="bottom" power={1.05}>{titleContent}</Slam>
-      : <Enter preset="rise">{titleContent}</Enter>
+    ? beat.motion?.title === 'slam' || (isCover && !beat.motion?.title)
+      ? <Slam direction="bottom" power={1.05} immediate={isCover}>{titleContent}</Slam>
+      : <Enter preset="rise" immediate={isCover}>{titleContent}</Enter>
     : titleContent;
 
   const subtitleContent = sub ? (
@@ -360,22 +478,40 @@ export const SceneContent: React.FC<{
     </div>
   ) : null;
   const animatedSubtitle = subtitleContent && motion?.enter
-    ? <Enter delay={4} duration={12}>{subtitleContent}</Enter>
+    ? <Enter delay={4} duration={12} immediate={isCover}>{subtitleContent}</Enter>
     : subtitleContent;
+
+  const wrapExit = (node: React.ReactNode, preset: 'fade' | 'sink' | 'scale' = 'fade') =>
+    useMotionExit ? (
+      <Exit durationInFrames={sceneDur} preset={preset}>
+        {node}
+      </Exit>
+    ) : (
+      node
+    );
 
   return (
     <AbsoluteFill style={{backgroundColor: theme.bg, overflow: 'hidden'}}>
-      <SceneBackdrop accent={accent} frame={frame} variant={index} width={width} height={height} topic={meta.topic} lively={!!fx} />
+      <SceneBackdrop
+        accent={accent}
+        frame={frame}
+        variant={index}
+        width={width}
+        height={height}
+        topic={meta.topic}
+        lively={!!fx}
+        quietBackdrop={!showIllustration}
+      />
       <ImpactLayer hits={hits} accent={accent}>
 
       {/* Zona visual */}
       <div
         style={{
           position: 'absolute',
-          top: ZONES.visual.top,
-          left: ZONES.visual.left,
-          right: ZONES.visual.right,
-          height: ZONES.visual.height,
+          top: zones.visual.top,
+          left: zones.visual.left,
+          right: zones.visual.right,
+          height: zones.visual.height,
           opacity: inT * exit,
           transform: visualTransform,
           transformOrigin: '50% 45%',
@@ -383,27 +519,37 @@ export const SceneContent: React.FC<{
           overflow: 'hidden',
         }}
       >
-        {hasSemanticCamera && beat.motion?.camera ? (
-          <Camera keyframes={beat.motion.camera} durationInFrames={sceneDur}>
-            {visualContent}
-          </Camera>
-        ) : visualContent}
+        {wrapExit(
+          hasSemanticCamera && semanticCameraKeyframes ? (
+            <Camera keyframes={semanticCameraKeyframes} durationInFrames={sceneDur}>
+              {visualContent}
+            </Camera>
+          ) : (
+            visualContent
+          ),
+          'scale',
+        )}
       </div>
 
       {/* Zona judul */}
-      <div style={{position: 'absolute', top: ZONES.title.top, left: ZONES.title.left, right: ZONES.title.right, textAlign: 'center', opacity: exit}}>
-        {!duplicateTitle && animatedTitle}
-        {animatedSubtitle}
+      <div style={{position: 'absolute', top: zones.title.top, left: zones.title.left, right: zones.title.right, textAlign: 'center', opacity: exit}}>
+        {wrapExit(
+          <>
+            {!duplicateTitle && animatedTitle}
+            {animatedSubtitle}
+          </>,
+          'sink',
+        )}
       </div>
 
       {/* Zona caption */}
       <div
         style={{
           position: 'absolute',
-          top: ZONES.caption.top,
-          left: ZONES.caption.left,
-          right: ZONES.caption.right,
-          bottom: ZONES.caption.bottom,
+          top: zones.caption.top,
+          left: zones.caption.left,
+          right: zones.caption.right,
+          bottom: zones.caption.bottom,
           display: 'flex',
           alignItems: 'flex-start',
           justifyContent: 'center',
@@ -419,28 +565,74 @@ export const SceneContent: React.FC<{
             maxHeight: CAPTION_MAX_HEIGHT,
             overflow: 'hidden',
             opacity:
-              interpolate(frame, [8, 18], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}) * exit,
-            transform: `translateY(${interpolate(frame, [8, 18], [18, 0], {
-              extrapolateLeft: 'clamp',
-              extrapolateRight: 'clamp',
-            })}px)`,
+              (isCover
+                ? 1
+                : interpolate(frame, [8, 18], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})) * exit,
+            transform: `translateY(${
+              isCover
+                ? 0
+                : interpolate(frame, [8, 18], [18, 0], {
+                    extrapolateLeft: 'clamp',
+                    extrapolateRight: 'clamp',
+                  })
+            }px)`,
           }}
         >
-          {fx?.karaoke ? (
-            <Karaoke text={cleanText(beat.voiceover)} from={AUDIO_LEAD} voiceFrames={audioDur} accent={accent} wordPop={!!motion?.wordPop} />
-          ) : (
-            caption
+          {wrapExit(
+            fx?.karaoke ? (
+              <Karaoke
+                text={cleanText(beat.voiceover)}
+                from={leadFrames}
+                voiceFrames={audioDur}
+                accent={accent}
+                wordPop={!!motion?.wordPop}
+                wordTimings={beat.word_timings}
+                highContrast={fx?.karaokeContrast === 'high'}
+                immediate={isCover}
+              />
+            ) : (
+              caption
+            ),
+            'fade',
           )}
         </div>
       </div>
 
-      {showSticker && <StickerPop icon={beat.icon} accent={accent} />}
-      {fx?.badge && <SeriesBadge no={meta.no_katalog} kategori={meta.kategori} accent={accent} frame={frame} />}
+      {showSticker && (
+        <StickerPop
+          icon={beat.icon}
+          accent={accent}
+          top={fx?.safeArea === 'tiktok_id' ? 236 : 240}
+          exitAt={useMotionExit ? Math.max(12, sceneDur - 9) : undefined}
+        />
+      )}
+      {fx?.badge && (
+        <SeriesBadge
+          no={meta.no_katalog}
+          kategori={meta.kategori}
+          accent={accent}
+          frame={frame}
+          label={fx?.seriesLabel}
+          handle={fx?.brandHandle}
+          top={fx?.safeArea === 'tiktok_id' ? 164 : 130}
+        />
+      )}
+      {fx?.motion?.chapters && (
+        <div
+          style={{
+            position: 'absolute',
+            top: fx?.safeArea === 'tiktok_id' ? 176 : 142,
+            right: fx?.brandHandle ? 216 : 48,
+          }}
+        >
+          <ChapterCounter index={index} total={total} accent={accent} />
+        </div>
+      )}
       </ImpactLayer>
       {fx?.sfx && <SfxLayer cues={cues} />}
 
       {/* Progress bar */}
-      <div style={{position: 'absolute', top: ZONES.progress.top, left: 0, right: 0, height: ZONES.progress.height, background: colors.progressTrack}}>
+      <div style={{position: 'absolute', top: zones.progress.top, left: 0, right: 0, height: zones.progress.height, background: colors.progressTrack}}>
         <div
           style={{
             height: '100%',

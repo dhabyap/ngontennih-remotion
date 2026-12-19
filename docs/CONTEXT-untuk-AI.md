@@ -94,6 +94,11 @@ Riset tema & topik: `docs/RESEARCH-tema-topik-tiktok.md`.
 - `out/` (156 MB) — hasil render MP4/PNG. Sebagai gantinya ada `preview/*.jpg` (frame kunci, 540×960).
 - `package-lock.json` disertakan supaya versi dependensi bisa diverifikasi.
 
-## 10. Status motion kit
+## 10. Status base & motion kit
 
-Motion kit v1 sudah ada di `src/motion/` (`easing`, `Enter`, `Slam`, `WordPop`, `Camera`) dan diintegrasikan hanya pada Magnet secara opt-in. Sudah diverifikasi 19 Des 2026: `npm run typecheck` dan `npm run check:assets` lolos; still Kacamata dan Cegukan identik dengan sebelum perubahan; Magnet dirender penuh (lihat `out/magnet-motion-v1.mp4`). Catatan: zoom kamera magnet dibatasi 1.10 dan label overlay digeser masuk supaya tidak terpotong. Kacamata dan Cegukan belum dimigrasikan. Word timestamps asli dari `edge-tts` dan loop juri otomatis masih menjadi pekerjaan lanjutan; karaoke saat ini tetap memakai estimasi panjang kata. Lihat `docs/MOTION-STANDARD.md`.
+Base TikTok Indonesia (`CARITAU_BASE`) dan motion kit lengkap sudah terpasang di engine bersama:
+- `src/engage/presets.ts` (`CARITAU_BASE`, `TIKTOK_ID_SAFE`), `src/theme/layout.ts` (`ZONES_TIKTOK_ID`), `src/lib/timing.ts` (`pacing: 'tight'` 35–45 dtk).
+- `src/motion/` (`Enter`, `Exit`, `Slam`, `WordPop`, `Camera`, `Counter`, `LineDraw`).
+- `src/compositions/EditorialTransition.tsx` + fallback transisi/kamera/SFX otomatis di `Bedah.tsx` & `SceneContent.tsx`.
+- `scripts/tts.py` (stream `edge-tts` `WordBoundary` → `sXX.words.json` + trim silence + `-14 LUFS`), `scripts/judge.mjs` (contact sheet & laporan rubrik), `scripts/new-topic.mjs` (scaffold topik baru).
+- `Kacamata` dan `Cegukan` terverifikasi tetap identik byte-per-byte (`sha256sum`); topik baru cukup memakai `fx: CARITAU_BASE`.

@@ -14,13 +14,16 @@ export const Enter: React.FC<{
   duration?: number;
   distance?: number;
   preset?: EnterPreset;
+  immediate?: boolean;
   style?: React.CSSProperties;
-}> = ({children, delay = 0, duration = DUR.enter, distance = 22, preset = 'rise', style}) => {
+}> = ({children, delay = 0, duration = DUR.enter, distance = 22, preset = 'rise', immediate = false, style}) => {
   const frame = useCurrentFrame();
-  const raw = interpolate(frame, [delay, delay + Math.max(1, duration)], [0, 1], {
-    extrapolateLeft: 'clamp',
-    extrapolateRight: 'clamp',
-  });
+  const raw = immediate
+    ? interpolate(frame, [0, 6], [0.82, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})
+    : interpolate(frame, [delay, delay + Math.max(1, duration)], [0, 1], {
+        extrapolateLeft: 'clamp',
+        extrapolateRight: 'clamp',
+      });
   const p = EASE.enter(raw);
   const opacity = p;
   const transform =

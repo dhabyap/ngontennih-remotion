@@ -50,14 +50,29 @@ export const sunscreenTheme: Theme = makeTheme('sunscreen', {
   cta_disclaimer: '#8A94A6',
 });
 
+export const kopiTheme: Theme = makeTheme('kopi', {
+  hook: '#FFB13C',
+  masalah: '#9AA7B8',
+  bagian_1: '#FFB13C',
+  bagian_2: '#54C6EB',
+  bagian_3: '#FFB13C',
+  bagian_4: '#54C6EB',
+  kenapa_penting: '#FFC857',
+  pilihan_kita: '#FFB13C',
+  cta: '#FFB13C',
+  cta_disclaimer: '#8A94A6',
+});
+
 export const themeForTopic = (topic: Topic): Theme => {
   switch (topic) {
     case 'crypto':
       return cryptoTheme;
     case 'sunscreen':
       return sunscreenTheme;
+    case 'kopi':
+      return kopiTheme;
     default:
-      // kacamata, kopi, dan pedas (F03 belum diputus) pakai palet base
+      // kacamata, dan pedas (F03 belum diputus) pakai palet base
       return baseTheme;
   }
 };

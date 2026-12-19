@@ -21,7 +21,7 @@ export const MAGNET_META: BedahMeta = {
   fx: {
     ...ENGAGE_ON,
     // Motion v1 is opt-in; other topics keep their original framing and timing.
-    motion: {enter: true, camera: true, wordPop: true},
+    motion: {enter: true, camera: true, wordPop: true, chapters: true, glitch: true},
   },
 };
 

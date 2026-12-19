@@ -1,0 +1,99 @@
+{
+  "scene": "s06",
+  "fps": 30,
+  "voice": "id-ID-ArdiNeural",
+  "rate": "+0%",
+  "duration_sec": 8.47,
+  "words": [
+    {
+      "w": "Biar",
+      "start": 4,
+      "end": 10
+    },
+    {
+      "w": "nggak",
+      "start": 10,
+      "end": 14
+    },
+    {
+      "w": "susah",
+      "start": 14,
+      "end": 22
+    },
+    {
+      "w": "tidur",
+      "start": 22,
+      "end": 32
+    },
+    {
+      "w": "dan",
+      "start": 32,
+      "end": 37
+    },
+    {
+      "w": "bebas",
+      "start": 37,
+      "end": 45
+    },
+    {
+      "w": "crash,",
+      "start": 45,
+      "end": 59
+    },
+    {
+      "w": "stop",
+      "start": 67,
+      "end": 75
+    },
+    {
+      "w": "ngopi",
+      "start": 75,
+      "end": 82
+    },
+    {
+      "w": "delapan",
+      "start": 82,
+      "end": 92
+    },
+    {
+      "w": "jam",
+      "start": 92,
+      "end": 98
+    },
+    {
+      "w": "sebelum",
+      "start": 98,
+      "end": 108
+    },
+    {
+      "w": "tidur.",
+      "start": 108,
+      "end": 122
+    },
+    {
+      "w": "Biasanya",
+      "start": 148,
+      "end": 164
+    },
+    {
+      "w": "ngopi",
+      "start": 164,
+      "end": 171
+    },
+    {
+      "w": "jam",
+      "start": 171,
+      "end": 176
+    },
+    {
+      "w": "berapa?",
+      "start": 176,
+      "end": 193
+    },
+    {
+      "w": "Komen!",
+      "start": 218,
+      "end": 238
+    }
+  ]
+}

@@ -9,11 +9,11 @@ Format: video vertikal 1080x1920, 30 fps, target TikTok/Shorts. Referensi implem
 4. Path audio selalu lewat `audioSrcOf` (folder per `slug`).
 
 ## Cara bikin topik baru yang engaging (checklist)
-1. Salin `src/cegukan.ts` jadi `src/<topik>.ts`. Isi `META` dan `BEATS`.
-2. Di META tulis `fx: ENGAGE_ON` (impor dari `./engage`). Itu mengaktifkan: caption karaoke, stiker emoji (`beat.icon`), shake/flash/punch-in, SFX, BGM, badge seri.
-3. Daftarkan di `Root.tsx` (`Composition` + `calculateMetadata={calcBedah}`), tambahkan nama topik ke `Topic` di `content/types.ts`.
+1. Jalankan `npm run new:topic -- <slug> "<Judul>" <no_katalog> "<Kategori>"` (atau salin template dengan `fx: CARITAU_BASE`).
+2. `CARITAU_BASE` otomatis mengaktifkan: karaoke sinkron kata (`WordBoundary`), stiker emoji, shake/flash/punch-in, SFX, BGM, `SeriesBadge` (`CARI TAHU #xx` + `@caritau.ai`), safe area TikTok Indonesia (`ZONES_TIKTOK_ID`), anti-duplikasi `subtext`, cover frame 0, transisi editorial (`EditorialTransition`), pacing ketat (target 35–45 dtk), dan motion kit (`Enter`, `Exit`, `Slam`, `WordPop`, `Camera`).
+3. Edit naskah di `src/<slug>.ts` (format `hook` → `masalah` → `bagian_1..n` → `kenapa_penting` → `cta`), lalu generate VO + `.words.json`: `python3 scripts/tts.py <slug>`.
 4. Kalau butuh ilustrasi khusus: taruh di `src/viz/<topik>/` dan daftarkan di `viz/registry.ts` hanya untuk topik itu.
-5. Buat asset audio: `python3 scripts/make_assets.py` (menghasilkan `public/sfx/*` dan `public/bgm/chill_loop.wav`).
+5. Validasi sebelum render: `npm run typecheck && npm run check:assets`, lalu `npm run judge -- <CompositionId>`.
 
 ## Resep struktur 9 scene (±45–60 detik)
 | Scene | Fungsi | Aturan |
@@ -69,4 +69,4 @@ Diubah (semua opt-in/khusus cegukan): `content/types.ts` (+`FxConfig`, `meta.fx`
 
 ## Motion kit
 
-Untuk topik baru, gunakan primitif di `src/motion/` daripada membuat easing ad-hoc. Aktifkan secara opt-in melalui `meta.fx.motion`; konfigurasi kamera per scene melalui `beat.motion.camera` dengan `at` 0–1. Pakai `Slam` hanya untuk hook/payoff dan `Enter` untuk elemen pendukung. Detail standar dan batasan ada di `docs/MOTION-STANDARD.md`. Jangan mengklaim karaoke sinkron per frame: timestamps TTS asli belum terhubung.
+Untuk topik baru, gunakan `fx: CARITAU_BASE` di `META` agar semua standar gerak, word-sync (`sXX.words.json`), safe area TikTok Indonesia, pacing ketat, dan transisi editorial otomatis aktif. Primitif tersedia di `src/motion/` (`Enter`, `Exit`, `Slam`, `WordPop`, `Camera`, `Counter`, `LineDraw`). Detail standar dan batasan ada di `docs/MOTION-STANDARD.md`.

@@ -10,6 +10,14 @@ export type BedahSource = {
   terverifikasi: boolean;
 };
 
+export type WordTiming = {
+  w: string;
+  /** Frame mulai relatif terhadap awal audio scene (0 = saat VO mulai). */
+  start: number;
+  /** Frame selesai relatif terhadap awal audio scene. */
+  end: number;
+};
+
 export type BedahVisualComponent =
   | 'BigNumber'
   | 'PartLabel'
@@ -34,6 +42,35 @@ export type VisualSpec =
     }
   | {component: 'Disclaimer'; props: {text?: string}};
 
+export type KnownSceneType =
+  | 'hook'
+  | 'masalah'
+  | 'bagian_1'
+  | 'bagian_2'
+  | 'bagian_3'
+  | 'bagian_4'
+  | 'bagian_5'
+  | 'kenapa_penting'
+  | 'pilihan_kita'
+  | 'cta'
+  | 'cta_disclaimer'
+  | 'cegukan_hook'
+  | 'cegukan_bagian_1'
+  | 'cegukan_bagian_2'
+  | 'cegukan_bagian_3'
+  | 'cegukan_bagian_4'
+  | 'cegukan_bagian_5'
+  | 'cegukan_cta'
+  | 'magnet_hook'
+  | 'magnet_masalah'
+  | 'magnet_bagian_1'
+  | 'magnet_bagian_2'
+  | 'magnet_bagian_3'
+  | 'magnet_bagian_4'
+  | 'magnet_kenapa_penting'
+  | 'magnet_pilihan_kita'
+  | 'magnet_cta_disclaimer';
+
 export type BedahBeat = {
   /** Optional, topic-specific motion instructions. Missing = legacy visuals unchanged. */
   motion?: {
@@ -41,48 +78,26 @@ export type BedahBeat = {
     camera?: CameraKeyframe[];
   };
   id: string;
-  scene_type:
-    | 'hook'
-    | 'masalah'
-    | 'bagian_1'
-    | 'bagian_2'
-    | 'bagian_3'
-    | 'bagian_4'
-    | 'bagian_5'
-    | 'kenapa_penting'
-    | 'pilihan_kita'
-    | 'cta_disclaimer'
-    | 'cegukan_hook'
-    | 'cegukan_bagian_1'
-    | 'cegukan_bagian_2'
-    | 'cegukan_bagian_3'
-    | 'cegukan_bagian_4'
-    | 'cegukan_bagian_5'
-    | 'cegukan_cta'
-    | 'magnet_hook'
-    | 'magnet_masalah'
-    | 'magnet_bagian_1'
-    | 'magnet_bagian_2'
-    | 'magnet_bagian_3'
-    | 'magnet_bagian_4'
-    | 'magnet_kenapa_penting'
-    | 'magnet_pilihan_kita'
-    | 'magnet_cta_disclaimer';
+  scene_type: KnownSceneType | (string & {});
   text: string;
   subtext: string;
   voiceover: string;
   caption?: string;
   sources?: BedahSource[];
   visual?: VisualSpec;
-  sfx?: 'whoosh' | 'pop' | 'tick' | 'none';
+  sfx?: 'whoosh' | 'pop' | 'tick' | 'ding' | 'impact' | 'riser' | 'none';
   icon: string;
   audio_file?: string;
   audio_duration_frames?: number;
+  /** Path JSON timestamp kata (default otomatis: <audio_file>.words.json). */
+  timing_file?: string;
+  /** Diisi otomatis oleh calculateMetadata dari file .words.json jika tersedia. */
+  word_timings?: WordTiming[];
 };
 
 /**
  * Paket engagement TikTok (opt-in). Kalau `meta.fx` tidak diisi, topik tampil
- * persis seperti sebelumnya. Lihat src/engage dan BASE.md.
+ * persis seperti sebelumnya. Topik baru disarankan memakai `fx: CARITAU_BASE`.
  */
 export type FxConfig = {
   /** Caption kata-per-kata yang menyala mengikuti suara (gaya TikTok). */
@@ -95,17 +110,40 @@ export type FxConfig = {
   sfx?: boolean;
   /** Musik latar pelan (public/bgm/chill_loop.wav). */
   bgm?: boolean;
-  /** Badge seri "BEDAH #xx" di kiri atas. */
+  /** Badge seri di kiri atas. */
   badge?: boolean;
+  /** Label seri pada SeriesBadge (default 'BEDAH'). */
+  seriesLabel?: string;
+  /** Handle brand opsional pada badge/footer (mis. '@caritau.ai'). */
+  brandHandle?: string;
+  /** 'tight' memangkas dead air antar scene untuk target 35-45 detik. */
+  pacing?: 'legacy' | 'tight';
+  /** 'tiktok_id' menyesuaikan margin atas/bawah/kanan untuk UI TikTok Indonesia. */
+  safeArea?: 'legacy' | 'tiktok_id';
+  /** Sembunyikan subtext jika mengulang kalimat voiceover/karaoke. */
+  dedupeSubtext?: boolean;
+  /** 'high' menaikkan keterbacaan kata karaoke yang belum diucapkan. */
+  karaokeContrast?: 'legacy' | 'high';
+  /** Scene hook (index 0) tampil jelas sejak frame 0 untuk cover grid & <0.1s hook. */
+  coverFrame?: boolean;
+  /** 'editorial' memakai transisi kustom halus + fallback otomatis lintas topik. */
+  transitions?: 'legacy' | 'editorial';
+  /** Muat file .words.json (WordBoundary TTS) untuk sinkronisasi karaoke per kata. */
+  wordSync?: boolean;
   /** New motion primitives are opt-in and do not alter legacy topics. */
   motion?: {
     enter?: boolean;
     camera?: boolean;
     wordPop?: boolean;
+    exit?: boolean;
+    /** Penanda babak "01 / 09" di kanan atas (opt-in). */
+    chapters?: boolean;
+    /** Hard cut + glitch saat ganti babak (akhir hook, masuk payoff/CTA). */
+    glitch?: boolean;
   };
 };
 
-export type Topic = 'kacamata' | 'pedas' | 'kopi' | 'crypto' | 'sunscreen' | 'cegukan' | 'magnet';
+export type Topic = 'kacamata' | 'pedas' | 'kopi' | 'crypto' | 'sunscreen' | 'cegukan' | 'magnet' | (string & {});
 
 export type BedahMeta = {
   judul: string;

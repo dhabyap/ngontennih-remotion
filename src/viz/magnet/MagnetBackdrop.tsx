@@ -19,7 +19,8 @@ export const MagnetBackdrop: React.FC<{
   variant: number;
   width: number;
   height: number;
-}> = ({accent, frame, variant, width, height}) => {
+  quiet?: boolean;
+}> = ({accent, frame, variant, width, height, quiet = false}) => {
   const cx = width / 2;
   const cy = 560;
   const sway = Math.sin(frame * 0.012 + variant) * 3.5;
@@ -90,7 +91,7 @@ export const MagnetBackdrop: React.FC<{
         width={width}
         height={height}
         viewBox={`0 0 ${width} ${height}`}
-        style={{position: 'absolute', inset: 0}}
+        style={{position: 'absolute', inset: 0, opacity: quiet ? 0.25 : 1}}
       >
         <g transform={`rotate(${tilt} ${cx} ${cy})`}>
           {LOOPS.map((l, li) => (

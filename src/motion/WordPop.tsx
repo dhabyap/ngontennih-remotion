@@ -8,22 +8,33 @@ export const WordPop: React.FC<{
   delay?: number;
   stagger?: number;
   duration?: number;
-}> = ({text, delay = 0, stagger = 3, duration = DUR.enter}) => {
+  immediate?: boolean;
+}> = ({text, delay = 0, stagger = 3, duration = DUR.enter, immediate = false}) => {
   const frame = useCurrentFrame();
   const words = text.trim().split(/\s+/).filter(Boolean);
   return (
     <span>
       {words.map((word, index) => {
         const start = delay + index * stagger;
-        const progress = interpolate(frame, [start, start + Math.max(1, duration)], [0, 1], {
-          extrapolateLeft: 'clamp',
-          extrapolateRight: 'clamp',
-        });
+        const progress = immediate
+          ? interpolate(frame, [index * 2, index * 2 + 6], [0.75, 1], {
+              extrapolateLeft: 'clamp',
+              extrapolateRight: 'clamp',
+            })
+          : interpolate(frame, [start, start + Math.max(1, duration)], [0, 1], {
+              extrapolateLeft: 'clamp',
+              extrapolateRight: 'clamp',
+            });
         const pop = EASE.pop(progress);
-        const opacity = interpolate(progress, [0, 0.22, 1], [0, 1, 1], {
-          extrapolateLeft: 'clamp',
-          extrapolateRight: 'clamp',
-        });
+        const opacity = immediate
+          ? interpolate(progress, [0.75, 1], [0.85, 1], {
+              extrapolateLeft: 'clamp',
+              extrapolateRight: 'clamp',
+            })
+          : interpolate(progress, [0, 0.22, 1], [0, 1, 1], {
+              extrapolateLeft: 'clamp',
+              extrapolateRight: 'clamp',
+            });
         return (
           <React.Fragment key={`${word}-${index}`}>
             <span

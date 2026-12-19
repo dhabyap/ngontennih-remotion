@@ -1,0 +1,89 @@
+{
+  "scene": "s02",
+  "fps": 30,
+  "voice": "id-ID-ArdiNeural",
+  "rate": "+0%",
+  "duration_sec": 7.633,
+  "words": [
+    {
+      "w": "Sepanjang",
+      "start": 4,
+      "end": 17
+    },
+    {
+      "w": "hari",
+      "start": 17,
+      "end": 22
+    },
+    {
+      "w": "kerja,",
+      "start": 22,
+      "end": 38
+    },
+    {
+      "w": "otak",
+      "start": 47,
+      "end": 55
+    },
+    {
+      "w": "menumpuk",
+      "start": 55,
+      "end": 65
+    },
+    {
+      "w": "zat",
+      "start": 65,
+      "end": 72
+    },
+    {
+      "w": "bernama",
+      "start": 72,
+      "end": 83
+    },
+    {
+      "w": "adenosin.",
+      "start": 83,
+      "end": 105
+    },
+    {
+      "w": "Makin",
+      "start": 130,
+      "end": 141
+    },
+    {
+      "w": "banyak",
+      "start": 141,
+      "end": 149
+    },
+    {
+      "w": "menempel",
+      "start": 149,
+      "end": 159
+    },
+    {
+      "w": "di",
+      "start": 159,
+      "end": 161
+    },
+    {
+      "w": "reseptor,",
+      "start": 161,
+      "end": 181
+    },
+    {
+      "w": "mata",
+      "start": 189,
+      "end": 198
+    },
+    {
+      "w": "makin",
+      "start": 198,
+      "end": 206
+    },
+    {
+      "w": "berat.",
+      "start": 206,
+      "end": 218
+    }
+  ]
+}

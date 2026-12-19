@@ -1,5 +1,6 @@
 import React from 'react';
 import {interpolate, useCurrentFrame} from 'remotion';
+import type {WordTiming} from '../content/types';
 import {FONT, colors} from '../theme/tokens';
 import {EASE} from '../motion/easing';
 
@@ -7,6 +8,26 @@ type Word = {w: string; start: number; end: number; chunk: number};
 
 const PUNCT = /[.!?…]$/;
 const SOFT = /[,;:—–-]$/;
+
+/** Bangun chunk <=4 kata dari timestamp kata asli (WordBoundary TTS). */
+export const buildWordsFromTimings = (timings: WordTiming[], from: number): Word[] => {
+  const words: Word[] = [];
+  let chunk = 0;
+  let inChunk = 0;
+  timings.forEach((wt, i) => {
+    const start = from + wt.start;
+    const end = from + Math.max(wt.start + 1, wt.end);
+    words.push({w: wt.w, start, end, chunk});
+    inChunk += 1;
+    const next = timings[i + 1];
+    const pauseAfter = next ? next.start - wt.end > 6 : false;
+    if (inChunk >= 4 || PUNCT.test(wt.w) || (SOFT.test(wt.w) && inChunk >= 2) || pauseAfter) {
+      chunk += 1;
+      inChunk = 0;
+    }
+  });
+  return words;
+};
 
 /** Bagi kata ke chunk <=4 kata, putus di tanda baca; timing proporsional panjang kata. */
 export const buildWords = (text: string, from: number, voiceFrames: number): Word[] => {
@@ -38,9 +59,28 @@ export const Karaoke: React.FC<{
   accent: string;
   fontSize?: number;
   wordPop?: boolean;
-}> = ({text, from, voiceFrames, accent, fontSize = 62, wordPop = false}) => {
+  wordTimings?: WordTiming[];
+  highContrast?: boolean;
+  immediate?: boolean;
+}> = ({
+  text,
+  from,
+  voiceFrames,
+  accent,
+  fontSize = 62,
+  wordPop = false,
+  wordTimings,
+  highContrast = false,
+  immediate = false,
+}) => {
   const frame = useCurrentFrame();
-  const words = React.useMemo(() => buildWords(text, from, voiceFrames), [text, from, voiceFrames]);
+  const words = React.useMemo(
+    () =>
+      wordTimings && wordTimings.length > 0
+        ? buildWordsFromTimings(wordTimings, from)
+        : buildWords(text, from, voiceFrames),
+    [wordTimings, text, from, voiceFrames],
+  );
   if (!words.length) return null;
 
   // Chunk aktif = chunk dari kata yang sedang/baru diucapkan.
@@ -49,11 +89,19 @@ export const Karaoke: React.FC<{
   const chunkId = words[active].chunk;
   const shown = words.filter((w) => w.chunk === chunkId);
   const chunkStart = shown[0].start;
-  const chunkIn = interpolate(frame, [chunkStart - 2, chunkStart + 3], [0, 1], {
-    extrapolateLeft: 'clamp',
-    extrapolateRight: 'clamp',
-  });
+  const chunkIn =
+    immediate && chunkId === 0
+      ? 1
+      : interpolate(frame, [chunkStart - 2, chunkStart + 3], [0, 1], {
+          extrapolateLeft: 'clamp',
+          extrapolateRight: 'clamp',
+        });
   const stroke = `0 4px 0 ${colors.bg}, 0 -2px 0 ${colors.bg}, 3px 0 0 ${colors.bg}, -3px 0 0 ${colors.bg}, 0 8px 22px rgba(0,0,0,.55)`;
+  const inactiveColor = highContrast
+    ? 'rgba(244,247,251,0.68)'
+    : wordPop
+      ? 'rgba(244,247,251,0.48)'
+      : 'rgba(244,247,251,0.32)';
 
   return (
     <div
@@ -88,7 +136,7 @@ export const Karaoke: React.FC<{
             key={i}
             style={{
               display: 'inline-block',
-              color: now ? accent : on ? colors.ink : wordPop ? 'rgba(244,247,251,0.48)' : 'rgba(244,247,251,0.32)',
+              color: now ? accent : on ? colors.ink : inactiveColor,
               transform: `scale(${pop})`,
               textShadow: stroke,
               textTransform: 'uppercase',

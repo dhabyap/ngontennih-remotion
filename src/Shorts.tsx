@@ -277,7 +277,7 @@ export const Shorts: React.FC<ShortsProps> = ({beats = DEFAULT_BEATS, loop = tru
         fontSize: 28, color: '#475569', fontFamily: 'Inter, system-ui, sans-serif',
         fontWeight: 600, letterSpacing: 3,
       }}>
-        @ngontennih_bot
+        @caritau.ai
       </div>
 
       {/* VO audio per beat wrapped in Sequence */}

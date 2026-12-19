@@ -299,7 +299,7 @@ Perbaikan: (1) … (2) … (3) …
 
 | Link | Timestamp | Teknik | Kenapa berhasil | Ditiru dengan |
 |---|---|---|---|---|
-| | | | | |
+| `docs/REFERENSI-claude-ai-video-shorts.md` (video lokal, 58 dtk) | 0–8 dtk, 7.6 dtk, 29.6 dtk, 51 dtk | Drop-in + squash, hard cut + glitch, warna per babak, step pills, highlight wipe caption | Ritme meledak–tenang (SD/mean 2,4×), satu ide per babak, caption = naskah, meta-proof | `GlitchCut`, `Stagger`, `ChapterTint`, `StepPills`, varian `Karaoke` pill |
 | | | | | |
 | | | | | |
 
