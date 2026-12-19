@@ -1,12 +1,17 @@
 import React from 'react';
 import {AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig} from 'remotion';
 import type {BedahBeat, BedahMeta, Topic} from '../content/types';
-import {voiceFrames, sceneFrames} from '../lib/timing';
+import {voiceFrames, sceneFrames, AUDIO_LEAD} from '../lib/timing';
 import {cleanText, headlineSize, clampSentence} from '../lib/text';
 import {ZONES, FONT_SCALE, CAPTION_MAX_HEIGHT} from '../theme/layout';
 import {colors, FONT} from '../theme/tokens';
 import {baseTheme, type Theme} from '../theme/themes';
 import {getIllustration} from '../viz/registry';
+import {MagnetBackdrop} from '../viz/magnet/MagnetBackdrop';
+import {Karaoke, StickerPop, SeriesBadge, SfxLayer, ImpactLayer, type Hit, type SfxCue} from '../engage';
+import {hikFrames} from '../viz/cegukan/timing';
+import {HIK_HOOK_HITS} from '../viz/cegukan/HikHook';
+import {Camera, Enter, Slam, WordPop} from '../motion';
 import {
   BigNumber,
   PartLabel,
@@ -42,10 +47,13 @@ export function WordsIn({text, delay = 0, style}: {text: string; delay?: number;
   );
 }
 
-export function SceneBackdrop({accent, frame, variant, width, height, topic}: {accent: string; frame: number; variant: number; width: number; height: number; topic?: Topic}) {
+export function SceneBackdrop({accent, frame, variant, width, height, topic, lively}: {accent: string; frame: number; variant: number; width: number; height: number; topic?: Topic; lively?: boolean}) {
+  if (topic === 'magnet') {
+    return <MagnetBackdrop accent={accent} frame={frame} variant={variant} width={width} height={height} />;
+  }
   const p = frame * 0.008 + variant;
-  const quiet = topic === 'cegukan';
-  const particleCount = quiet ? 0 : 4;
+  const quiet = topic === 'cegukan' && !lively;
+  const particleCount = quiet ? 0 : lively ? 6 : 4;
   const orbDrift = Math.sin(p) * (quiet ? 18 : 40);
   const orbDriftB = Math.cos(p) * (quiet ? 14 : 30);
   return (
@@ -57,7 +65,7 @@ export function SceneBackdrop({accent, frame, variant, width, height, topic}: {a
           height: 700,
           borderRadius: '50%',
           filter: quiet ? 'blur(140px)' : 'blur(120px)',
-          opacity: quiet ? 0.16 : 0.35,
+          opacity: quiet ? 0.16 : lively ? 0.26 : 0.35,
           background: `radial-gradient(circle at 30% 30%, ${accent}33 0%, transparent 60%)`,
           left: variant % 2 === 0 ? '-120px' : '500px',
           top: 80 + 20 * Math.sin(p),
@@ -71,7 +79,7 @@ export function SceneBackdrop({accent, frame, variant, width, height, topic}: {a
           height: 500,
           borderRadius: '50%',
           filter: quiet ? 'blur(130px)' : 'blur(100px)',
-          opacity: quiet ? 0.1 : 0.25,
+          opacity: quiet ? 0.1 : lively ? 0.18 : 0.25,
           background: `radial-gradient(circle at 70% 70%, ${accent}26 0%, transparent 60%)`,
           right: '-80px',
           bottom: 200,
@@ -93,6 +101,27 @@ export function SceneBackdrop({accent, frame, variant, width, height, topic}: {a
               borderRadius: '50%',
               background: accent,
               opacity: 0.12 + 0.1 * Math.sin(frame * 0.05 + i),
+            }}
+          />
+        );
+      })}
+      {lively && [0, 48].map((delay) => {
+        const ph = (((frame + delay) % 96) / 96);
+        return (
+          <div
+            key={delay}
+            style={{
+              position: 'absolute',
+              left: '50%',
+              top: 560,
+              width: 860,
+              height: 860,
+              marginLeft: -430,
+              marginTop: -430,
+              borderRadius: '50%',
+              border: `2px solid ${accent}`,
+              opacity: 0.16 * (1 - ph),
+              transform: `scale(${0.55 + ph * 0.75})`,
             }}
           />
         );
@@ -124,8 +153,45 @@ function SceneIllustration({
 }) {
   const Component = getIllustration(topic, beat.scene_type);
   if (!Component) return null;
-  return <Component progress={progress} accent={accent} />;
+  return (
+    <Component
+      progress={progress}
+      accent={accent}
+      {...(topic === 'cegukan' || topic === 'magnet' ? {beatId: beat.id} : {})}
+    />
+  );
 }
+
+// ── engagement helpers ─────────────────────────────────────────────────────
+
+/** Momen hantaman (shake/flash/punch) per scene. */
+const fxHits = (beat: BedahBeat, sceneDur: number): Hit[] => {
+  if (beat.scene_type === 'cegukan_hook') return HIK_HOOK_HITS.map((f) => ({f, power: 1}));
+  if (beat.scene_type.startsWith('cegukan_bagian_')) return hikFrames(sceneDur).map((f) => ({f, power: 0.45}));
+  if (beat.visual?.component === 'BigNumber') return [{f: 6, power: 0.7}];
+  if (beat.sfx === 'pop') return [{f: 4, power: 0.4}];
+  return [];
+};
+
+/** Cue SFX per scene, semua dalam frame lokal. */
+const fxCues = (beat: BedahBeat, sceneDur: number, audioDur: number): SfxCue[] => {
+  const cues: SfxCue[] = [];
+  const t = beat.scene_type;
+  if (t === 'cegukan_hook') {
+    HIK_HOOK_HITS.forEach((f) => cues.push({f, name: 'hik', volume: 1.1}));
+    return cues;
+  }
+  if (beat.sfx && beat.sfx !== 'none') cues.push({f: beat.sfx === 'whoosh' ? 0 : 3, name: beat.sfx, volume: 0.8});
+  if (t.startsWith('cegukan_bagian_')) hikFrames(sceneDur).forEach((f) => cues.push({f, name: 'hik', volume: 0.75}));
+  if (beat.visual?.component === 'BigNumber') cues.push({f: 6, name: 'impact', volume: 0.9});
+  if (beat.visual?.component === 'Checklist') {
+    const n = (beat.visual.props.items ?? []).length;
+    const step = n > 1 ? 0.5 / (n - 1) : 0;
+    for (let i = 0; i < n; i++) cues.push({f: Math.round(audioDur * (0.1 + i * step)), name: 'tick', volume: 0.7});
+  }
+  if (t === 'cegukan_cta') cues.push({f: 8, name: 'ding', volume: 0.9});
+  return cues;
+};
 
 // ── SceneContent shell ─────────────────────────────────────────────────────
 
@@ -144,6 +210,8 @@ export const SceneContent: React.FC<{
   const sceneDur = sceneFrames(beat, fps);
   const progress = Math.min(frame / audioDur, 1);
   const topic = meta.topic;
+  const fx = meta.fx;
+  const motion = fx?.motion;
 
   const inT = spring({frame, fps, config: {damping: 16, stiffness: 180}});
   const subSpring = spring({frame: Math.max(0, frame - 5), fps, config: {damping: 18, stiffness: 150}});
@@ -154,9 +222,7 @@ export const SceneContent: React.FC<{
 
   const vProps = (beat.visual?.props ?? {}) as Record<string, unknown>;
   const isCegukan = meta.topic === 'cegukan';
-  const showIllustration = isCegukan
-    ? beat.scene_type.startsWith('cegukan_bagian_')
-    : ['masalah', 'bagian_1', 'bagian_2', 'bagian_3', 'bagian_4', 'bagian_5'].includes(beat.scene_type);
+  const showIllustration = getIllustration(topic, beat.scene_type) !== null;
   const generic = !showIllustration ? beat.visual?.component : undefined;
 
   // Kamera: gerakan kecil + easing smooth, bukan melompat antar posisi.
@@ -186,18 +252,121 @@ export const SceneContent: React.FC<{
   const title = cleanText(beat.text);
   const sub = cleanText(beat.subtext);
   const caption = cleanText(beat.caption) || clampSentence(cleanText(beat.voiceover), 135);
-  const cegukanHighlight = isCegukan && (beat.scene_type === 'cegukan_bagian_2' || beat.scene_type === 'cegukan_bagian_3');
+  const cegukanHighlight = isCegukan && !meta.fx && (beat.scene_type === 'cegukan_bagian_2' || beat.scene_type === 'cegukan_bagian_3');
   const mechanismPulse = cegukanHighlight
     ? 1 + 0.025 * Math.sin((frame / Math.max(1, fps * 0.8)) * Math.PI * 2)
     : 1;
-  const visualTransform = isCegukan ? `scale(${cameraScale * mechanismPulse})` : `scale(${cameraScale}) ${camera}`;
+  const hasSemanticCamera = !!(motion?.camera && beat.motion?.camera?.length);
+  const visualTransform = hasSemanticCamera
+    ? `scale(${cameraScale})`
+    : isCegukan
+      ? `scale(${cameraScale * mechanismPulse})`
+      : `scale(${cameraScale}) ${camera}`;
 
   const duplicateTitle =
-    beat.visual?.component === 'BigNumber' || beat.scene_type === 'hook';
+    (beat.visual?.component === 'BigNumber' || beat.scene_type === 'hook') && !showIllustration;
+
+  // ── Paket engagement (opt-in via meta.fx; tanpa fx semua blok di bawah tidak aktif) ──
+  const hits: Hit[] = fx?.shake ? fxHits(beat, sceneDur) : [];
+  const cues: SfxCue[] = fx?.sfx ? fxCues(beat, sceneDur, audioDur) : [];
+  const showSticker = !!(fx?.sticker && beat.icon && !/hook$|cta/.test(beat.scene_type));
+
+  const visualContent = (
+    <>
+      {showIllustration && (
+        <div style={{position: 'absolute', inset: 0, transformOrigin: '50% 65%'}}>
+          <SceneIllustration beat={beat} progress={progress} accent={accent} topic={topic} />
+        </div>
+      )}
+      {generic && (
+        <div style={{position: 'absolute', inset: 0}}>
+          {generic === 'BigNumber' && (
+            <BigNumber
+              value={title}
+              unit={(vProps.unit as string) ?? ''}
+              accent={accent}
+              progress={progress}
+              to={typeof vProps.to === 'number' ? (vProps.to as number) : undefined}
+              suffix={(vProps.suffix as string) ?? ''}
+            />
+          )}
+          {generic === 'PartLabel' && (
+            <PartLabel
+              label={(vProps.label as string) ?? title}
+              caption={vProps.caption as string | undefined}
+              accent={accent}
+              progress={progress}
+            />
+          )}
+          {generic === 'Compare' && (
+            <Compare a={(vProps.a as string) ?? ''} b={(vProps.b as string) ?? ''} accent={accent} progress={progress} />
+          )}
+          {generic === 'Checklist' && (
+            <Checklist items={(vProps.items as string[]) ?? []} accent={accent} progress={progress} />
+          )}
+          {generic === 'ProductCard' && (
+            <ProductCard
+              nama={(vProps.nama as string) ?? title}
+              harga_kisaran={(vProps.harga_kisaran as string) ?? ''}
+              kelebihan={(vProps.kelebihan as string[]) ?? []}
+              kekurangan={(vProps.kekurangan as string[]) ?? []}
+              accent={accent}
+              progress={progress}
+            />
+          )}
+          {generic === 'Disclaimer' && (
+            <Disclaimer text={(vProps.text as string) ?? sub} accent={accent} progress={progress} />
+          )}
+        </div>
+      )}
+    </>
+  );
+
+  const titleContent = (
+    <div
+      style={{
+        opacity: motion?.enter ? 1 : inT,
+        fontSize: headlineSize(title),
+        fontWeight: 900,
+        color: theme.ink,
+        fontFamily: FONT,
+        letterSpacing: -2.5,
+        lineHeight: 1.03,
+      }}
+    >
+      {motion?.wordPop ? <WordPop text={title} /> : <WordsIn text={title} />}
+    </div>
+  );
+  const animatedTitle = motion?.enter
+    ? beat.motion?.title === 'slam'
+      ? <Slam direction="bottom" power={1.05}>{titleContent}</Slam>
+      : <Enter preset="rise">{titleContent}</Enter>
+    : titleContent;
+
+  const subtitleContent = sub ? (
+    <div
+      style={{
+        marginTop: duplicateTitle ? 0 : 20,
+        fontSize: FONT_SCALE.sub,
+        color: accent,
+        fontWeight: 700,
+        fontFamily: FONT,
+        lineHeight: 1.25,
+        opacity: motion?.enter ? 1 : subSpring * exit,
+        transform: motion?.enter ? 'none' : `translateY(${interpolate(subSpring, [0, 1], [26, 0])}px)`,
+      }}
+    >
+      {sub}
+    </div>
+  ) : null;
+  const animatedSubtitle = subtitleContent && motion?.enter
+    ? <Enter delay={4} duration={12}>{subtitleContent}</Enter>
+    : subtitleContent;
 
   return (
     <AbsoluteFill style={{backgroundColor: theme.bg, overflow: 'hidden'}}>
-      <SceneBackdrop accent={accent} frame={frame} variant={index} width={width} height={height} topic={meta.topic} />
+      <SceneBackdrop accent={accent} frame={frame} variant={index} width={width} height={height} topic={meta.topic} lively={!!fx} />
+      <ImpactLayer hits={hits} accent={accent}>
 
       {/* Zona visual */}
       <div
@@ -214,87 +383,17 @@ export const SceneContent: React.FC<{
           overflow: 'hidden',
         }}
       >
-        {showIllustration && (
-          <div style={{position: 'absolute', inset: 0, transformOrigin: '50% 65%'}}>
-            <SceneIllustration beat={beat} progress={progress} accent={accent} topic={topic} />
-          </div>
-        )}
-        {generic && (
-          <div style={{position: 'absolute', inset: 0}}>
-            {generic === 'BigNumber' && (
-              <BigNumber
-                value={title}
-                unit={(vProps.unit as string) ?? ''}
-                accent={accent}
-                progress={progress}
-                to={typeof vProps.to === 'number' ? (vProps.to as number) : undefined}
-                suffix={(vProps.suffix as string) ?? ''}
-              />
-            )}
-            {generic === 'PartLabel' && (
-              <PartLabel
-                label={(vProps.label as string) ?? title}
-                caption={vProps.caption as string | undefined}
-                accent={accent}
-                progress={progress}
-              />
-            )}
-            {generic === 'Compare' && (
-              <Compare a={(vProps.a as string) ?? ''} b={(vProps.b as string) ?? ''} accent={accent} progress={progress} />
-            )}
-            {generic === 'Checklist' && (
-              <Checklist items={(vProps.items as string[]) ?? []} accent={accent} progress={progress} />
-            )}
-            {generic === 'ProductCard' && (
-              <ProductCard
-                nama={(vProps.nama as string) ?? title}
-                harga_kisaran={(vProps.harga_kisaran as string) ?? ''}
-                kelebihan={(vProps.kelebihan as string[]) ?? []}
-                kekurangan={(vProps.kekurangan as string[]) ?? []}
-                accent={accent}
-                progress={progress}
-              />
-            )}
-            {generic === 'Disclaimer' && (
-              <Disclaimer text={(vProps.text as string) ?? sub} accent={accent} progress={progress} />
-            )}
-          </div>
-        )}
+        {hasSemanticCamera && beat.motion?.camera ? (
+          <Camera keyframes={beat.motion.camera} durationInFrames={sceneDur}>
+            {visualContent}
+          </Camera>
+        ) : visualContent}
       </div>
 
       {/* Zona judul */}
       <div style={{position: 'absolute', top: ZONES.title.top, left: ZONES.title.left, right: ZONES.title.right, textAlign: 'center', opacity: exit}}>
-        {!duplicateTitle && (
-          <div
-            style={{
-              opacity: inT,
-              fontSize: headlineSize(title),
-              fontWeight: 900,
-              color: theme.ink,
-              fontFamily: FONT,
-              letterSpacing: -2.5,
-              lineHeight: 1.03,
-            }}
-          >
-            <WordsIn text={title} />
-          </div>
-        )}
-        {sub && (
-          <div
-            style={{
-              marginTop: duplicateTitle ? 0 : 20,
-              fontSize: FONT_SCALE.sub,
-              color: accent,
-              fontWeight: 700,
-              fontFamily: FONT,
-              lineHeight: 1.25,
-              opacity: subSpring * exit,
-              transform: `translateY(${interpolate(subSpring, [0, 1], [26, 0])}px)`,
-            }}
-          >
-            {sub}
-          </div>
-        )}
+        {!duplicateTitle && animatedTitle}
+        {animatedSubtitle}
       </div>
 
       {/* Zona caption */}
@@ -327,9 +426,18 @@ export const SceneContent: React.FC<{
             })}px)`,
           }}
         >
-          {caption}
+          {fx?.karaoke ? (
+            <Karaoke text={cleanText(beat.voiceover)} from={AUDIO_LEAD} voiceFrames={audioDur} accent={accent} wordPop={!!motion?.wordPop} />
+          ) : (
+            caption
+          )}
         </div>
       </div>
+
+      {showSticker && <StickerPop icon={beat.icon} accent={accent} />}
+      {fx?.badge && <SeriesBadge no={meta.no_katalog} kategori={meta.kategori} accent={accent} frame={frame} />}
+      </ImpactLayer>
+      {fx?.sfx && <SfxLayer cues={cues} />}
 
       {/* Progress bar */}
       <div style={{position: 'absolute', top: ZONES.progress.top, left: 0, right: 0, height: ZONES.progress.height, background: colors.progressTrack}}>

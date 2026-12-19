@@ -1,0 +1,103 @@
+import React from 'react';
+import {interpolate, useCurrentFrame} from 'remotion';
+import {FONT, colors} from '../theme/tokens';
+import {EASE} from '../motion/easing';
+
+type Word = {w: string; start: number; end: number; chunk: number};
+
+const PUNCT = /[.!?…]$/;
+const SOFT = /[,;:—–-]$/;
+
+/** Bagi kata ke chunk <=4 kata, putus di tanda baca; timing proporsional panjang kata. */
+export const buildWords = (text: string, from: number, voiceFrames: number): Word[] => {
+  const raw = text.replace(/\s+/g, ' ').trim().split(' ').filter(Boolean);
+  if (!raw.length) return [];
+  const weights = raw.map((w) => w.length + 2 + (PUNCT.test(w) ? 5 : SOFT.test(w) ? 2 : 0));
+  const sum = weights.reduce((a, b) => a + b, 0);
+  const words: Word[] = [];
+  let cursor = from;
+  let chunk = 0;
+  let inChunk = 0;
+  raw.forEach((w, i) => {
+    const dur = (weights[i] / sum) * voiceFrames;
+    words.push({w, start: cursor, end: cursor + dur, chunk});
+    cursor += dur;
+    inChunk += 1;
+    if (inChunk >= 4 || PUNCT.test(w) || (SOFT.test(w) && inChunk >= 2)) {
+      chunk += 1;
+      inChunk = 0;
+    }
+  });
+  return words;
+};
+
+export const Karaoke: React.FC<{
+  text: string;
+  from: number;
+  voiceFrames: number;
+  accent: string;
+  fontSize?: number;
+  wordPop?: boolean;
+}> = ({text, from, voiceFrames, accent, fontSize = 62, wordPop = false}) => {
+  const frame = useCurrentFrame();
+  const words = React.useMemo(() => buildWords(text, from, voiceFrames), [text, from, voiceFrames]);
+  if (!words.length) return null;
+
+  // Chunk aktif = chunk dari kata yang sedang/baru diucapkan.
+  let active = words.findIndex((w) => frame < w.end);
+  if (active === -1) active = words.length - 1;
+  const chunkId = words[active].chunk;
+  const shown = words.filter((w) => w.chunk === chunkId);
+  const chunkStart = shown[0].start;
+  const chunkIn = interpolate(frame, [chunkStart - 2, chunkStart + 3], [0, 1], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  });
+  const stroke = `0 4px 0 ${colors.bg}, 0 -2px 0 ${colors.bg}, 3px 0 0 ${colors.bg}, -3px 0 0 ${colors.bg}, 0 8px 22px rgba(0,0,0,.55)`;
+
+  return (
+    <div
+      style={{
+        display: 'flex',
+        flexWrap: 'wrap',
+        justifyContent: 'center',
+        alignContent: 'flex-start',
+        columnGap: 18,
+        rowGap: 4,
+        fontFamily: FONT,
+        fontWeight: 900,
+        fontSize,
+        lineHeight: 1.12,
+        letterSpacing: -1.5,
+        textAlign: 'center',
+        opacity: chunkIn,
+        transform: `translateY(${(1 - chunkIn) * 16}px)`,
+      }}
+    >
+      {shown.map((w, i) => {
+        const on = frame >= w.start;
+        const now = frame >= w.start && frame < w.end;
+        const activeProgress = Math.min(1, Math.max(0, (frame - w.start) / 5));
+        const pop = now
+          ? wordPop
+            ? 1 + 0.14 * (1 - EASE.pop(activeProgress))
+            : 1 + 0.12 * Math.max(0, 1 - (frame - w.start) / 5)
+          : 1;
+        return (
+          <span
+            key={i}
+            style={{
+              display: 'inline-block',
+              color: now ? accent : on ? colors.ink : wordPop ? 'rgba(244,247,251,0.48)' : 'rgba(244,247,251,0.32)',
+              transform: `scale(${pop})`,
+              textShadow: stroke,
+              textTransform: 'uppercase',
+            }}
+          >
+            {w.w}
+          </span>
+        );
+      })}
+    </div>
+  );
+};

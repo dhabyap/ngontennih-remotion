@@ -1,4 +1,5 @@
 import type {BedahBeat, BedahMeta} from './content/types';
+import {ENGAGE_ON} from './engage';
 
 export const CEGUKAN_META: BedahMeta = {
   judul: 'Kenapa Kita Cegukan?',
@@ -8,8 +9,9 @@ export const CEGUKAN_META: BedahMeta = {
   fps: 30,
   watermark: '',
   with_audio: true,
-  with_sfx: false,
+  with_sfx: true,
   slug: 'cegukan',
+  fx: ENGAGE_ON, // paket engagement TikTok: karaoke, stiker, shake, SFX, BGM, badge
 };
 
 // Naskah voiceover dan audio TTS per scene; durasi membaca panjang audio aktual.
@@ -18,7 +20,6 @@ export const CEGUKAN_BEATS: BedahBeat[] = [
     id: 's01', audio_file: 'audio/cegukan/s01.mp3', scene_type: 'cegukan_hook', text: 'KENAPA TUBUH BILANG “HIK”?', subtext: 'Cegukan itu refleks yang nyeleneh',
     voiceover: 'Pernah cegukan pas lagi serius? Bunyi hik itu bukan tenggorokanmu yang iseng. Ada otot pernapasan yang tiba-tiba kejang, lalu tubuh menutup pita suara. Ini yang sebenarnya terjadi.',
     caption: 'Bunyi “hik” muncul saat diafragma kejang lalu pita suara menutup.', icon: '😮', sfx: 'pop',
-    visual: {component: 'BigNumber', props: {value: 'HIK!', unit: 'refleks diafragma'}},
   },
   {
     id: 's02', audio_file: 'audio/cegukan/s02.mp3', scene_type: 'cegukan_bagian_1', text: 'BUKAN MITOS', subtext: 'Ini refleks otomatis tubuh',
@@ -55,11 +56,12 @@ export const CEGUKAN_BEATS: BedahBeat[] = [
     id: 's08', audio_file: 'audio/cegukan/s08.mp3', scene_type: 'pilihan_kita', text: 'LEBIH DARI 48 JAM?', subtext: 'Jangan cuma ditahan—periksa ke dokter',
     voiceover: 'Kalau cegukan berlangsung lebih dari 48 jam, sering kambuh sampai mengganggu, atau membuatmu sulit makan, tidur, maupun bernapas, hubungi tenaga kesehatan. Itu bukan cegukan biasa yang perlu diabaikan.',
     caption: 'Lebih dari 48 jam atau mengganggu makan/tidur/napas? Konsultasikan ke dokter.', icon: '🩺', sfx: 'pop',
-    visual: {component: 'BigNumber', props: {value: '48', suffix: ' jam', unit: 'batas untuk konsultasi medis'}},
+    visual: {component: 'BigNumber', props: {to: 48, suffix: ' jam', unit: 'batas untuk konsultasi medis'}},
   },
   {
     id: 's09', audio_file: 'audio/cegukan/s09.mp3', scene_type: 'cegukan_cta', text: 'SEKARANG KAMU TAHU', subtext: 'Bukan sihir—refleks diafragma',
     voiceover: 'Jadi, suara hik itu rangkaian refleks: diafragma kejang, pita suara menutup. Pernah cegukan di momen paling nggak tepat? Ceritain di komentar.',
     caption: 'Diafragma kejang → pita suara menutup → “hik”. Pernah cegukan kapan?', icon: '💬', sfx: 'none',
+    visual: {component: 'Checklist', props: {items: ['Diafragma kejang', 'Pita suara menutup', 'Bunyi “hik” keluar']}}, 
   },
 ];

@@ -7,6 +7,7 @@ type ShortsProps = {beats?: Beat[]; loop?: boolean};
 import {Bedah, BedahProps, audioSrcOf, totalFrames} from './compositions/Bedah';
 import {KACAMATA_BEATS, KACAMATA_META, KACAMATA_PILIHAN} from './kacamata';
 import {CEGUKAN_BEATS, CEGUKAN_META} from './cegukan';
+import {MAGNET_BEATS, MAGNET_META} from './magnet';
 
 export const DEFAULT_BEATS: Beat[] = [
   {text: 'PRODUK', subtext: 'Yang kamu pakai setiap hari', duration_frames: 90},
@@ -70,6 +71,16 @@ export const RemotionRoot: React.FC = () => {
         width={1080}
         height={1920}
         defaultProps={{meta: CEGUKAN_META, beats: CEGUKAN_BEATS}}
+        calculateMetadata={calcBedah}
+      />
+      <Composition
+        id="Magnet"
+        component={Bedah}
+        durationInFrames={totalFrames(MAGNET_BEATS, MAGNET_META.fps)}
+        fps={MAGNET_META.fps}
+        width={1080}
+        height={1920}
+        defaultProps={{meta: MAGNET_META, beats: MAGNET_BEATS}}
         calculateMetadata={calcBedah}
       />
     </>

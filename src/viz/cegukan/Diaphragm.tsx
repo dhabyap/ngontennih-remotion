@@ -1,6 +1,7 @@
 import React from 'react';
 import {interpolate, useCurrentFrame} from 'remotion';
 import {colors, FONT} from '../../theme/tokens';
+import {HIK_CYCLE} from './timing';
 
 type Props = {progress: number; accent: string};
 
@@ -9,7 +10,7 @@ export const DiaphragmIllustration: React.FC<Props> = ({progress, accent}) => {
   const reveal = interpolate(progress, [0.02, 0.2], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   const settle = interpolate(progress, [0.65, 0.9], [1, 0.7], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   const easeCycle = (value: number) => value * value * (3 - 2 * value);
-  const cycleFrames = 96;
+  const cycleFrames = HIK_CYCLE;
   const cycle = frame % cycleFrames;
   const inhaleRaw = interpolate(cycle, [0, 28, 48, 96], [0, 1, 0.4, 0], {extrapolateRight: 'clamp'});
   const inhale = easeCycle(inhaleRaw);
@@ -68,6 +69,11 @@ export const DiaphragmIllustration: React.FC<Props> = ({progress, accent}) => {
         <text x="200" y="375" textAnchor="middle" fill={colors.muted} fontSize="13" fontFamily={FONT} fontWeight="600">DIAFRAGMA → ALIRAN UDARA → PITA SUARA</text>
       </g>
       <rect x="68" y="102" width={264 * reveal} height="2" fill={accent} opacity="0.55" />
+      {closure > 0.05 && [0, 1, 2, 3, 4, 5].map((i) => {
+        const ang = (-150 + i * 60) * (Math.PI / 180);
+        const dist = 36 + (1 - closure) * 46;
+        return <circle key={`puff-${i}`} cx={200 + Math.cos(ang) * dist * 1.5} cy={300 + Math.sin(ang) * dist * 0.5 - 20} r={3 + closure * 3} fill={accent} opacity={closure * 0.7} />;
+      })}
       {spasm > 0.65 && <path d={`M112 ${y + 8} Q200 ${y + 40} 288 ${y + 8}`} fill="none" stroke={accent} strokeWidth="2" strokeDasharray="4 6" opacity={spasm * 0.7} />}
     </svg>
   );

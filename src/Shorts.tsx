@@ -1,4 +1,5 @@
-import {useCurrentFrame, AbsoluteFill, interpolate, spring, useVideoConfig, Audio, Sequence} from 'remotion';
+import {useCurrentFrame, AbsoluteFill, interpolate, spring, useVideoConfig, Sequence} from 'remotion';
+import {Audio} from '@remotion/media';
 import React, {useMemo} from 'react';
 import {ThreeCanvas} from '@remotion/three';
 import * as THREE from 'three';

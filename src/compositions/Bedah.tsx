@@ -5,7 +5,9 @@ import {fade} from '@remotion/transitions/fade';
 import {wipe} from '@remotion/transitions/wipe';
 import {flip} from '@remotion/transitions/flip';
 import {clockWipe} from '@remotion/transitions/clock-wipe';
-import {Audio, Sequence, staticFile, useVideoConfig} from 'remotion';
+import {fieldBreak} from './FieldBreakTransition';
+import {Sequence, staticFile, useVideoConfig} from 'remotion';
+import {Audio} from '@remotion/media';
 import type {BedahBeat, BedahMeta, PilihanKita} from '../content/types';
 import {
   TRANSITION_FRAMES,
@@ -18,6 +20,7 @@ import {
 import {audioSrcOf, audioVolumeEnvelope} from '../lib/audio';
 import {SceneContent} from './SceneContent';
 import {baseTheme, type Theme} from '../theme/themes';
+import {BgmLayer} from '../engage';
 
 export type BedahProps = {
   meta: BedahMeta;
@@ -80,6 +83,15 @@ const TRANSITIONS: Record<string, TransitionSpec> = {
   'cegukan_bagian_3>cegukan_bagian_4': {presentation: slide({direction: 'from-right'}), timing: makeTiming(220)},
   'cegukan_bagian_4>kenapa_penting': {presentation: fade({}), timing: makeTiming(220)},
   'pilihan_kita>cegukan_cta': {presentation: slide({direction: 'from-bottom'}), timing: makeTiming(220)},
+  // Magnet: garis medan "putus" lalu "menyambung" di setiap cut.
+  'magnet_hook>magnet_masalah': {presentation: fieldBreak({accent: '#FF4D6A'}), timing: makeTiming(230)},
+  'magnet_masalah>magnet_bagian_1': {presentation: fieldBreak({accent: '#54C6EB'}), timing: makeTiming(230)},
+  'magnet_bagian_1>magnet_bagian_2': {presentation: fieldBreak({accent: '#8FE9FF'}), timing: makeTiming(230)},
+  'magnet_bagian_2>magnet_bagian_3': {presentation: fieldBreak({accent: '#FFC857'}), timing: makeTiming(230)},
+  'magnet_bagian_3>magnet_bagian_4': {presentation: fieldBreak({accent: '#FF4D6A'}), timing: makeTiming(230)},
+  'magnet_bagian_4>magnet_kenapa_penting': {presentation: fieldBreak({accent: '#33E7D4'}), timing: makeTiming(240)},
+  'magnet_kenapa_penting>magnet_pilihan_kita': {presentation: fieldBreak({accent: '#FFC857'}), timing: makeTiming(240)},
+  'magnet_pilihan_kita>magnet_cta_disclaimer': {presentation: fieldBreak({accent: '#8FE9FF'}), timing: makeTiming(250)},
   // Pedas
   'hook>bagian_1': {
     presentation: wipe({direction: 'from-left'}),
@@ -108,6 +120,8 @@ export const Bedah: React.FC<BedahProps> = ({meta, beats, pilihan_kita, theme = 
   const durations: number[] = beats.map((b) => sceneFrames(b, fps));
 
   return (
+    <>
+    {meta.fx?.bgm && <BgmLayer />}
     <TransitionSeries>
       {beats.map((beat, i) => {
         const audioSrc = audioSrcOf(beat, meta);
@@ -139,6 +153,7 @@ export const Bedah: React.FC<BedahProps> = ({meta, beats, pilihan_kita, theme = 
         );
       })}
     </TransitionSeries>
+    </>
   );
 };
 

@@ -84,6 +84,7 @@ Jangan instal `node_modules` dari OS lain. Instal ulang dependensi pada setiap k
 npm start       # Jalankan Remotion Studio
 npm run build   # Render Shorts ke out/video.mp4
 npm run typecheck  # Cek tipe TypeScript tanpa render
+npm run check:assets # Cek semua referensi file audio
 ```
 
 Contoh render komposisi lain:
@@ -98,9 +99,10 @@ Nama komposisi terdaftar di `src/Root.tsx`. File audio yang diperlukan harus ter
 
 - Gunakan Node.js ARM64 native di Mac M1; jangan campur instalasi Node ARM64 dan Intel/Rosetta.
 - Jalankan `npm ci` berdasarkan `package-lock.json` di tiap OS. Jangan salin `node_modules` dari Windows/Linux ke Mac.
-- `pnpm-lock.yaml` tersimpan dari workflow lama; gunakan npm untuk setup standar.
+- Gunakan npm sebagai package manager standar repo ini; `package-lock.json` adalah lockfile yang dipakai oleh `npm ci`.
 - Audio di `public/audio/` adalah aset project dan ikut Git. Cache, log, backup, `node_modules`, dan output render sementara tidak ikut Git.
 - `edge-tts` perlu internet saat dipakai membuat suara. Audio yang sudah ada bisa dipakai tanpa membuat ulang.
+- Generator VO Indonesia untuk konten berikutnya: `scripts/pocket-tts.sh <referensi-suara-dewasa.wav> "Teks Bahasa Indonesia" <output.wav>`. Skrip memakai `uvx --python 3.12 pocket-tts` dan config `anak10thn/pocket-tts-indonesian` yang dipatok ke revisi `17257664e384561c957b02ac92edd1a24807f0e5`; `uv` akan mengunduh dependency/model saat pertama digunakan. Siapkan rekaman referensi suara dewasa yang jelas, satu pembicara, tanpa musik/noise; hanya gunakan suara yang Anda punya izin untuk gunakan. Contoh: `scripts/pocket-tts.sh voice/adult.wav "Selamat pagi, semoga hari Anda menyenangkan." out.wav`. Output WAV perlu dikonversi ke MP3 dan direferensikan dari beat jika ingin dipakai di komposisi Remotion. `pocket-tts-js` bukan paket yang digunakan; jalur ini memakai Python `pocket-tts`.
 - Jika render gagal karena `Permission denied` di file temporary, pastikan ruang disk cukup dan user punya izin tulis ke folder temporary; tutup render lama sebelum mengulang.
 - Simpan hasil render akhir di lokal atau layanan penyimpanan, bukan repo.
 
@@ -108,10 +110,15 @@ Nama komposisi terdaftar di `src/Root.tsx`. File audio yang diperlukan harus ter
 
 - `src/` — komposisi dan logika video.
 - `src/compositions/` — orchestrator `Bedah` dan shell scene (`Bedah.tsx`, `SceneContent.tsx`).
+- `src/motion/` — motion kit opt-in (`Enter`, `Slam`, `Camera`, `WordPop`, easing/timing tokens).
 - `src/viz/` — ilustrasi topik (`eye/`) plus registry.
 - `src/content/types.ts` — kontrak data Bedah.
 - `public/audio/` — aset audio contoh (kacamata).
 - `out/` — hasil render lokal, diabaikan Git.
+
+## Motion kit (v1)
+
+Motion primitives live in `src/motion/` and are enabled per topic through `meta.fx.motion`. The current integration is limited to Magnet; Kacamata and Cegukan keep their existing rendering path. See `docs/MOTION-STANDARD.md` for usage, keyframe conventions, and current limitations. Karaoke still estimates word timing from text length; exact TTS word-boundary sync is not implemented yet.
 
 ## Troubleshooting
 

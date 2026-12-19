@@ -11,6 +11,7 @@ export const colors = {
   diaphragm: '#FF7A59',
   hiccupGold: '#FFC857',
   breathBlue: '#54C6EB',
+  stomach: '#FF8FA3',
 } as const;
 
 export const FONT = 'Inter, system-ui, -apple-system, sans-serif';
@@ -46,4 +47,13 @@ export const ACCENTS: Record<string, string> = {
   pedas_bagian_3: '#FBBF24',
   pedas_bagian_4: '#33E7D4',
   pedas_cta: '#FF4D6A',
+  magnet_hook: '#FF4D6A',
+  magnet_masalah: '#8A94A6',
+  magnet_bagian_1: '#54C6EB',
+  magnet_bagian_2: '#FFC857',
+  magnet_bagian_3: '#FF4D6A',
+  magnet_bagian_4: '#33E7D4',
+  magnet_kenapa_penting: '#F4F7FB',
+  magnet_pilihan_kita: '#FFC857',
+  magnet_cta_disclaimer: '#8A94A6',
 };

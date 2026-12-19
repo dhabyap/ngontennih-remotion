@@ -7,9 +7,21 @@ import {LensIllustration} from './eye/Lens';
 import {RetinaIllustration} from './eye/Retina';
 import {GlassesIllustration} from './eye/Glasses';
 import {BlurFocusIllustration} from './eye/BlurFocus';
-import {DiaphragmIllustration} from './cegukan/Diaphragm';
+import {BodyCutaway} from './cegukan/BodyCutaway';
+import {HikHook} from './cegukan/HikHook';
+import {CtaCard} from './cegukan/CtaCard';
+import {MagnetIllustration} from './magnet/MagnetIllustration';
 
-export type IllustrationProps = {progress: number; accent: string};
+export type IllustrationProps = {progress: number; accent: string; beatId?: string};
+
+const magnetMap: Record<string, React.FC<IllustrationProps> | null> = {
+  magnet_hook: MagnetIllustration,
+  magnet_masalah: MagnetIllustration,
+  magnet_bagian_1: MagnetIllustration,
+  magnet_bagian_2: MagnetIllustration,
+  magnet_bagian_3: MagnetIllustration,
+  magnet_bagian_4: MagnetIllustration,
+};
 
 const eyeMap: Record<string, React.FC<IllustrationProps> | null> = {
   masalah: BlurFocusIllustration,
@@ -21,7 +33,13 @@ const eyeMap: Record<string, React.FC<IllustrationProps> | null> = {
 };
 
 export const getIllustration = (topic: Topic, sceneType: string): React.FC<IllustrationProps> | null => {
-  if (topic === 'cegukan') return sceneType.startsWith('cegukan_bagian_') ? DiaphragmIllustration : null;
+  if (topic === 'cegukan') {
+    if (sceneType.startsWith('cegukan_bagian_')) return BodyCutaway;
+    if (sceneType === 'cegukan_hook') return HikHook;
+    if (sceneType === 'cegukan_cta') return CtaCard;
+    return null;
+  }
+  if (topic === 'magnet') return magnetMap[sceneType] ?? null;
   if (topic !== 'kacamata') return null;
   return eyeMap[sceneType] ?? null;
 };
