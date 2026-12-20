@@ -1,6 +1,6 @@
 import React from 'react';
 import {interpolate, useCurrentFrame} from 'remotion';
-import {EASE} from './easing';
+import {EASE, tween} from './easing';
 
 /**
  * Count-up deterministik yang selesai sebelum VO habis menyebut angka.
@@ -48,3 +48,7 @@ export const Counter: React.FC<{
     </span>
   );
 };
+
+/** Nilai hitung-naik yang MENDARAT tepat di frame `landAt` (mis. saat kata "48" diucapkan). */
+export const counterValue = (frame: number, to: number, landAt: number, dur = 14): number =>
+  Math.round(to * tween(frame, landAt - dur, dur, EASE.enter));

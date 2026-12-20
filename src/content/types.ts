@@ -89,6 +89,10 @@ export type BedahBeat = {
   icon: string;
   audio_file?: string;
   audio_duration_frames?: number;
+  /** Kata kunci yang ditekan (pop + tick) saat diucapkan. */
+  keywords?: string[];
+  /** Timestamp kata (frame relatif awal audio scene). */
+  words?: {w: string; start: number; end: number}[];
   /** Path JSON timestamp kata (default otomatis: <audio_file>.words.json). */
   timing_file?: string;
   /** Diisi otomatis oleh calculateMetadata dari file .words.json jika tersedia. */

@@ -10,10 +10,22 @@ import {BlurFocusIllustration} from './eye/BlurFocus';
 import {BodyCutaway} from './cegukan/BodyCutaway';
 import {HikHook} from './cegukan/HikHook';
 import {CtaCard} from './cegukan/CtaCard';
+import {NumberSlam} from './cegukan/NumberSlam';
+import {HikFade} from './cegukan/HikFade';
 import {MagnetIllustration} from './magnet/MagnetIllustration';
 import {KopiIllustration} from './kopi/KopiIllustration';
+import type {TimedWord} from '../motion/words';
 
-export type IllustrationProps = {progress: number; accent: string; beatId?: string};
+export type IllustrationProps = {
+  progress: number;
+  accent: string;
+  beatId?: string;
+  /** Motion v2: kata ber-timestamp (frame lokal scene), durasi scene, frame sinkron kata. */
+  words?: TimedWord[];
+  sceneDur?: number;
+  hits?: number[];
+  syncFrame?: number | null;
+};
 
 const magnetMap: Record<string, React.FC<IllustrationProps> | null> = {
   magnet_hook: MagnetIllustration,
@@ -45,6 +57,8 @@ export const getIllustration = (topic: Topic, sceneType: string): React.FC<Illus
     if (sceneType.startsWith('cegukan_bagian_')) return BodyCutaway;
     if (sceneType === 'cegukan_hook') return HikHook;
     if (sceneType === 'cegukan_cta') return CtaCard;
+    if (sceneType === 'pilihan_kita') return NumberSlam;
+    if (sceneType === 'kenapa_penting') return HikFade;
     return null;
   }
   if (topic === 'magnet') return magnetMap[sceneType] ?? null;

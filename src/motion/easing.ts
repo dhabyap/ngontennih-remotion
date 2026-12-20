@@ -1,4 +1,4 @@
-import {Easing} from 'remotion';
+import {Easing, interpolate} from 'remotion';
 
 /** Curves used by the motion kit. Keep these shared so motion feels related. */
 export const EASE = {
@@ -21,3 +21,11 @@ export const clamp01 = (value: number): number => Math.min(1, Math.max(0, value)
 
 export const lerp = (from: number, to: number, progress: number): number =>
   from + (to - from) * clamp01(progress);
+
+/** Tween 0..1 antara frame `start` dan `start+dur` dengan easing. */
+export const tween = (frame: number, start: number, dur: number, easing: (t: number) => number = EASE.enter): number =>
+  interpolate(frame, [start, start + Math.max(1, dur)], [0, 1], {
+    easing,
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  });

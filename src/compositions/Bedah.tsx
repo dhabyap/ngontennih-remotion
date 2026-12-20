@@ -27,6 +27,7 @@ import {SceneContent} from './SceneContent';
 import {baseTheme, type Theme} from '../theme/themes';
 import {BgmLayer} from '../engage';
 import {glitchCut} from '../motion';
+import {motionTransition} from './BreathTransitions';
 
 export type BedahProps = {
   meta: BedahMeta;
@@ -168,21 +169,25 @@ export const Bedah: React.FC<BedahProps> = ({meta, beats, pilihan_kita, theme = 
               const nextBeat = beats[i + 1];
               const key = `${beat.scene_type}>${nextBeat.scene_type}`;
               const nextAccent = theme.accentByScene[nextBeat.scene_type] ?? theme.accentByScene.hook ?? '#33E7D4';
-              const trans =
-                meta.fx?.motion?.glitch && isChapterBoundary(beat.scene_type, nextBeat.scene_type)
-                  ? {
-                      presentation: glitchCut({accent: nextAccent}),
-                      timing: springTiming({config: {damping: 200}, durationInFrames: transFrames}),
-                    }
-                  : useEditorial && !TRANSITIONS[key]
+              const breath = motionTransition(beat.scene_type, nextBeat.scene_type, transFrames);
+              let trans = breath;
+              if (!trans) {
+                trans =
+                  meta.fx?.motion?.glitch && isChapterBoundary(beat.scene_type, nextBeat.scene_type)
                     ? {
-                        presentation: editorialTransition({
-                          accent: nextAccent,
-                          direction: pickEditorialDirection(nextBeat.scene_type, i),
-                        }),
-                        timing: springTiming({config: {damping: 220}, durationInFrames: transFrames}),
+                        presentation: glitchCut({accent: nextAccent}),
+                        timing: springTiming({config: {damping: 200}, durationInFrames: transFrames}),
                       }
-                    : getTransition(beat.scene_type, nextBeat.scene_type);
+                    : useEditorial && !TRANSITIONS[key]
+                      ? {
+                          presentation: editorialTransition({
+                            accent: nextAccent,
+                            direction: pickEditorialDirection(nextBeat.scene_type, i),
+                          }),
+                          timing: springTiming({config: {damping: 220}, durationInFrames: transFrames}),
+                        }
+                      : getTransition(beat.scene_type, nextBeat.scene_type);
+              }
               return (
                 <TransitionSeries.Transition
                   presentation={trans.presentation}

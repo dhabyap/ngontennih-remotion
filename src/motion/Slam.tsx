@@ -1,6 +1,6 @@
 import React from 'react';
 import {interpolate, useCurrentFrame} from 'remotion';
-import {DUR, EASE} from './easing';
+import {DUR, EASE, tween} from './easing';
 
 export type SlamDirection = 'left' | 'right' | 'top' | 'bottom';
 
@@ -47,4 +47,28 @@ export const Slam: React.FC<{
       {children}
     </div>
   );
+};
+
+export type SlamFrom = 'top' | 'bottom' | 'left' | 'right';
+const AXIS: Record<SlamFrom, {x: number; y: number}> = {top: {x: 0, y: -1}, bottom: {x: 0, y: 1}, left: {x: -1, y: 0}, right: {x: 1, y: 0}};
+
+/** State hantaman berarah: masuk cepat (60%), mengendap dengan overshoot + squash-stretch (40%). */
+export const slamState = (frame: number, at: number, from: SlamFrom = 'top', power = 1, dist = 320) => {
+  const total = 10;
+  const t = (frame - at) / total;
+  if (t < 0) return {visible: false, tx: 0, ty: 0, sx: 1, sy: 1};
+  const a = tween(frame, at, total * 0.6, EASE.enter);
+  const b = Math.min(1, Math.max(0, (t - 0.6) / 0.4));
+  const ax = AXIS[from];
+  const settle = Math.sin(Math.PI * b) * 0.06 * power;
+  const pos = (1 - a) * dist - settle * dist * 0.35;
+  const squash = Math.sin(Math.PI * Math.min(1, Math.max(0, (t - 0.45) / 0.55))) * 0.1 * power;
+  const vertical = ax.y !== 0;
+  return {
+    visible: true,
+    tx: ax.x * pos,
+    ty: ax.y * pos,
+    sx: vertical ? 1 + squash * 0.6 : 1 - squash,
+    sy: vertical ? 1 - squash : 1 + squash * 0.6,
+  };
 };

@@ -77,3 +77,7 @@ Aturan dari referensi: **cut keras di batas babak, gerak halus di dalam babak** 
 - Headline terbaca saat diam pada frame 15 dan frame tengah.
 - Caption tetap terbaca di frame kata nonaktif.
 - Scene terakhir tidak menutupi atau merusak transisi ke scene berikutnya.
+
+## Motion v2 (zip `ngontennih-remotion-motion-v2`)
+
+Sudah diintegrasikan: `src/compositions/BreathTransitions.tsx` (transisi irisZoom/dolly/snap untuk Cegukan), `src/viz/cegukan/HikFade.tsx` & `NumberSlam.tsx` terdaftar di registry (`kenja_penting` → HikFade, `pilihan_kita` → NumberSlam), kata ber-timestamp via `public/audio/cegukan/*.words.json` (di-load lewat `fx.wordSync` di cegukan), helper `tween`/`counterValue`/`slamState`/`wordFrame` diekspor dari `src/motion`. `scripts/align_words.py` disalin untuk estimasi kata tanpa edge-tts.

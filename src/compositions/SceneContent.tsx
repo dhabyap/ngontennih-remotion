@@ -6,7 +6,7 @@ import {cleanText, headlineSize, clampSentence} from '../lib/text';
 import {ZONES, ZONES_TIKTOK_ID, FONT_SCALE, CAPTION_MAX_HEIGHT} from '../theme/layout';
 import {colors, FONT} from '../theme/tokens';
 import {baseTheme, type Theme} from '../theme/themes';
-import {getIllustration} from '../viz/registry';
+import {getIllustration, type IllustrationProps} from '../viz/registry';
 import {MagnetBackdrop} from '../viz/magnet/MagnetBackdrop';
 import {Karaoke, StickerPop, SeriesBadge, SfxLayer, ImpactLayer, type Hit, type SfxCue} from '../engage';
 import {hikFrames} from '../viz/cegukan/timing';
@@ -163,19 +163,25 @@ function SceneIllustration({
   progress,
   accent,
   topic,
+  sceneDur,
 }: {
   beat: BedahBeat;
   progress: number;
   accent: string;
   topic: Topic;
+  sceneDur?: number;
 }) {
   const Component = getIllustration(topic, beat.scene_type);
   if (!Component) return null;
+  // Motion v2: kata ber-timestamp (dari beat.word_timings) + durasi scene.
+  const extra: Partial<IllustrationProps> | undefined =
+    beat.word_timings && sceneDur !== undefined ? {words: beat.word_timings, sceneDur} : undefined;
   return (
     <Component
       progress={progress}
       accent={accent}
       {...(topic === 'cegukan' || topic === 'magnet' || topic === 'kopi' ? {beatId: beat.id} : {})}
+      {...(extra ?? {})}
     />
   );
 }
@@ -360,7 +366,7 @@ export const SceneContent: React.FC<{
     <>
       {showIllustration && (
         <div style={{position: 'absolute', inset: 0, transformOrigin: '50% 65%'}}>
-          <SceneIllustration beat={beat} progress={progress} accent={accent} topic={topic} />
+          <SceneIllustration beat={beat} progress={progress} accent={accent} topic={topic} sceneDur={sceneDur} />
         </div>
       )}
       {generic && (
