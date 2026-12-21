@@ -4,11 +4,16 @@
   "scripts": {
     "start": "npx remotion studio",
     "build": "npx remotion render src/index.ts Shorts out/video.mp4",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "check:assets": "node scripts/check-assets.mjs",
+    "judge": "node scripts/judge.mjs",
+    "new:topic": "node scripts/new-topic.mjs"
   },
   "dependencies": {
     "@react-three/drei": "^9.122.0",
     "@react-three/fiber": "^8.18.0",
+    "@remotion/media": "4.0.541",
+    "@remotion/media-utils": "4.0.541",
     "@remotion/three": "4.0.541",
     "@remotion/transitions": "4.0.541",
     "@types/three": "^0.187.0",
@@ -17,6 +22,7 @@
     "react": "18.2.0",
     "react-dom": "18.2.0",
     "remotion": "4.0.541",
+    "sculta-3d": "^0.4.7",
     "three": "^0.187.0"
   },
   "devDependencies": {

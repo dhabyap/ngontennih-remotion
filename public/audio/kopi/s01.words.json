@@ -1,0 +1,94 @@
+{
+  "scene": "s01",
+  "fps": 30,
+  "voice": "id-ID-ArdiNeural",
+  "rate": "+0%",
+  "duration_sec": 7.112,
+  "words": [
+    {
+      "w": "Kopi",
+      "start": 4,
+      "end": 12
+    },
+    {
+      "w": "ternyata",
+      "start": 12,
+      "end": 24
+    },
+    {
+      "w": "nggak",
+      "start": 24,
+      "end": 28
+    },
+    {
+      "w": "ngasih",
+      "start": 28,
+      "end": 36
+    },
+    {
+      "w": "kamu",
+      "start": 36,
+      "end": 42
+    },
+    {
+      "w": "energi",
+      "start": 42,
+      "end": 52
+    },
+    {
+      "w": "baru.",
+      "start": 52,
+      "end": 66
+    },
+    {
+      "w": "Dia",
+      "start": 92,
+      "end": 99
+    },
+    {
+      "w": "cuma",
+      "start": 99,
+      "end": 105
+    },
+    {
+      "w": "nipu",
+      "start": 105,
+      "end": 113
+    },
+    {
+      "w": "otak",
+      "start": 113,
+      "end": 119
+    },
+    {
+      "w": "biar",
+      "start": 119,
+      "end": 126
+    },
+    {
+      "w": "lupa",
+      "start": 126,
+      "end": 132
+    },
+    {
+      "w": "rasa",
+      "start": 132,
+      "end": 138
+    },
+    {
+      "w": "ngantuk.",
+      "start": 138,
+      "end": 154
+    },
+    {
+      "w": "Kok",
+      "start": 179,
+      "end": 186
+    },
+    {
+      "w": "bisa?",
+      "start": 186,
+      "end": 203
+    }
+  ]
+}

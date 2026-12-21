@@ -1,0 +1,64 @@
+{
+  "scene": "s04",
+  "fps": 30,
+  "voice": "id-ID-ArdiNeural",
+  "rate": "+6%",
+  "duration_sec": 4.962,
+  "words": [
+    {
+      "w": "Makanya",
+      "start": 4,
+      "end": 17
+    },
+    {
+      "w": "lupa",
+      "start": 17,
+      "end": 23
+    },
+    {
+      "w": "mau",
+      "start": 23,
+      "end": 27
+    },
+    {
+      "w": "ngapain",
+      "start": 27,
+      "end": 37
+    },
+    {
+      "w": "begitu",
+      "start": 37,
+      "end": 46
+    },
+    {
+      "w": "lewat",
+      "start": 46,
+      "end": 52
+    },
+    {
+      "w": "pintu.",
+      "start": 52,
+      "end": 67
+    },
+    {
+      "w": "Peneliti",
+      "start": 91,
+      "end": 103
+    },
+    {
+      "w": "sebutnya",
+      "start": 103,
+      "end": 115
+    },
+    {
+      "w": "efek",
+      "start": 115,
+      "end": 123
+    },
+    {
+      "w": "pintu.",
+      "start": 123,
+      "end": 138
+    }
+  ]
+}

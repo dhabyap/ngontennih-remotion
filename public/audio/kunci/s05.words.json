@@ -1,0 +1,84 @@
+{
+  "scene": "s05",
+  "fps": 30,
+  "voice": "id-ID-ArdiNeural",
+  "rate": "+6%",
+  "duration_sec": 5.861,
+  "words": [
+    {
+      "w": "Hari",
+      "start": 4,
+      "end": 10
+    },
+    {
+      "w": "ini",
+      "start": 10,
+      "end": 15
+    },
+    {
+      "w": "di",
+      "start": 15,
+      "end": 17
+    },
+    {
+      "w": "saku,",
+      "start": 17,
+      "end": 33
+    },
+    {
+      "w": "besok",
+      "start": 40,
+      "end": 50
+    },
+    {
+      "w": "di",
+      "start": 50,
+      "end": 52
+    },
+    {
+      "w": "meja,",
+      "start": 52,
+      "end": 68
+    },
+    {
+      "w": "lusa",
+      "start": 74,
+      "end": 84
+    },
+    {
+      "w": "di",
+      "start": 84,
+      "end": 86
+    },
+    {
+      "w": "tas.",
+      "start": 86,
+      "end": 99
+    },
+    {
+      "w": "Otak",
+      "start": 123,
+      "end": 132
+    },
+    {
+      "w": "nggak",
+      "start": 132,
+      "end": 137
+    },
+    {
+      "w": "punya",
+      "start": 137,
+      "end": 143
+    },
+    {
+      "w": "alamat",
+      "start": 143,
+      "end": 151
+    },
+    {
+      "w": "tetap.",
+      "start": 151,
+      "end": 165
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "scene": "s01",
+  "fps": 30,
+  "voice": "id-ID-ArdiNeural",
+  "rate": "+12%",
+  "duration_sec": 4.81,
+  "words": [
+    {
+      "w": "Kucingmu",
+      "start": 4,
+      "end": 16
+    },
+    {
+      "w": "meong",
+      "start": 16,
+      "end": 22
+    },
+    {
+      "w": "keras",
+      "start": 22,
+      "end": 28
+    },
+    {
+      "w": "pas",
+      "start": 28,
+      "end": 33
+    },
+    {
+      "w": "kamu",
+      "start": 33,
+      "end": 38
+    },
+    {
+      "w": "mulai",
+      "start": 38,
+      "end": 43
+    },
+    {
+      "w": "kerja?",
+      "start": 43,
+      "end": 58
+    },
+    {
+      "w": "Bukan",
+      "start": 80,
+      "end": 89
+    },
+    {
+      "w": "drama,",
+      "start": 89,
+      "end": 104
+    },
+    {
+      "w": "ini",
+      "start": 111,
+      "end": 118
+    },
+    {
+      "w": "strategi.",
+      "start": 118,
+      "end": 138
+    }
+  ]
+}

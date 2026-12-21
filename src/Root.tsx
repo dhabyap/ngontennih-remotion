@@ -4,14 +4,14 @@ import {getAudioDurationInSeconds} from '@remotion/media-utils';
 import {Shorts, Beat} from './Shorts';
 
 type ShortsProps = {beats?: Beat[]; loop?: boolean};
-import {Bedah, BedahProps, audioSrcOf, totalFrames} from './compositions/Bedah';
-import {themeForTopic} from './theme/themes';
-import {KOPI_BAB_META, KOPI_BAB_BEATS, KOPI_BAB_PILIHAN} from './kopi_bab';
-import {MAKANAN_PEDAS_META, MAKANAN_PEDAS_BEATS, MAKANAN_PEDAS_PILIHAN} from './makanan_pedas';
+import type {WordTiming} from './content/types';
+import {Bedah, BedahProps, audioSrcOf, totalFrames, totalFramesFor} from './compositions/Bedah';
 import {KACAMATA_BEATS, KACAMATA_META, KACAMATA_PILIHAN} from './kacamata';
-import {PEDAS_BEATS, PEDAS_META, PEDAS_PILIHAN} from './pedas';
-import {CRYPTO_META, CRYPTO_BEATS, CRYPTO_PILIHAN} from './crypto';
-import {SUNSCREEN_META, SUNSCREEN_BEATS, SUNSCREEN_PILIHAN} from './sunscreen';
+import {CEGUKAN_BEATS, CEGUKAN_META} from './cegukan';
+import {MAGNET_BEATS, MAGNET_META} from './magnet';
+import {KOPI_BEATS, KOPI_META} from './kopi';
+import {kopiTheme} from './theme/themes';
+import {Thumbnail} from './compositions/Thumbnail';
 
 export const DEFAULT_BEATS: Beat[] = [
   {text: 'PRODUK', subtext: 'Yang kamu pakai setiap hari', duration_frames: 90},
@@ -32,16 +32,32 @@ const calcBedah: CalculateMetadataFunction<BedahProps> = async ({props}) => {
       props.beats.map(async (b) => {
         const src = audioSrcOf(b, props.meta);
         if (!src) return b;
+        let updated = b;
         try {
           const sec = await getAudioDurationInSeconds(staticFile(src));
-          return {...b, audio_duration_frames: Math.ceil(sec * fps)};
+          updated = {...updated, audio_duration_frames: Math.ceil(sec * fps)};
         } catch {
-          return b;
+          // fallback ke estimasi kata
         }
+        if ((props.meta.fx?.wordSync || updated.timing_file) && !updated.word_timings) {
+          const wordsPath = updated.timing_file ?? src.replace(/\.mp3$/i, '.words.json');
+          try {
+            const res = await fetch(staticFile(wordsPath));
+            if (res.ok) {
+              const parsed = (await res.json()) as {words?: WordTiming[]};
+              if (Array.isArray(parsed?.words) && parsed.words.length > 0) {
+                updated = {...updated, word_timings: parsed.words};
+              }
+            }
+          } catch {
+            // fallback ke estimasi panjang kata jika .words.json belum ada
+          }
+        }
+        return updated;
       }),
     );
   }
-  return {durationInFrames: totalFrames(beats, fps), props: {...props, beats}};
+  return {durationInFrames: totalFramesFor(beats, fps, props.meta.fx), props: {...props, beats}};
 };
 
 export const RemotionRoot: React.FC = () => {
@@ -68,17 +84,71 @@ export const RemotionRoot: React.FC = () => {
         calculateMetadata={calcBedah}
       />
       <Composition
-        id="Pedas"
+        id="Cegukan"
         component={Bedah}
-        durationInFrames={totalFrames(PEDAS_BEATS, PEDAS_META.fps)}
-        fps={PEDAS_META.fps}
+        durationInFrames={totalFrames(CEGUKAN_BEATS, CEGUKAN_META.fps)}
+        fps={CEGUKAN_META.fps}
         width={1080}
         height={1920}
-        defaultProps={{meta: PEDAS_META, beats: PEDAS_BEATS, pilihan_kita: PEDAS_PILIHAN}}
+        defaultProps={{meta: CEGUKAN_META, beats: CEGUKAN_BEATS}}
         calculateMetadata={calcBedah}
       />
-
-
+      <Composition
+        id="Magnet"
+        component={Bedah}
+        durationInFrames={totalFrames(MAGNET_BEATS, MAGNET_META.fps)}
+        fps={MAGNET_META.fps}
+        width={1080}
+        height={1920}
+        defaultProps={{meta: MAGNET_META, beats: MAGNET_BEATS}}
+        calculateMetadata={calcBedah}
+      />
+      <Composition
+        id="Kopi"
+        component={Bedah}
+        durationInFrames={totalFramesFor(KOPI_BEATS, KOPI_META.fps, KOPI_META.fx)}
+        fps={KOPI_META.fps}
+        width={1080}
+        height={1920}
+        defaultProps={{meta: KOPI_META, beats: KOPI_BEATS, theme: kopiTheme}}
+        calculateMetadata={calcBedah}
+      />
+      <Composition
+        id="Kopi-Thumb"
+        component={Thumbnail}
+        durationInFrames={60}
+        fps={30}
+        width={1080}
+        height={1350}
+        defaultProps={{meta: KOPI_META, beats: KOPI_BEATS}}
+      />
+      <Composition
+        id="Magnet-Thumb"
+        component={Thumbnail}
+        durationInFrames={60}
+        fps={30}
+        width={1080}
+        height={1350}
+        defaultProps={{meta: MAGNET_META, beats: MAGNET_BEATS}}
+      />
+      <Composition
+        id="Cegukan-Thumb"
+        component={Thumbnail}
+        durationInFrames={60}
+        fps={30}
+        width={1080}
+        height={1350}
+        defaultProps={{meta: CEGUKAN_META, beats: CEGUKAN_BEATS}}
+      />
+      <Composition
+        id="Kacamata-Thumb"
+        component={Thumbnail}
+        durationInFrames={60}
+        fps={30}
+        width={1080}
+        height={1350}
+        defaultProps={{meta: KACAMATA_META, beats: KACAMATA_BEATS}}
+      />
     </>
   );
 };

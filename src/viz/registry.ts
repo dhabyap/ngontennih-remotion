@@ -1,6 +1,5 @@
-// Registry ilustrasi: (topic, scene_type) → komponen.
-// Pertahankan mapping lama: bagian_5 → Glasses, masalah → BlurFocus.
-// Crypto/Sunscreen tidak boleh pakai ilustrasi mata (F02, T6).
+// Registry ilustrasi: (topic, scene_type) -> komponen.
+// Branch minimal: hanya topik kacamata (ilustrasi mata).
 import React from 'react';
 import type {Topic} from '../content/types';
 import {CorneaIllustration} from './eye/Cornea';
@@ -8,33 +7,64 @@ import {LensIllustration} from './eye/Lens';
 import {RetinaIllustration} from './eye/Retina';
 import {GlassesIllustration} from './eye/Glasses';
 import {BlurFocusIllustration} from './eye/BlurFocus';
-import {PedasHookIllustration} from './pedas/PedasHook';
-import {PedasBagian1Illustration} from './pedas/PedasBagian1';
-import {PedasBagian2Illustration} from './pedas/PedasBagian2';
-import {PedasBagian3Illustration} from './pedas/PedasBagian3';
-import {PedasBagian4Illustration} from './pedas/PedasBagian4';
-import {PedasCtaIllustration} from './pedas/PedasCta';
-import {CryptoWarningIllustration} from './crypto/CryptoWarning';
-import {CryptoBlockchainIllustration} from './crypto/CryptoBlockchain';
-import {CryptoCoinIllustration} from './crypto/CryptoCoin';
-import {CryptoWalletIllustration} from './crypto/CryptoWallet';
-import {CryptoTransferIllustration} from './crypto/CryptoTransfer';
-import {UvShieldIllustration} from './sunscreen/UvShield';
-import {UvSpectrumIllustration} from './sunscreen/UvSpectrum';
-import {SunscreenBottleIllustration} from './sunscreen/SunscreenBottle';
-import {SunDoseIllustration} from './sunscreen/SunDose';
-import {MineralChemicalIllustration} from './sunscreen/MineralChemical';
+import {BodyCutaway} from './cegukan/BodyCutaway';
+import {HikHook} from './cegukan/HikHook';
+import {CtaCard} from './cegukan/CtaCard';
+import {NumberSlam} from './cegukan/NumberSlam';
+import {HikFade} from './cegukan/HikFade';
+import {MagnetIllustration} from './magnet/MagnetIllustration';
+import {KopiIllustration} from './kopi/KopiIllustration';
+import {KucingIllustration} from './kucing/KucingIllustration';
+import {KunciIllustration} from './kunci/KunciIllustration';
+import type {TimedWord} from '../motion/words';
 
-export type IllustrationProps = {progress: number; accent: string};
-
-const pedasMap: Record<string, React.FC<IllustrationProps> | null> = {
-  hook: PedasHookIllustration,
-  bagian_1: PedasBagian1Illustration,
-  bagian_2: PedasBagian2Illustration,
-  bagian_3: PedasBagian3Illustration,
-  bagian_4: PedasBagian4Illustration,
-  cta_disclaimer: PedasCtaIllustration,
+export type IllustrationProps = {
+  progress: number;
+  accent: string;
+  beatId?: string;
+  /** Motion v2: kata ber-timestamp (frame lokal scene), durasi scene, frame sinkron kata. */
+  words?: TimedWord[];
+  sceneDur?: number;
+  hits?: number[];
+  syncFrame?: number | null;
 };
+
+const magnetMap: Record<string, React.FC<IllustrationProps> | null> = {
+  magnet_hook: MagnetIllustration,
+  magnet_masalah: MagnetIllustration,
+  magnet_bagian_1: MagnetIllustration,
+  magnet_bagian_2: MagnetIllustration,
+  magnet_bagian_3: MagnetIllustration,
+  magnet_bagian_4: MagnetIllustration,
+};
+
+const kopiMap: Record<string, React.FC<IllustrationProps> | null> = {
+  hook: KopiIllustration,
+  masalah: KopiIllustration,
+  bagian_1: KopiIllustration,
+  bagian_2: KopiIllustration,
+};
+
+const kucingMap: Record<string, React.FC<IllustrationProps> | null> = {
+  kucing_hook: KucingIllustration,
+  kucing_masalah: KucingIllustration,
+  kucing_bagian_1: KucingIllustration,
+  kucing_bagian_2: KucingIllustration,
+  kucing_bagian_3: KucingIllustration,
+};
+
+
+const kunciMap: Record<string, React.FC<IllustrationProps> | null> = {
+  kunci_hook: KunciIllustration,
+  kunci_masalah: KunciIllustration,
+  kunci_bagian_1: KunciIllustration,
+  kunci_bagian_2: KunciIllustration,
+  kunci_bagian_3: KunciIllustration,
+  kunci_bagian_4: KunciIllustration,
+  kunci_cta: KunciIllustration,
+};
+
+
 
 const eyeMap: Record<string, React.FC<IllustrationProps> | null> = {
   masalah: BlurFocusIllustration,
@@ -45,30 +75,20 @@ const eyeMap: Record<string, React.FC<IllustrationProps> | null> = {
   bagian_5: GlassesIllustration,
 };
 
-const cryptoMap: Record<string, React.FC<IllustrationProps> | null> = {
-  masalah: CryptoWarningIllustration,
-  bagian_1: CryptoBlockchainIllustration,
-  bagian_2: CryptoCoinIllustration,
-  bagian_3: CryptoWalletIllustration,
-  bagian_4: CryptoTransferIllustration,
-  bagian_5: CryptoBlockchainIllustration,
-};
-
-const sunscreenMap: Record<string, React.FC<IllustrationProps> | null> = {
-  masalah: UvShieldIllustration,
-  bagian_1: UvSpectrumIllustration,
-  bagian_2: SunscreenBottleIllustration,
-  bagian_3: SunDoseIllustration,
-  bagian_4: MineralChemicalIllustration,
-  bagian_5: UvSpectrumIllustration,
-};
-
 export const getIllustration = (topic: Topic, sceneType: string): React.FC<IllustrationProps> | null => {
-  if (topic === 'kopi') return null;
-  if (topic === 'pedas') return pedasMap[sceneType] ?? null;
-  if (topic === 'crypto') return cryptoMap[sceneType] ?? null;
-  if (topic === 'sunscreen') return sunscreenMap[sceneType] ?? null;
-  // kacamata
+  if (topic === 'cegukan') {
+    if (sceneType.startsWith('cegukan_bagian_')) return BodyCutaway;
+    if (sceneType === 'cegukan_hook') return HikHook;
+    if (sceneType === 'cegukan_cta') return CtaCard;
+    if (sceneType === 'pilihan_kita') return NumberSlam;
+    if (sceneType === 'kenapa_penting') return HikFade;
+    return null;
+  }
+  if (topic === 'magnet') return magnetMap[sceneType] ?? null;
+  if (topic === 'kopi') return kopiMap[sceneType] ?? null;
+  if (topic === 'kucing') return kucingMap[sceneType] ?? null;
+  if (topic === 'kunci') return kunciMap[sceneType] ?? null;
+  if (topic !== 'kacamata') return null;
   return eyeMap[sceneType] ?? null;
 };
 

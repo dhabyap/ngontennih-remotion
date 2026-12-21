@@ -3,7 +3,8 @@ import type {BedahBeat, BedahMeta, PilihanKita} from './content/types';
 // Naskah: "Kenapa Kacamata Membuat Mata Lebih Jelas?"
 // - voiceover = teks buat TTS (angka dieja biar kebaca natural)
 // - caption   = teks yang tampil di layar (angka pakai digit)
-// Setelah TTS jadi: taruh di public/audio/s01.mp3 dst, lalu set meta.with_audio = true.
+// Setelah TTS jadi: taruh di public/audio/kacamata/s01.mp3 dst (audioSrcOf otomatis
+// memindah path flat ke folder slug), lalu set meta.with_audio = true.
 // Durasi scene otomatis ngikut panjang audio (lihat calculateMetadata di Root.tsx).
 
 export const KACAMATA_META: BedahMeta = {
@@ -34,7 +35,7 @@ export const KACAMATA_BEATS: BedahBeat[] = [
       component: 'BigNumber',
       props: {to: 1000000000, suffix: '+', unit: 'orang di dunia rabun jauh'},
     },
-    audio_file: 'audio/s01.mp3',
+    audio_file: 'audio/kacamata/s01.mp3',
   },
   {
     id: 's02',
@@ -47,7 +48,7 @@ export const KACAMATA_BEATS: BedahBeat[] = [
       'Ini bukan soal mata rusak. Cahaya jatuhnya meleset dari retina. Jadinya semua blur.',
     icon: '🌫️',
     sfx: 'pop',
-    audio_file: 'audio/s02.mp3',
+    audio_file: 'audio/kacamata/s02.mp3',
   },
   {
     id: 's03',
@@ -60,7 +61,7 @@ export const KACAMATA_BEATS: BedahBeat[] = [
       'Kornea = lapisan bening paling depan. 2/3 daya fokus mata. ≈ 43 dioptri.',
     icon: '🔍',
     sfx: 'tick',
-    audio_file: 'audio/s03.mp3',
+    audio_file: 'audio/kacamata/s03.mp3',
   },
   {
     id: 's04',
@@ -73,7 +74,7 @@ export const KACAMATA_BEATS: BedahBeat[] = [
       'Lensa = auto-fokus alami. Menebal buat dekat, menipis buat jauh. Range 10-14 dioptri.',
     icon: '⚙️',
     sfx: 'tick',
-    audio_file: 'audio/s04.mp3',
+    audio_file: 'audio/kacamata/s04.mp3',
   },
   {
     id: 's05',
@@ -86,7 +87,7 @@ export const KACAMATA_BEATS: BedahBeat[] = [
       'Retina = layar bayangan (mirip sensor kamera). Fokus meleset = miopi/hipermetropi.',
     icon: '🎯',
     sfx: 'pop',
-    audio_file: 'audio/s05.mp3',
+    audio_file: 'audio/kacamata/s05.mp3',
   },
   {
     id: 's06',
@@ -99,7 +100,7 @@ export const KACAMATA_BEATS: BedahBeat[] = [
       'Kacamata minus = lensa cekung. Nyebarin cahaya dulu, fokus mundur ke retina. Pas = tajam.',
     icon: '👓',
     sfx: 'whoosh',
-    audio_file: 'audio/s06.mp3',
+    audio_file: 'audio/kacamata/s06.mp3',
   },
   {
     id: 's07',
@@ -118,7 +119,7 @@ export const KACAMATA_BEATS: BedahBeat[] = [
         items: ['Kacamata = korektor cahaya', 'Bentuk mata nggak berubah', 'Dilepas = balik blur'],
       },
     },
-    audio_file: 'audio/s07.mp3',
+    audio_file: 'audio/kacamata/s07.mp3',
   },
   {
     id: 's08',
@@ -135,7 +136,7 @@ export const KACAMATA_BEATS: BedahBeat[] = [
       component: 'ProductCard',
       props: {nama: 'Lensa CR-39 indeks 1,5', harga_kisaran: 'Rp75 rb – Rp200 rb', kelebihan: ['Ringan', 'Cukup untuk minus ringan–sedang', 'Bisa ditambah coating UV400'], kekurangan: ['Minus di atas 6D: pilih high-index']},
     },
-    audio_file: 'audio/s08.mp3',
+    audio_file: 'audio/kacamata/s08.mp3',
   },
   {
     id: 's09',
@@ -154,7 +155,7 @@ export const KACAMATA_BEATS: BedahBeat[] = [
         text: 'Merek nggak bisa bayar buat masuk pilihan. Harganya sama buat kamu, kami dapat komisi kecil.',
       },
     },
-    audio_file: 'audio/s09.mp3',
+    audio_file: 'audio/kacamata/s09.mp3',
   },
 ];
 

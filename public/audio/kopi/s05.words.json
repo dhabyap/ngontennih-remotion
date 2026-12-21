@@ -1,0 +1,99 @@
+{
+  "scene": "s05",
+  "fps": 30,
+  "voice": "id-ID-ArdiNeural",
+  "rate": "+0%",
+  "duration_sec": 7.332,
+  "words": [
+    {
+      "w": "Waktu",
+      "start": 4,
+      "end": 14
+    },
+    {
+      "w": "paruh",
+      "start": 14,
+      "end": 20
+    },
+    {
+      "w": "kafein",
+      "start": 20,
+      "end": 32
+    },
+    {
+      "w": "sekitar",
+      "start": 32,
+      "end": 43
+    },
+    {
+      "w": "lima",
+      "start": 43,
+      "end": 50
+    },
+    {
+      "w": "jam.",
+      "start": 50,
+      "end": 63
+    },
+    {
+      "w": "Ngopi",
+      "start": 88,
+      "end": 98
+    },
+    {
+      "w": "jam",
+      "start": 98,
+      "end": 103
+    },
+    {
+      "w": "empat",
+      "start": 103,
+      "end": 110
+    },
+    {
+      "w": "sore,",
+      "start": 110,
+      "end": 125
+    },
+    {
+      "w": "jam",
+      "start": 134,
+      "end": 143
+    },
+    {
+      "w": "sembilan",
+      "start": 143,
+      "end": 152
+    },
+    {
+      "w": "malam",
+      "start": 152,
+      "end": 161
+    },
+    {
+      "w": "setengahnya",
+      "start": 161,
+      "end": 175
+    },
+    {
+      "w": "masih",
+      "start": 175,
+      "end": 182
+    },
+    {
+      "w": "aktif",
+      "start": 182,
+      "end": 192
+    },
+    {
+      "w": "di",
+      "start": 192,
+      "end": 195
+    },
+    {
+      "w": "darah.",
+      "start": 195,
+      "end": 209
+    }
+  ]
+}

@@ -12,6 +12,19 @@ export const ZONES = {
   progress: { top: 0, height: 5 },
 } as const;
 
+/**
+ * Zona aman khusus UI TikTok Indonesia:
+ * - Atas ~155px (status bar + tab Shop / Mengikuti / Untuk Anda / Search)
+ * - Kanan ~120px (Like, Comment, Bookmark, Share)
+ * - Bawah ~350px (handle, caption 2-3 baris, audio, Search anchor)
+ */
+export const ZONES_TIKTOK_ID = {
+  visual: { top: 150, left: 36, right: 36, height: 810 },
+  title: { top: 990, left: 96, right: 96 },
+  caption: { top: 1265, left: 106, right: 106, bottom: 350 },
+  progress: { top: 0, height: 5 },
+} as const;
+
 export const CAPTION_MAX_HEIGHT = 300;
 
 export const FONT_SCALE = {

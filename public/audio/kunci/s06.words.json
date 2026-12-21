@@ -1,0 +1,69 @@
+{
+  "scene": "s06",
+  "fps": 30,
+  "voice": "id-ID-ArdiNeural",
+  "rate": "+6%",
+  "duration_sec": 5.48,
+  "words": [
+    {
+      "w": "Memori",
+      "start": 4,
+      "end": 14
+    },
+    {
+      "w": "kerja",
+      "start": 14,
+      "end": 23
+    },
+    {
+      "w": "cuma",
+      "start": 23,
+      "end": 29
+    },
+    {
+      "w": "pegang",
+      "start": 29,
+      "end": 36
+    },
+    {
+      "w": "empat",
+      "start": 37,
+      "end": 43
+    },
+    {
+      "w": "hal",
+      "start": 43,
+      "end": 48
+    },
+    {
+      "w": "sekaligus.",
+      "start": 48,
+      "end": 68
+    },
+    {
+      "w": "Pas",
+      "start": 92,
+      "end": 98
+    },
+    {
+      "w": "penuh,",
+      "start": 98,
+      "end": 113
+    },
+    {
+      "w": "lokasi",
+      "start": 120,
+      "end": 130
+    },
+    {
+      "w": "kunci",
+      "start": 130,
+      "end": 138
+    },
+    {
+      "w": "kebuang.",
+      "start": 138,
+      "end": 154
+    }
+  ]
+}
