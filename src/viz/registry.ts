@@ -17,6 +17,17 @@ import {KopiIllustration} from './kopi/KopiIllustration';
 import {KucingIllustration} from './kucing/KucingIllustration';
 import {KunciIllustration} from './kunci/KunciIllustration';
 import type {TimedWord} from '../motion/words';
+import {
+  VoiceNoteHook,
+  VoiceComparison,
+  DualPathHead,
+  AirConduction,
+  BoneConduction,
+  FrequencySpectrum,
+  MicrophoneCompare,
+  HearingExperiment,
+  VoiceNoteOutro,
+} from './suara';
 
 export type IllustrationProps = {
   progress: number;
@@ -66,6 +77,18 @@ const kunciMap: Record<string, React.FC<IllustrationProps> | null> = {
 
 
 
+const suaraMap: Record<string, React.FC<IllustrationProps> | null> = {
+  hook: VoiceNoteHook,
+  masalah: VoiceComparison,
+  bagian_1: DualPathHead,
+  bagian_2: AirConduction,
+  bagian_3: BoneConduction,
+  bagian_4: FrequencySpectrum,
+  bagian_5: HearingExperiment,
+  kenapa_penting: MicrophoneCompare,
+  cta_disclaimer: VoiceNoteOutro,
+};
+
 const eyeMap: Record<string, React.FC<IllustrationProps> | null> = {
   masalah: BlurFocusIllustration,
   bagian_1: CorneaIllustration,
@@ -88,6 +111,7 @@ export const getIllustration = (topic: Topic, sceneType: string): React.FC<Illus
   if (topic === 'kopi') return kopiMap[sceneType] ?? null;
   if (topic === 'kucing') return kucingMap[sceneType] ?? null;
   if (topic === 'kunci') return kunciMap[sceneType] ?? null;
+  if (topic === 'suara') return suaraMap[sceneType] ?? null;
   if (topic !== 'kacamata') return null;
   return eyeMap[sceneType] ?? null;
 };

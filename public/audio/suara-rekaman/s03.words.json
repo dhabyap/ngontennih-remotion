@@ -1,0 +1,79 @@
+{
+  "scene": "s03",
+  "fps": 30,
+  "voice": "id-ID-ArdiNeural",
+  "rate": "+0%",
+  "duration_sec": 6.504,
+  "words": [
+    {
+      "w": "Ternyata",
+      "start": 3,
+      "end": 24
+    },
+    {
+      "w": "saat",
+      "start": 32,
+      "end": 40
+    },
+    {
+      "w": "kita",
+      "start": 40,
+      "end": 46
+    },
+    {
+      "w": "berbicara",
+      "start": 46,
+      "end": 69
+    },
+    {
+      "w": "suara",
+      "start": 77,
+      "end": 87
+    },
+    {
+      "w": "sampai",
+      "start": 87,
+      "end": 95
+    },
+    {
+      "w": "ke",
+      "start": 95,
+      "end": 98
+    },
+    {
+      "w": "telinga",
+      "start": 98,
+      "end": 105
+    },
+    {
+      "w": "bagian",
+      "start": 105,
+      "end": 118
+    },
+    {
+      "w": "dalam",
+      "start": 118,
+      "end": 124
+    },
+    {
+      "w": "melalui",
+      "start": 124,
+      "end": 134
+    },
+    {
+      "w": "dua",
+      "start": 134,
+      "end": 139
+    },
+    {
+      "w": "jalur",
+      "start": 139,
+      "end": 148
+    },
+    {
+      "w": "sekaligus",
+      "start": 148,
+      "end": 170
+    }
+  ]
+}

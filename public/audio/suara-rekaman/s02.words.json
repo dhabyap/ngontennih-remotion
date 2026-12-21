@@ -1,0 +1,109 @@
+{
+  "scene": "s02",
+  "fps": 30,
+  "voice": "id-ID-ArdiNeural",
+  "rate": "+0%",
+  "duration_sec": 8.088,
+  "words": [
+    {
+      "w": "Saat",
+      "start": 3,
+      "end": 12
+    },
+    {
+      "w": "ngomong",
+      "start": 12,
+      "end": 27
+    },
+    {
+      "w": "suara",
+      "start": 36,
+      "end": 45
+    },
+    {
+      "w": "kita",
+      "start": 45,
+      "end": 51
+    },
+    {
+      "w": "terasa",
+      "start": 51,
+      "end": 60
+    },
+    {
+      "w": "lebih",
+      "start": 60,
+      "end": 65
+    },
+    {
+      "w": "berat",
+      "start": 65,
+      "end": 73
+    },
+    {
+      "w": "dan",
+      "start": 73,
+      "end": 78
+    },
+    {
+      "w": "dalam",
+      "start": 78,
+      "end": 93
+    },
+    {
+      "w": "Tapi",
+      "start": 118,
+      "end": 127
+    },
+    {
+      "w": "pas",
+      "start": 127,
+      "end": 133
+    },
+    {
+      "w": "diputar",
+      "start": 133,
+      "end": 142
+    },
+    {
+      "w": "ulang",
+      "start": 142,
+      "end": 156
+    },
+    {
+      "w": "kok",
+      "start": 164,
+      "end": 169
+    },
+    {
+      "w": "malah",
+      "start": 169,
+      "end": 174
+    },
+    {
+      "w": "terdengar",
+      "start": 174,
+      "end": 184
+    },
+    {
+      "w": "lebih",
+      "start": 184,
+      "end": 190
+    },
+    {
+      "w": "cempreng",
+      "start": 190,
+      "end": 200
+    },
+    {
+      "w": "dan",
+      "start": 200,
+      "end": 204
+    },
+    {
+      "w": "asing",
+      "start": 204,
+      "end": 218
+    }
+  ]
+}

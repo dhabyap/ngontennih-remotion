@@ -149,7 +149,7 @@ export type FxConfig = {
   };
 };
 
-export type Topic = 'kacamata' | 'pedas' | 'kopi' | 'crypto' | 'sunscreen' | 'cegukan' | 'magnet' | (string & {});
+export type Topic = 'kacamata' | 'pedas' | 'kopi' | 'crypto' | 'sunscreen' | 'cegukan' | 'magnet' | 'suara' | (string & {});
 
 export type BedahMeta = {
   judul: string;

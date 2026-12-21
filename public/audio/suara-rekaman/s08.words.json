@@ -1,0 +1,79 @@
+{
+  "scene": "s08",
+  "fps": 30,
+  "voice": "id-ID-ArdiNeural",
+  "rate": "+0%",
+  "duration_sec": 7.656,
+  "words": [
+    {
+      "w": "Coba",
+      "start": 3,
+      "end": 10
+    },
+    {
+      "w": "tutup",
+      "start": 10,
+      "end": 18
+    },
+    {
+      "w": "kedua",
+      "start": 18,
+      "end": 24
+    },
+    {
+      "w": "telingamu",
+      "start": 24,
+      "end": 36
+    },
+    {
+      "w": "dengan",
+      "start": 36,
+      "end": 43
+    },
+    {
+      "w": "telapak",
+      "start": 43,
+      "end": 51
+    },
+    {
+      "w": "tangan",
+      "start": 51,
+      "end": 67
+    },
+    {
+      "w": "lalu",
+      "start": 75,
+      "end": 83
+    },
+    {
+      "w": "bilang",
+      "start": 83,
+      "end": 92
+    },
+    {
+      "w": "hmmmmm",
+      "start": 92,
+      "end": 122
+    },
+    {
+      "w": "Terasa",
+      "start": 147,
+      "end": 158
+    },
+    {
+      "w": "lebih",
+      "start": 158,
+      "end": 164
+    },
+    {
+      "w": "bergemuruh",
+      "start": 164,
+      "end": 185
+    },
+    {
+      "w": "kan",
+      "start": 192,
+      "end": 204
+    }
+  ]
+}

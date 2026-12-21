@@ -10,7 +10,8 @@ import {KACAMATA_BEATS, KACAMATA_META, KACAMATA_PILIHAN} from './kacamata';
 import {CEGUKAN_BEATS, CEGUKAN_META} from './cegukan';
 import {MAGNET_BEATS, MAGNET_META} from './magnet';
 import {KOPI_BEATS, KOPI_META} from './kopi';
-import {kopiTheme} from './theme/themes';
+import {kopiTheme, suaraTheme} from './theme/themes';
+import {SUARA_REKAMAN_META, SUARA_REKAMAN_BEATS, SUARA_REKAMAN_PILIHAN} from './suara_rekaman';
 import {Thumbnail} from './compositions/Thumbnail';
 
 export const DEFAULT_BEATS: Beat[] = [
@@ -112,6 +113,30 @@ export const RemotionRoot: React.FC = () => {
         height={1920}
         defaultProps={{meta: KOPI_META, beats: KOPI_BEATS, theme: kopiTheme}}
         calculateMetadata={calcBedah}
+      />
+      <Composition
+        id="Suara"
+        component={Bedah}
+        durationInFrames={totalFramesFor(SUARA_REKAMAN_BEATS, SUARA_REKAMAN_META.fps, SUARA_REKAMAN_META.fx)}
+        fps={SUARA_REKAMAN_META.fps}
+        width={1080}
+        height={1920}
+        defaultProps={{
+          meta: SUARA_REKAMAN_META,
+          beats: SUARA_REKAMAN_BEATS,
+          pilihan_kita: SUARA_REKAMAN_PILIHAN,
+          theme: suaraTheme,
+        }}
+        calculateMetadata={calcBedah}
+      />
+      <Composition
+        id="Suara-Thumb"
+        component={Thumbnail}
+        durationInFrames={60}
+        fps={30}
+        width={1080}
+        height={1350}
+        defaultProps={{meta: SUARA_REKAMAN_META, beats: SUARA_REKAMAN_BEATS}}
       />
       <Composition
         id="Kopi-Thumb"

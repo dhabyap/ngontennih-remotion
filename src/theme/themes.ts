@@ -2,6 +2,9 @@
 // keputusan F03 (pedas pakai palet merah/orange) belum diambil -> pedas pakai base.
 import type {Topic} from '../content/types';
 import {ACCENTS, colors} from './tokens';
+import {suaraTheme} from './suara';
+
+export {suaraTheme};
 
 export type Theme = {
   name: string;
@@ -115,6 +118,8 @@ export const themeForTopic = (topic: Topic): Theme => {
       return kunciTheme;
     case 'kucing':
       return kucingTheme;
+    case 'suara':
+      return suaraTheme;
     default:
       // kacamata, dan pedas (F03 belum diputus) pakai palet base
       return baseTheme;

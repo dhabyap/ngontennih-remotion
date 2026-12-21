@@ -9,6 +9,7 @@ import {fieldBreak} from './FieldBreakTransition';
 import {editorialTransition, type EditorialDirection} from './EditorialTransition';
 import {neoWipe} from './NeoTransition';
 import {paletteFor} from '../viz/neo/NeoOverlay';
+import {suaraColors} from '../theme/suara';
 import {Sequence, staticFile, useVideoConfig} from 'remotion';
 import {Audio} from '@remotion/media';
 import type {BedahBeat, BedahMeta, PilihanKita} from '../content/types';
@@ -52,31 +53,41 @@ const makeTiming = (damping: number) =>
   springTiming({config: {damping}, durationInFrames: TRANSITION_FRAMES});
 
 const TRANSITIONS: Record<string, TransitionSpec> = {
-  // Kacamata
+  // Kacamata / suara (Acoustic Lab): pisahkan dua jalur di tiap cut
+  // (udara cyan, tulang ungu, bass amber, kesimpulan hijau).
   'hook>masalah': {
-    presentation: wipe({direction: 'from-left'}),
-    timing: makeTiming(200),
+    presentation: fieldBreak({accent: suaraColors.surprise}),
+    timing: makeTiming(230),
   },
   'masalah>bagian_1': {
-    presentation: fade({}),
-    timing: makeTiming(200),
+    presentation: fieldBreak({accent: suaraColors.air}),
+    timing: makeTiming(230),
   },
   'bagian_1>bagian_2': {
-    presentation: slide({direction: 'from-right'}),
-    timing: makeTiming(180),
+    presentation: fieldBreak({accent: suaraColors.air}),
+    timing: makeTiming(230),
   },
   'bagian_2>bagian_3': {
-    presentation: flip({direction: 'from-right'}),
-    timing: makeTiming(200),
+    presentation: fieldBreak({accent: suaraColors.bone}),
+    timing: makeTiming(240),
   },
   'bagian_3>bagian_4': {
-    presentation: wipe({direction: 'from-top'}),
-    timing: makeTiming(190),
+    presentation: fieldBreak({accent: suaraColors.bass}),
+    timing: makeTiming(240),
   },
   'bagian_4>kenapa_penting': {
-    presentation: fade({}),
-    timing: makeTiming(200),
+    presentation: fieldBreak({accent: suaraColors.success}),
+    timing: makeTiming(240),
   },
+  'kenapa_penting>bagian_5': {
+    presentation: fieldBreak({accent: suaraColors.bass, subtle: true}),
+    timing: makeTiming(240),
+  },
+  'bagian_5>cta_disclaimer': {
+    presentation: fieldBreak({accent: suaraColors.success, subtle: true}),
+    timing: makeTiming(250),
+  },
+  // Transisi umum (kacamata/tema lain): jaga perilaku lama.
   'kenapa_penting>pilihan_kita': {
     presentation: slide({direction: 'from-bottom'}),
     timing: makeTiming(200),

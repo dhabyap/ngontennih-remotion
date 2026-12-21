@@ -1,0 +1,99 @@
+{
+  "scene": "s06",
+  "fps": 30,
+  "voice": "id-ID-ArdiNeural",
+  "rate": "+0%",
+  "duration_sec": 8.424,
+  "words": [
+    {
+      "w": "Jalur",
+      "start": 3,
+      "end": 13
+    },
+    {
+      "w": "tulang",
+      "start": 14,
+      "end": 23
+    },
+    {
+      "w": "membuat",
+      "start": 23,
+      "end": 32
+    },
+    {
+      "w": "frekuensi",
+      "start": 32,
+      "end": 49
+    },
+    {
+      "w": "rendah",
+      "start": 49,
+      "end": 57
+    },
+    {
+      "w": "terasa",
+      "start": 57,
+      "end": 67
+    },
+    {
+      "w": "lebih",
+      "start": 67,
+      "end": 73
+    },
+    {
+      "w": "menonjol",
+      "start": 73,
+      "end": 93
+    },
+    {
+      "w": "Makanya",
+      "start": 118,
+      "end": 140
+    },
+    {
+      "w": "suara",
+      "start": 148,
+      "end": 158
+    },
+    {
+      "w": "kita",
+      "start": 158,
+      "end": 163
+    },
+    {
+      "w": "sendiri",
+      "start": 163,
+      "end": 174
+    },
+    {
+      "w": "sering",
+      "start": 174,
+      "end": 181
+    },
+    {
+      "w": "terdengar",
+      "start": 181,
+      "end": 192
+    },
+    {
+      "w": "lebih",
+      "start": 192,
+      "end": 199
+    },
+    {
+      "w": "berat",
+      "start": 199,
+      "end": 207
+    },
+    {
+      "w": "dan",
+      "start": 207,
+      "end": 212
+    },
+    {
+      "w": "dalam",
+      "start": 212,
+      "end": 227
+    }
+  ]
+}

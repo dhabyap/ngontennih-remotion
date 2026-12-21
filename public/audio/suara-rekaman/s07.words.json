@@ -1,0 +1,104 @@
+{
+  "scene": "s07",
+  "fps": 30,
+  "voice": "id-ID-ArdiNeural",
+  "rate": "+0%",
+  "duration_sec": 8.904,
+  "words": [
+    {
+      "w": "Nah",
+      "start": 3,
+      "end": 18
+    },
+    {
+      "w": "mikrofon",
+      "start": 25,
+      "end": 39
+    },
+    {
+      "w": "biasa",
+      "start": 39,
+      "end": 48
+    },
+    {
+      "w": "cuma",
+      "start": 48,
+      "end": 54
+    },
+    {
+      "w": "menangkap",
+      "start": 54,
+      "end": 64
+    },
+    {
+      "w": "suara",
+      "start": 64,
+      "end": 74
+    },
+    {
+      "w": "yang",
+      "start": 74,
+      "end": 78
+    },
+    {
+      "w": "merambat",
+      "start": 78,
+      "end": 90
+    },
+    {
+      "w": "lewat",
+      "start": 90,
+      "end": 97
+    },
+    {
+      "w": "udara",
+      "start": 97,
+      "end": 114
+    },
+    {
+      "w": "Jadi",
+      "start": 139,
+      "end": 158
+    },
+    {
+      "w": "tambahan",
+      "start": 168,
+      "end": 178
+    },
+    {
+      "w": "getaran",
+      "start": 178,
+      "end": 189
+    },
+    {
+      "w": "dari",
+      "start": 189,
+      "end": 195
+    },
+    {
+      "w": "dalam",
+      "start": 195,
+      "end": 202
+    },
+    {
+      "w": "kepalamu",
+      "start": 202,
+      "end": 214
+    },
+    {
+      "w": "nggak",
+      "start": 214,
+      "end": 219
+    },
+    {
+      "w": "ikut",
+      "start": 219,
+      "end": 225
+    },
+    {
+      "w": "terekam",
+      "start": 225,
+      "end": 242
+    }
+  ]
+}

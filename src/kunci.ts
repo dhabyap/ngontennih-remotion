@@ -1,6 +1,9 @@
 import type {BedahBeat, BedahMeta} from './content/types';
 import {CARITAU_BASE} from './engage';
 
+// Topik: Apa Sebab Kita Selalu Lupa Kunci Rumah?
+// Target total durasi: 35-45 detik (pacing: 'tight' lewat CARITAU_BASE, rate +6%)
+// Setelah edit voiceover, jalankan: python3 scripts/tts.py kunci --rate=+6%
 export const KUNCI_META: BedahMeta = {
   judul: 'Apa Sebab Kita Selalu Lupa Kunci Rumah?',
   topic: 'kunci',
@@ -11,7 +14,12 @@ export const KUNCI_META: BedahMeta = {
   with_audio: true,
   with_sfx: true,
   slug: 'kunci',
-  fx: CARITAU_BASE,
+  fx: {...CARITAU_BASE, neo: true},
+  description:
+    'Kunci rumah sering lupa karena otak prioritas fokus lain. Bukan karena ingatan jelek, tapi mekanisme otomatis mengalihkan perhatian. Trik sederhana: tempat tetap dan ritual naruh pas selesai kerja.',
+  hashtags: ['kunci', 'lupa', 'otak', 'trik', 'rutinitas', 'kerja', 'rumah'],
+  // Maks 6 kata — judul yang tampil di kartu thumbnail
+  thumbnail_title: 'APA SEBAB KITA Lupa?',
 };
 
 export const KUNCI_BEATS: BedahBeat[] = [

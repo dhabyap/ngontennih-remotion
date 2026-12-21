@@ -1,0 +1,109 @@
+{
+  "scene": "s05",
+  "fps": 30,
+  "voice": "id-ID-ArdiNeural",
+  "rate": "+0%",
+  "duration_sec": 9.768,
+  "words": [
+    {
+      "w": "Kedua",
+      "start": 3,
+      "end": 22
+    },
+    {
+      "w": "lewat",
+      "start": 30,
+      "end": 40
+    },
+    {
+      "w": "tulang",
+      "start": 40,
+      "end": 57
+    },
+    {
+      "w": "Saat",
+      "start": 82,
+      "end": 91
+    },
+    {
+      "w": "pita",
+      "start": 91,
+      "end": 97
+    },
+    {
+      "w": "suara",
+      "start": 97,
+      "end": 105
+    },
+    {
+      "w": "bergetar",
+      "start": 105,
+      "end": 123
+    },
+    {
+      "w": "getarannya",
+      "start": 132,
+      "end": 147
+    },
+    {
+      "w": "juga",
+      "start": 147,
+      "end": 154
+    },
+    {
+      "w": "merambat",
+      "start": 154,
+      "end": 165
+    },
+    {
+      "w": "melalui",
+      "start": 165,
+      "end": 174
+    },
+    {
+      "w": "jaringan",
+      "start": 174,
+      "end": 188
+    },
+    {
+      "w": "dan",
+      "start": 188,
+      "end": 193
+    },
+    {
+      "w": "tulang",
+      "start": 193,
+      "end": 199
+    },
+    {
+      "w": "kepala",
+      "start": 200,
+      "end": 212
+    },
+    {
+      "w": "hingga",
+      "start": 212,
+      "end": 221
+    },
+    {
+      "w": "mencapai",
+      "start": 221,
+      "end": 232
+    },
+    {
+      "w": "telinga",
+      "start": 232,
+      "end": 242
+    },
+    {
+      "w": "bagian",
+      "start": 242,
+      "end": 253
+    },
+    {
+      "w": "dalam",
+      "start": 253,
+      "end": 267
+    }
+  ]
+}

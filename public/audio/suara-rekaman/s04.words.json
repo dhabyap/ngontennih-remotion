@@ -1,0 +1,89 @@
+{
+  "scene": "s04",
+  "fps": 30,
+  "voice": "id-ID-ArdiNeural",
+  "rate": "+0%",
+  "duration_sec": 8.832,
+  "words": [
+    {
+      "w": "Pertama",
+      "start": 3,
+      "end": 24
+    },
+    {
+      "w": "lewat",
+      "start": 33,
+      "end": 43
+    },
+    {
+      "w": "udara",
+      "start": 43,
+      "end": 61
+    },
+    {
+      "w": "Suara",
+      "start": 86,
+      "end": 96
+    },
+    {
+      "w": "dari",
+      "start": 96,
+      "end": 101
+    },
+    {
+      "w": "mulut",
+      "start": 101,
+      "end": 109
+    },
+    {
+      "w": "merambat",
+      "start": 109,
+      "end": 120
+    },
+    {
+      "w": "melalui",
+      "start": 120,
+      "end": 129
+    },
+    {
+      "w": "udara",
+      "start": 129,
+      "end": 147
+    },
+    {
+      "w": "masuk",
+      "start": 156,
+      "end": 165
+    },
+    {
+      "w": "ke",
+      "start": 165,
+      "end": 166
+    },
+    {
+      "w": "telinga",
+      "start": 166,
+      "end": 184
+    },
+    {
+      "w": "lalu",
+      "start": 191,
+      "end": 199
+    },
+    {
+      "w": "menggetarkan",
+      "start": 199,
+      "end": 215
+    },
+    {
+      "w": "gendang",
+      "start": 215,
+      "end": 224
+    },
+    {
+      "w": "telinga",
+      "start": 224,
+      "end": 240
+    }
+  ]
+}
