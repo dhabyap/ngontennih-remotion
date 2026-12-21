@@ -1,0 +1,89 @@
+{
+  "scene": "s07",
+  "fps": 30,
+  "voice": "id-ID-ArdiNeural",
+  "rate": "+12%",
+  "duration_sec": 7.311,
+  "words": [
+    {
+      "w": "Coba",
+      "start": 3,
+      "end": 10
+    },
+    {
+      "w": "main",
+      "start": 10,
+      "end": 16
+    },
+    {
+      "w": "sepuluh",
+      "start": 16,
+      "end": 24
+    },
+    {
+      "w": "menit",
+      "start": 24,
+      "end": 29
+    },
+    {
+      "w": "sebelum",
+      "start": 29,
+      "end": 37
+    },
+    {
+      "w": "kerja,",
+      "start": 37,
+      "end": 52
+    },
+    {
+      "w": "siapkan",
+      "start": 59,
+      "end": 70
+    },
+    {
+      "w": "mainan",
+      "start": 70,
+      "end": 79
+    },
+    {
+      "w": "dekat",
+      "start": 79,
+      "end": 86
+    },
+    {
+      "w": "meja.",
+      "start": 86,
+      "end": 100
+    },
+    {
+      "w": "Kucingmu",
+      "start": 122,
+      "end": 135
+    },
+    {
+      "w": "suka",
+      "start": 135,
+      "end": 141
+    },
+    {
+      "w": "ganggu?",
+      "start": 141,
+      "end": 156
+    },
+    {
+      "w": "Komen",
+      "start": 179,
+      "end": 189
+    },
+    {
+      "w": "di",
+      "start": 189,
+      "end": 192
+    },
+    {
+      "w": "bawah.",
+      "start": 192,
+      "end": 207
+    }
+  ]
+}

@@ -8,6 +8,10 @@ export const colors = {
   bad: '#FF4D6A',
   caption: '#C7D0DE',
   progressTrack: '#0F1622',
+  diaphragm: '#FF7A59',
+  hiccupGold: '#FFC857',
+  breathBlue: '#54C6EB',
+  stomach: '#FF8FA3',
 } as const;
 
 export const FONT = 'Inter, system-ui, -apple-system, sans-serif';
@@ -21,6 +25,13 @@ export const alpha = (hex: string, amount: number): string => {
 // ── Accents per scene_type ─────────────────────────────────────────────────
 export const ACCENTS: Record<string, string> = {
   hook: '#33E7D4',
+  cegukan_hook: colors.hiccupGold,
+  cegukan_bagian_1: colors.breathBlue,
+  cegukan_bagian_2: colors.diaphragm,
+  cegukan_bagian_3: colors.hiccupGold,
+  cegukan_bagian_4: colors.breathBlue,
+  cegukan_bagian_5: colors.diaphragm,
+  cegukan_cta: colors.breathBlue,
   masalah: '#8A94A6',
   bagian_1: '#33E7D4',
   bagian_2: '#FFB13C',
@@ -29,6 +40,7 @@ export const ACCENTS: Record<string, string> = {
   bagian_5: '#43E08A',
   kenapa_penting: '#F4F7FB',
   pilihan_kita: '#FFB13C',
+  cta: '#54C6EB',
   cta_disclaimer: '#8A94A6',
   pedas_hook: '#FF4D6A',
   pedas_bagian_1: '#FF6B35',
@@ -36,4 +48,13 @@ export const ACCENTS: Record<string, string> = {
   pedas_bagian_3: '#FBBF24',
   pedas_bagian_4: '#33E7D4',
   pedas_cta: '#FF4D6A',
+  magnet_hook: '#FF4D6A',
+  magnet_masalah: '#8A94A6',
+  magnet_bagian_1: '#54C6EB',
+  magnet_bagian_2: '#FFC857',
+  magnet_bagian_3: '#FF4D6A',
+  magnet_bagian_4: '#33E7D4',
+  magnet_kenapa_penting: '#F4F7FB',
+  magnet_pilihan_kita: '#FFC857',
+  magnet_cta_disclaimer: '#8A94A6',
 };

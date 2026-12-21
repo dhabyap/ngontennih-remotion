@@ -1,0 +1,79 @@
+{
+  "scene": "s05",
+  "fps": 30,
+  "voice": "id-ID-ArdiNeural",
+  "rate": "+12%",
+  "duration_sec": 5.811,
+  "words": [
+    {
+      "w": "Selain",
+      "start": 3,
+      "end": 13
+    },
+    {
+      "w": "meong,",
+      "start": 13,
+      "end": 24
+    },
+    {
+      "w": "dia",
+      "start": 31,
+      "end": 37
+    },
+    {
+      "w": "pakai",
+      "start": 37,
+      "end": 44
+    },
+    {
+      "w": "ekor",
+      "start": 44,
+      "end": 52
+    },
+    {
+      "w": "dan",
+      "start": 52,
+      "end": 57
+    },
+    {
+      "w": "gesekan",
+      "start": 57,
+      "end": 66
+    },
+    {
+      "w": "badan.",
+      "start": 66,
+      "end": 80
+    },
+    {
+      "w": "Semua",
+      "start": 103,
+      "end": 112
+    },
+    {
+      "w": "itu",
+      "start": 112,
+      "end": 116
+    },
+    {
+      "w": "sinyal:",
+      "start": 116,
+      "end": 131
+    },
+    {
+      "w": "kamu",
+      "start": 138,
+      "end": 145
+    },
+    {
+      "w": "diminta",
+      "start": 145,
+      "end": 154
+    },
+    {
+      "w": "hadir.",
+      "start": 154,
+      "end": 168
+    }
+  ]
+}

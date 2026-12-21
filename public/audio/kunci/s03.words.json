@@ -1,0 +1,69 @@
+{
+  "scene": "s03",
+  "fps": 30,
+  "voice": "id-ID-ArdiNeural",
+  "rate": "+6%",
+  "duration_sec": 5.069,
+  "words": [
+    {
+      "w": "Ingatan",
+      "start": 4,
+      "end": 15
+    },
+    {
+      "w": "lokasi",
+      "start": 15,
+      "end": 24
+    },
+    {
+      "w": "kunci",
+      "start": 24,
+      "end": 34
+    },
+    {
+      "w": "nggak",
+      "start": 34,
+      "end": 38
+    },
+    {
+      "w": "pernah",
+      "start": 38,
+      "end": 45
+    },
+    {
+      "w": "dibuat.",
+      "start": 45,
+      "end": 61
+    },
+    {
+      "w": "Perhatian",
+      "start": 84,
+      "end": 99
+    },
+    {
+      "w": "harus",
+      "start": 99,
+      "end": 106
+    },
+    {
+      "w": "hadir",
+      "start": 106,
+      "end": 115
+    },
+    {
+      "w": "pas",
+      "start": 115,
+      "end": 122
+    },
+    {
+      "w": "kamu",
+      "start": 122,
+      "end": 128
+    },
+    {
+      "w": "naruh.",
+      "start": 128,
+      "end": 142
+    }
+  ]
+}

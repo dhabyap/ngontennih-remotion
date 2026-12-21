@@ -1,0 +1,79 @@
+{
+  "scene": "s02",
+  "fps": 30,
+  "voice": "id-ID-ArdiNeural",
+  "rate": "+12%",
+  "duration_sec": 3.947,
+  "words": [
+    {
+      "w": "Kucing",
+      "start": 3,
+      "end": 11
+    },
+    {
+      "w": "dewasa",
+      "start": 11,
+      "end": 19
+    },
+    {
+      "w": "jarang",
+      "start": 19,
+      "end": 26
+    },
+    {
+      "w": "meong",
+      "start": 26,
+      "end": 31
+    },
+    {
+      "w": "ke",
+      "start": 31,
+      "end": 33
+    },
+    {
+      "w": "kucing",
+      "start": 33,
+      "end": 39
+    },
+    {
+      "w": "lain,",
+      "start": 39,
+      "end": 52
+    },
+    {
+      "w": "meong",
+      "start": 60,
+      "end": 65
+    },
+    {
+      "w": "itu",
+      "start": 65,
+      "end": 71
+    },
+    {
+      "w": "bahasa",
+      "start": 71,
+      "end": 80
+    },
+    {
+      "w": "bayi",
+      "start": 80,
+      "end": 86
+    },
+    {
+      "w": "khusus",
+      "start": 86,
+      "end": 95
+    },
+    {
+      "w": "buat",
+      "start": 95,
+      "end": 100
+    },
+    {
+      "w": "kamu.",
+      "start": 100,
+      "end": 112
+    }
+  ]
+}

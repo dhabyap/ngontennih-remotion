@@ -1,0 +1,69 @@
+{
+  "scene": "s01",
+  "fps": 30,
+  "voice": "id-ID-ArdiNeural",
+  "rate": "+6%",
+  "duration_sec": 5.462,
+  "words": [
+    {
+      "w": "Kunci",
+      "start": 4,
+      "end": 14
+    },
+    {
+      "w": "baru",
+      "start": 14,
+      "end": 19
+    },
+    {
+      "w": "ditaruh,",
+      "start": 19,
+      "end": 35
+    },
+    {
+      "w": "eh",
+      "start": 42,
+      "end": 46
+    },
+    {
+      "w": "lupa",
+      "start": 46,
+      "end": 51
+    },
+    {
+      "w": "di",
+      "start": 51,
+      "end": 54
+    },
+    {
+      "w": "mana?",
+      "start": 54,
+      "end": 67
+    },
+    {
+      "w": "Bukan",
+      "start": 91,
+      "end": 101
+    },
+    {
+      "w": "pikun,",
+      "start": 101,
+      "end": 115
+    },
+    {
+      "w": "otak",
+      "start": 123,
+      "end": 130
+    },
+    {
+      "w": "gagal",
+      "start": 130,
+      "end": 138
+    },
+    {
+      "w": "merekam.",
+      "start": 138,
+      "end": 153
+    }
+  ]
+}

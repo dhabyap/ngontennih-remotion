@@ -1,0 +1,84 @@
+{
+  "scene": "s04",
+  "fps": 30,
+  "voice": "id-ID-ArdiNeural",
+  "rate": "+12%",
+  "duration_sec": 4.807,
+  "words": [
+    {
+      "w": "Makin",
+      "start": 3,
+      "end": 10
+    },
+    {
+      "w": "sibuk",
+      "start": 10,
+      "end": 16
+    },
+    {
+      "w": "kamu,",
+      "start": 16,
+      "end": 29
+    },
+    {
+      "w": "makin",
+      "start": 36,
+      "end": 45
+    },
+    {
+      "w": "keras",
+      "start": 45,
+      "end": 52
+    },
+    {
+      "w": "dia",
+      "start": 52,
+      "end": 55
+    },
+    {
+      "w": "meong,",
+      "start": 55,
+      "end": 67
+    },
+    {
+      "w": "dia",
+      "start": 74,
+      "end": 79
+    },
+    {
+      "w": "hafal",
+      "start": 79,
+      "end": 86
+    },
+    {
+      "w": "volume",
+      "start": 86,
+      "end": 94
+    },
+    {
+      "w": "yang",
+      "start": 94,
+      "end": 98
+    },
+    {
+      "w": "bikin",
+      "start": 98,
+      "end": 106
+    },
+    {
+      "w": "kamu",
+      "start": 106,
+      "end": 112
+    },
+    {
+      "w": "menelan",
+      "start": 112,
+      "end": 120
+    },
+    {
+      "w": "perhatian.",
+      "start": 120,
+      "end": 138
+    }
+  ]
+}

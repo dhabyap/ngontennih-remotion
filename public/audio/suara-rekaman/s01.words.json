@@ -1,0 +1,114 @@
+{
+  "scene": "s01",
+  "fps": 30,
+  "voice": "id-ID-ArdiNeural",
+  "rate": "+0%",
+  "duration_sec": 9.12,
+  "words": [
+    {
+      "w": "Kok",
+      "start": 3,
+      "end": 9
+    },
+    {
+      "w": "suara",
+      "start": 9,
+      "end": 17
+    },
+    {
+      "w": "gue",
+      "start": 17,
+      "end": 22
+    },
+    {
+      "w": "kayak",
+      "start": 22,
+      "end": 29
+    },
+    {
+      "w": "gini",
+      "start": 29,
+      "end": 43
+    },
+    {
+      "w": "Nah",
+      "start": 68,
+      "end": 84
+    },
+    {
+      "w": "itu",
+      "start": 91,
+      "end": 98
+    },
+    {
+      "w": "lebih",
+      "start": 98,
+      "end": 104
+    },
+    {
+      "w": "mirip",
+      "start": 104,
+      "end": 109
+    },
+    {
+      "w": "suara",
+      "start": 109,
+      "end": 118
+    },
+    {
+      "w": "yang",
+      "start": 118,
+      "end": 122
+    },
+    {
+      "w": "didengar",
+      "start": 122,
+      "end": 132
+    },
+    {
+      "w": "orang",
+      "start": 132,
+      "end": 138
+    },
+    {
+      "w": "lain",
+      "start": 138,
+      "end": 152
+    },
+    {
+      "w": "Yang",
+      "start": 177,
+      "end": 183
+    },
+    {
+      "w": "kamu",
+      "start": 183,
+      "end": 190
+    },
+    {
+      "w": "dengar",
+      "start": 190,
+      "end": 197
+    },
+    {
+      "w": "sehari-hari",
+      "start": 196,
+      "end": 212
+    },
+    {
+      "w": "justru",
+      "start": 212,
+      "end": 222
+    },
+    {
+      "w": "versi",
+      "start": 222,
+      "end": 231
+    },
+    {
+      "w": "editan",
+      "start": 231,
+      "end": 248
+    }
+  ]
+}

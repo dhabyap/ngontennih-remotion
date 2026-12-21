@@ -1,0 +1,94 @@
+{
+  "scene": "s03",
+  "fps": 30,
+  "voice": "id-ID-ArdiNeural",
+  "rate": "+0%",
+  "duration_sec": 8.245,
+  "words": [
+    {
+      "w": "Nah,",
+      "start": 4,
+      "end": 18
+    },
+    {
+      "w": "struktur",
+      "start": 26,
+      "end": 38
+    },
+    {
+      "w": "kafein",
+      "start": 38,
+      "end": 49
+    },
+    {
+      "w": "mirip",
+      "start": 49,
+      "end": 56
+    },
+    {
+      "w": "banget",
+      "start": 56,
+      "end": 65
+    },
+    {
+      "w": "sama",
+      "start": 65,
+      "end": 71
+    },
+    {
+      "w": "adenosin.",
+      "start": 71,
+      "end": 93
+    },
+    {
+      "w": "Begitu",
+      "start": 118,
+      "end": 128
+    },
+    {
+      "w": "masuk",
+      "start": 128,
+      "end": 135
+    },
+    {
+      "w": "otak,",
+      "start": 135,
+      "end": 150
+    },
+    {
+      "w": "kafein",
+      "start": 158,
+      "end": 170
+    },
+    {
+      "w": "langsung",
+      "start": 170,
+      "end": 179
+    },
+    {
+      "w": "menyerobot",
+      "start": 179,
+      "end": 192
+    },
+    {
+      "w": "tempat",
+      "start": 192,
+      "end": 200
+    },
+    {
+      "w": "parkir",
+      "start": 200,
+      "end": 210
+    },
+    {
+      "w": "reseptor",
+      "start": 210,
+      "end": 222
+    },
+    {
+      "w": "tadi.",
+      "start": 222,
+      "end": 237
+    }
+  ]
+}

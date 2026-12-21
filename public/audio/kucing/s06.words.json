@@ -1,0 +1,79 @@
+{
+  "scene": "s06",
+  "fps": 30,
+  "voice": "id-ID-ArdiNeural",
+  "rate": "+12%",
+  "duration_sec": 4.528,
+  "words": [
+    {
+      "w": "Trik",
+      "start": 3,
+      "end": 8
+    },
+    {
+      "w": "sepuluh",
+      "start": 8,
+      "end": 16
+    },
+    {
+      "w": "menit:",
+      "start": 16,
+      "end": 29
+    },
+    {
+      "w": "main",
+      "start": 35,
+      "end": 43
+    },
+    {
+      "w": "sampai",
+      "start": 43,
+      "end": 51
+    },
+    {
+      "w": "dia",
+      "start": 51,
+      "end": 55
+    },
+    {
+      "w": "capek",
+      "start": 55,
+      "end": 63
+    },
+    {
+      "w": "sebelum",
+      "start": 63,
+      "end": 71
+    },
+    {
+      "w": "kamu",
+      "start": 71,
+      "end": 77
+    },
+    {
+      "w": "kerja,",
+      "start": 77,
+      "end": 91
+    },
+    {
+      "w": "setelah",
+      "start": 97,
+      "end": 106
+    },
+    {
+      "w": "itu",
+      "start": 106,
+      "end": 112
+    },
+    {
+      "w": "dia",
+      "start": 112,
+      "end": 116
+    },
+    {
+      "w": "tidur.",
+      "start": 116,
+      "end": 129
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "scene": "s04",
+  "fps": 30,
+  "voice": "id-ID-ArdiNeural",
+  "rate": "+0%",
+  "duration_sec": 7.358,
+  "words": [
+    {
+      "w": "Karena",
+      "start": 4,
+      "end": 12
+    },
+    {
+      "w": "pintunya",
+      "start": 12,
+      "end": 22
+    },
+    {
+      "w": "diblokir,",
+      "start": 22,
+      "end": 41
+    },
+    {
+      "w": "sinyal",
+      "start": 49,
+      "end": 59
+    },
+    {
+      "w": "ngantuk",
+      "start": 59,
+      "end": 67
+    },
+    {
+      "w": "nggak",
+      "start": 67,
+      "end": 72
+    },
+    {
+      "w": "bisa",
+      "start": 72,
+      "end": 78
+    },
+    {
+      "w": "masuk.",
+      "start": 78,
+      "end": 92
+    },
+    {
+      "w": "Tapi",
+      "start": 117,
+      "end": 125
+    },
+    {
+      "w": "adenosinnya",
+      "start": 125,
+      "end": 143
+    },
+    {
+      "w": "tetap",
+      "start": 143,
+      "end": 151
+    },
+    {
+      "w": "numpuk",
+      "start": 151,
+      "end": 159
+    },
+    {
+      "w": "di",
+      "start": 159,
+      "end": 161
+    },
+    {
+      "w": "luar,",
+      "start": 161,
+      "end": 175
+    },
+    {
+      "w": "nunggu",
+      "start": 183,
+      "end": 192
+    },
+    {
+      "w": "giliran.",
+      "start": 192,
+      "end": 210
+    }
+  ]
+}

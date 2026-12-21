@@ -1,0 +1,119 @@
+{
+  "scene": "s09",
+  "fps": 30,
+  "voice": "id-ID-ArdiNeural",
+  "rate": "+0%",
+  "duration_sec": 10.248,
+  "words": [
+    {
+      "w": "Jadi",
+      "start": 3,
+      "end": 22
+    },
+    {
+      "w": "bukan",
+      "start": 30,
+      "end": 39
+    },
+    {
+      "w": "berarti",
+      "start": 39,
+      "end": 50
+    },
+    {
+      "w": "suaramu",
+      "start": 50,
+      "end": 61
+    },
+    {
+      "w": "jelek",
+      "start": 61,
+      "end": 74
+    },
+    {
+      "w": "Kamu",
+      "start": 99,
+      "end": 107
+    },
+    {
+      "w": "cuma",
+      "start": 107,
+      "end": 114
+    },
+    {
+      "w": "belum",
+      "start": 114,
+      "end": 120
+    },
+    {
+      "w": "terbiasa",
+      "start": 120,
+      "end": 133
+    },
+    {
+      "w": "mendengarnya",
+      "start": 133,
+      "end": 148
+    },
+    {
+      "w": "dari",
+      "start": 148,
+      "end": 154
+    },
+    {
+      "w": "luar",
+      "start": 154,
+      "end": 168
+    },
+    {
+      "w": "Ngaku",
+      "start": 193,
+      "end": 202
+    },
+    {
+      "w": "deh",
+      "start": 202,
+      "end": 213
+    },
+    {
+      "w": "siapa",
+      "start": 220,
+      "end": 230
+    },
+    {
+      "w": "yang",
+      "start": 230,
+      "end": 233
+    },
+    {
+      "w": "masih",
+      "start": 233,
+      "end": 239
+    },
+    {
+      "w": "malu",
+      "start": 239,
+      "end": 246
+    },
+    {
+      "w": "dengar",
+      "start": 246,
+      "end": 253
+    },
+    {
+      "w": "voice",
+      "start": 253,
+      "end": 262
+    },
+    {
+      "w": "note",
+      "start": 262,
+      "end": 266
+    },
+    {
+      "w": "sendiri",
+      "start": 266,
+      "end": 282
+    }
+  ]
+}

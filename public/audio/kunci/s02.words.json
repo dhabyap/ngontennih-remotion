@@ -1,0 +1,74 @@
+{
+  "scene": "s02",
+  "fps": 30,
+  "voice": "id-ID-ArdiNeural",
+  "rate": "+6%",
+  "duration_sec": 5.741,
+  "words": [
+    {
+      "w": "Pas",
+      "start": 4,
+      "end": 11
+    },
+    {
+      "w": "naruh",
+      "start": 11,
+      "end": 17
+    },
+    {
+      "w": "kunci",
+      "start": 17,
+      "end": 26
+    },
+    {
+      "w": "pikiranmu",
+      "start": 26,
+      "end": 38
+    },
+    {
+      "w": "lagi",
+      "start": 38,
+      "end": 44
+    },
+    {
+      "w": "kerjaan",
+      "start": 44,
+      "end": 58
+    },
+    {
+      "w": "atau",
+      "start": 58,
+      "end": 64
+    },
+    {
+      "w": "chat.",
+      "start": 64,
+      "end": 77
+    },
+    {
+      "w": "Tangan",
+      "start": 101,
+      "end": 109
+    },
+    {
+      "w": "jalan,",
+      "start": 109,
+      "end": 123
+    },
+    {
+      "w": "perhatian",
+      "start": 131,
+      "end": 145
+    },
+    {
+      "w": "nggak",
+      "start": 145,
+      "end": 149
+    },
+    {
+      "w": "ikut.",
+      "start": 149,
+      "end": 162
+    }
+  ]
+}
